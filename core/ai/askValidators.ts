@@ -3,6 +3,7 @@ import type { RetrievalCandidate } from './scriptureRetrieval';
 import { getScriptureModeConfig } from './scriptureModes';
 
 export interface ModelScriptureGuidePayload extends Record<string, unknown> {
+  evidence_fit?: 'strong' | 'partial' | 'none';
   answer: {
     title?: string;
     summary: string;
@@ -36,7 +37,10 @@ export function validateModelScriptureGuidePayload(
     throw new Error('Ask response missing interpretation');
   }
 
-  if (!Array.isArray(payload.source_reasons) || payload.source_reasons.length === 0) {
+  if (!Array.isArray(payload.source_reasons)) {
+    throw new Error('Ask response missing source reasons');
+  }
+  if (payload.source_reasons.length === 0 && payload.evidence_fit !== 'none') {
     throw new Error('Ask response missing source reasons');
   }
 
@@ -50,7 +54,7 @@ export function validateModelScriptureGuidePayload(
     throw new Error('Ask response returned too many sources');
   }
 
-  if (mode === 'compare' && !payload.interpretation.alternate_view) {
+  if (mode === 'compare' && payload.evidence_fit !== 'none' && !payload.interpretation.alternate_view) {
     throw new Error('Compare mode requires an alternate view');
   }
 }

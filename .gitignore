@@ -51,3 +51,6 @@ web/.env.local
 /mobile/android
 .env
 .agents
+
+# Ask Aksha eval bench output
+core/bench/out/

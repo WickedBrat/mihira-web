@@ -52,12 +52,37 @@ const features = [
   },
   {
     title: 'Daily Alignment',
-    body: 'A two-minute morning reading, built from your birth details, on where to put your energy before the day decides for you.',
+    body: 'Three focus areas each morning, read from your birth chart and the day’s panchang. Each comes with one concrete action and the best time to do it.',
     img: '/product-screenshots/daily-alignment.png',
     alt: 'Mihira Daily Alignment morning reading',
     href: '/daily-alignment',
     linkLabel: 'Read about Daily Alignment',
   },
+];
+
+const alignmentExample = [
+  {
+    area: 'Work',
+    window: '10:48 AM – 12:16 PM',
+    action: 'Write the first two paragraphs of that overdue report before you open Slack.',
+  },
+  {
+    area: 'Family',
+    window: '6:02 – 7:30 PM',
+    action: 'Call one relative in India you’ve been meaning to reach, and keep it under 15 minutes.',
+  },
+  {
+    area: 'Health',
+    window: '7:30 – 9:00 PM',
+    action: 'Cook dinner at home tonight and skip the delivery apps.',
+  },
+];
+
+const gurukulCourses = [
+  { title: 'Relationships', body: 'Kindness that holds when people are hard.' },
+  { title: 'Money', body: 'Earning, wanting and giving with a clear mind.' },
+  { title: 'Leadership', body: 'Leading by example, for the good of all.' },
+  { title: 'Food', body: 'Eating in balance, eating as an offering.' },
 ];
 
 const pillars = [
@@ -109,7 +134,7 @@ const faqs = [
   {
     question: 'Is this just another astrology app?',
     answer:
-      'No. Mihira is built around scripture-grounded guidance, sacred timing, and a quieter decision-making practice, not a stream of generic horoscope content.',
+      'No. A horoscope tells you what the stars say. Mihira tells you what to do: three actions each morning with the best time for each, a muhurat computed for your own city, and answers from the scriptures that end in a next step.',
   },
   {
     question: 'How do you handle my private data?',
@@ -294,12 +319,13 @@ export default async function HomePage() {
       {/* Hero */}
       <header className={`${shellClass} grid items-center gap-14 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-[1.2fr_0.8fr]`}>
         <div className="flex flex-col gap-8">
+          <p className="text-[15px] font-semibold uppercase tracking-[0.14em] text-[#E8A33D]">Astrology you can act on</p>
           <h1 className="max-w-[14ch] font-serif text-[clamp(2.75rem,6vw,4.5rem)] leading-[1.04] tracking-[-0.01em] text-[#F7F1E3]">
             Guidance for the decisions you don’t want answered lightly.
           </h1>
           <p className="max-w-[34rem] text-[19px] leading-[1.6] text-[#F2EAD9]/75">
-            Muhurat computed for your own city, not for India, and answers drawn from the scriptures for the
-            questions that have no date. For duty, family, ambition and grief.
+            Muhurat computed for your own city, not for India. Three things to do each morning, read from your
+            chart. And answers from the scriptures for the questions that have no date.
           </p>
 
           <div className="flex flex-col gap-5">
@@ -389,6 +415,56 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Not a horoscope */}
+      <section className={sectionClass}>
+        <div className={`${shellClass} flex flex-col gap-14`}>
+          <div className="flex max-w-[40rem] flex-col gap-5">
+            <h2 className={headingClass}>A horoscope tells you what the stars say. Mihira tells you what to do.</h2>
+            <p className={bodyMutedClass}>
+              Daily Alignment reads your birth chart against today’s transits, tithi and local windows, then gives you
+              three focus areas. Each has one concrete action and the best time to do it.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr]">
+            <figure className="flex flex-col gap-4 rounded-2xl border border-[#F2EAD9]/[0.08] p-7">
+              <figcaption className="text-[14px] font-medium text-[#F2EAD9]/45">A typical daily horoscope</figcaption>
+              <blockquote className="font-serif text-[22px] italic leading-[1.45] text-[#F2EAD9]/50">
+                “Mars energises your career sector today. Stay open to new opportunities and trust the universe.”
+              </blockquote>
+              <p className="mt-auto text-[15px] text-[#F2EAD9]/40">Nothing to do. Nothing to check.</p>
+            </figure>
+
+            <figure className="flex flex-col gap-5 rounded-2xl border border-[#E8A33D]/30 bg-[#17120B] p-7">
+              <figcaption className="text-[14px] font-medium text-[#E8A33D]">Mihira Daily Alignment, example</figcaption>
+              <ol className="flex flex-col divide-y divide-[#F2EAD9]/[0.08]">
+                {alignmentExample.map((item, i) => (
+                  <li key={item.area} className="grid grid-cols-[auto_1fr] gap-x-4 py-4 first:pt-0 last:pb-0">
+                    <span className="font-serif text-[22px] leading-none text-[#E8A33D]">{i + 1}</span>
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                        <span className="text-[14px] font-semibold uppercase tracking-[0.08em] text-[#F2EAD9]/55">
+                          {item.area}
+                        </span>
+                        <span className="text-[14px] tabular-nums text-[#F0B454]">{item.window}</span>
+                      </div>
+                      <p className="text-[17px] leading-[1.5] text-[#F7F1E3]">{item.action}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </figure>
+          </div>
+
+          <Link
+            className="self-start text-[16px] font-semibold text-[#E8A33D] underline decoration-[#E8A33D]/40 underline-offset-[6px] transition-colors hover:decoration-[#E8A33D]"
+            href="/daily-alignment"
+          >
+            How Daily Alignment works
+          </Link>
+        </div>
+      </section>
+
       {/* What's in the app */}
       <section id="practice" className={`${sectionClass} scroll-mt-20`}>
         <div className={`${shellClass} flex flex-col gap-16`}>
@@ -419,6 +495,33 @@ export default async function HomePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Gurukul */}
+      <section className={`${sectionClass} bg-[#14100A]`}>
+        <div className={`${shellClass} grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
+          <div className="flex flex-col gap-5">
+            <h2 className={headingClass}>Gurukul: the teaching, applied.</h2>
+            <p className={bodyMutedClass}>
+              Short guided courses that pair one passage with what it means for your week. Read the source, get a
+              plain-English explanation, and leave with something to try.
+            </p>
+            <Link
+              className="self-start text-[16px] font-semibold text-[#E8A33D] underline decoration-[#E8A33D]/40 underline-offset-[6px] transition-colors hover:decoration-[#E8A33D]"
+              href="/gurukul"
+            >
+              Explore Gurukul
+            </Link>
+          </div>
+          <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+            {gurukulCourses.map((course) => (
+              <li key={course.title} className="flex flex-col gap-2 border-t border-[#F2EAD9]/[0.12] pt-5">
+                <h3 className="text-[18px] font-semibold text-[#F7F1E3]">{course.title}</h3>
+                <p className="text-[16px] leading-[1.65] text-[#F2EAD9]/60">{course.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

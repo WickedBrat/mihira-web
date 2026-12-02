@@ -2,9 +2,10 @@
 // Module-level store for the onboarding-new (hook-model redesign) flow.
 // Kept fully separate from lib/onboardingStore.ts so the two flows never interfere.
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getSupabaseClient } from '@/lib/supabase';
 import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
-import { NAKSHATRA_INSIGHTS } from '@/lib/onboardingStore';
+import { NAKSHATRA_INSIGHTS } from '@/lib/onboardingShared';
 import type { SignName } from '@core/vedic/types';
 
 export const RASHI_SANSKRIT: Record<SignName, string> = {
@@ -144,18 +145,95 @@ const DEFAULT: OnboardingNewData = {
   chart: null,
 };
 
+// Answers are kept in memory for synchronous reads during render, and mirrored to AsyncStorage on
+// every change so a restart mid-onboarding keeps them. hydrateOnboardingNewData() loads them back
+// at launch (app/_layout.tsx awaits it before routing to a saved onboarding step).
+export const ONBOARDING_NEW_DATA_KEY = '@mihira/onboarding-new-data:v1';
+
 let _data: OnboardingNewData = { ...DEFAULT };
+// Changes made in this session before hydration finished; they win over what was on disk.
+let _sessionChanges: Partial<OnboardingNewData> = {};
+let _hydration: Promise<void> | null = null;
+
+type StoredOnboardingNewData = Omit<Partial<OnboardingNewData>, 'birthDate' | 'birthTime'> & {
+  birthDate?: string;
+  birthTime?: string;
+};
+
+function toStored(data: OnboardingNewData): StoredOnboardingNewData {
+  return { ...data, birthDate: data.birthDate.toISOString(), birthTime: data.birthTime.toISOString() };
+}
+
+function parseDate(value: unknown): Date | undefined {
+  if (typeof value !== 'string') return undefined;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date;
+}
+
+function fromStored(raw: string | null): Partial<OnboardingNewData> {
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw) as StoredOnboardingNewData | null;
+    if (!parsed || typeof parsed !== 'object') return {};
+    const { birthDate, birthTime, ...rest } = parsed;
+    const result: Partial<OnboardingNewData> = { ...rest };
+    const date = parseDate(birthDate);
+    const time = parseDate(birthTime);
+    if (date) result.birthDate = date;
+    if (time) result.birthTime = time;
+    return result;
+  } catch {
+    return {};
+  }
+}
+
+async function persist(): Promise<void> {
+  // Load the saved copy first, so a change made before launch-time loading finished is merged into
+  // it instead of overwriting it with defaults.
+  await hydrateOnboardingNewData();
+  try {
+    await AsyncStorage.setItem(ONBOARDING_NEW_DATA_KEY, JSON.stringify(toStored(_data)));
+  } catch (error) {
+    console.error('[onboarding-new] could not save answers', error);
+  }
+}
 
 export function getOnboardingNewData(): OnboardingNewData {
   return _data;
 }
 
-export function setOnboardingNewData(partial: Partial<OnboardingNewData>): void {
+/** Updates the answers in memory at once and saves them on the phone (the promise never rejects). */
+export function setOnboardingNewData(partial: Partial<OnboardingNewData>): Promise<void> {
   _data = { ..._data, ...partial };
+  _sessionChanges = { ..._sessionChanges, ...partial };
+  return persist();
 }
 
-export function resetOnboardingNewData(): void {
+/** Loads saved answers from the phone into memory. Runs once per app session; safe to call repeatedly. */
+export function hydrateOnboardingNewData(): Promise<void> {
+  if (!_hydration) {
+    _hydration = (async () => {
+      let raw: string | null = null;
+      try {
+        raw = await AsyncStorage.getItem(ONBOARDING_NEW_DATA_KEY);
+      } catch (error) {
+        console.error('[onboarding-new] could not load answers', error);
+      }
+      _data = { ...DEFAULT, ...fromStored(raw), ..._sessionChanges };
+    })();
+  }
+  return _hydration;
+}
+
+export function resetOnboardingNewData(): Promise<void> {
   _data = { ...DEFAULT };
+  _sessionChanges = {};
+  const removal = AsyncStorage.removeItem(ONBOARDING_NEW_DATA_KEY).catch((error) => {
+    console.error('[onboarding-new] could not clear answers', error);
+  });
+  // A later hydrate must not bring the cleared answers back.
+  _hydration = removal;
+  return removal;
 }
 
 // ─── Shared derived-copy helpers (ported 1:1 from the HTML mock's DCLogic) ────

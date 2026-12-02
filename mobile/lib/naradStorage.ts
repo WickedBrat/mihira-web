@@ -4,6 +4,11 @@ import { getSupabaseClient } from '@/lib/supabase';
 import { USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
 import type { NaradContext, NaradHistoryEntry } from '@core/types/ask';
 import type { Message } from '@core/types/ask';
+import {
+  noteHistoryCleared,
+  noteHistoryListChanged,
+  noteHistoryValueChanged,
+} from '@/lib/historyLedger';
 
 const CONTEXT_KEY = 'narad_context';
 const HISTORY_KEY = 'narad_history';
@@ -32,6 +37,7 @@ export async function loadNaradContext(): Promise<NaradContext> {
 export async function saveNaradContext(ctx: NaradContext): Promise<void> {
   try {
     await AsyncStorage.setItem(CONTEXT_KEY, JSON.stringify(ctx));
+    void noteHistoryValueChanged('narad_context');
   } catch (err) {
     console.error('[naradStorage] saveNaradContext error', err);
   }
@@ -54,6 +60,7 @@ export async function appendNaradHistory(entry: NaradHistoryEntry): Promise<void
     const existing = await loadNaradHistory();
     const updated = [...existing, entry].slice(-5);
     await AsyncStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
+    noteHistoryListChanged();
   } catch (err) {
     console.error('[naradStorage] appendNaradHistory error', err);
   }
@@ -75,6 +82,7 @@ export async function loadNaradMessages(): Promise<Message[]> {
 export async function saveNaradMessages(messages: Message[]): Promise<void> {
   try {
     await AsyncStorage.setItem(MESSAGES_KEY, JSON.stringify(messages.slice(-60)));
+    noteHistoryListChanged();
   } catch (err) {
     console.error('[naradStorage] saveNaradMessages error', err);
   }
@@ -83,6 +91,7 @@ export async function saveNaradMessages(messages: Message[]): Promise<void> {
 export async function clearNaradMessages(): Promise<void> {
   try {
     await AsyncStorage.removeItem(MESSAGES_KEY);
+    await noteHistoryCleared(['narad_messages']);
   } catch (err) {
     console.error('[naradStorage] clearNaradMessages error', err);
   }
@@ -91,6 +100,9 @@ export async function clearNaradMessages(): Promise<void> {
 export async function clearNaradState(): Promise<void> {
   try {
     await AsyncStorage.multiRemove([CONTEXT_KEY, HISTORY_KEY, MESSAGES_KEY]);
+    // Cleared here means cleared on the account too (Profile's "clear Narad").
+    await noteHistoryCleared(['narad_messages', 'narad_history']);
+    await noteHistoryValueChanged('narad_context');
   } catch (err) {
     console.error('[naradStorage] clearNaradState error', err);
   }

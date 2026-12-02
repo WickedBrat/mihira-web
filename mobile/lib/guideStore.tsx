@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { noteHistoryValueChanged } from '@/lib/historyLedger';
+import { onHistoryUpdated } from '@/lib/historySync';
 
 export const GUIDE_STORAGE_KEY = '@aksha/guide';
 
@@ -14,6 +16,7 @@ export async function readGuide(): Promise<string | null> {
 export async function saveGuide(name: string): Promise<void> {
   try {
     await AsyncStorage.setItem(GUIDE_STORAGE_KEY, name);
+    void noteHistoryValueChanged('guide');
   } catch (err) {
     console.error('[guideStore] save error', err);
   }
@@ -22,6 +25,7 @@ export async function saveGuide(name: string): Promise<void> {
 export async function removeGuide(): Promise<void> {
   try {
     await AsyncStorage.removeItem(GUIDE_STORAGE_KEY);
+    void noteHistoryValueChanged('guide');
   } catch (err) {
     console.error('[guideStore] remove error', err);
   }
@@ -49,6 +53,10 @@ export function GuideProvider({ children }: { children: React.ReactNode }) {
     readGuide().then(value => {
       setGuide(value);
       setIsLoading(false);
+    });
+    // Sync (another phone's newer choice) or sign-out changed the stored guide: show it.
+    return onHistoryUpdated(() => {
+      void readGuide().then(setGuide);
     });
   }, []);
 

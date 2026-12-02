@@ -12,12 +12,12 @@ import { formatBirthDateTime, mergeDateAndTime } from '@/features/profile/utils'
 import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
 import { ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { obnButtonShadow, obnPressedStyle } from '@/features/onboarding-new/styles';
-import { getFirstSelectedAche, getOnboardingNewData, getVow, saveOnboardingNewCompletion } from '@/lib/onboardingNewStore';
+import { getFirstSelectedAche, getOnboardingNewData, saveOnboardingNewCompletion } from '@/lib/onboardingNewStore';
+import { setOnboardingCompleted } from '@/lib/onboardingStatus';
 
 export default function OnboardingNewS22() {
   const stored = getOnboardingNewData();
   const ache = getFirstSelectedAche(stored);
-  const vow = getVow(stored.vow);
   const name = stored.name || 'friend';
   const { isLoaded, isSignedIn, userId } = useAuth();
   const { saveField } = useProfile();
@@ -48,6 +48,12 @@ export default function OnboardingNewS22() {
       }
     }
 
+    // Completion is also kept on the phone, and the phone's value wins at launch, so an offline
+    // launch (or a failed server save above) never sends a finished user back into onboarding.
+    await setOnboardingCompleted(true).catch((err) => {
+      console.error('[onboarding-new] save local completion failed', err);
+    });
+
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     router.replace('/(tabs)');
   }, [isCompleting, isSignedIn, saveField, userId]);
@@ -64,7 +70,7 @@ export default function OnboardingNewS22() {
 
   const isBusy = isLoading || pendingCompletion || isCompleting;
 
-  const saveCallback = `You came in carrying ${ache.noun}, ${name}. You just began chapter one and made a vow to ${vow.name.replace('The ', 'the ')}. Start saving these results.`;
+  const saveCallback = `You came in carrying ${ache.noun}, ${name}. Save your details so Mihira can read your days from here.`;
 
   return (
     <OnboardingNewScreen>

@@ -4,7 +4,7 @@ Tracks progress against the 19-text "safe today" list from `/Users/Apple/Desktop
 
 | # | Text | Approx. verse count | Status | Notes |
 |---|---|---|---|---|
-| 1 | Bhagavad Gita | ~700 (18 ch.) | 🟡 In progress — Ch. 1 done (47/700 verses) | Sanskrit: sacred-texts.com/GRETIL. English: Telang (1882, chapter-level prose, not per-verse). |
+| 1 | Bhagavad Gita | 700 (18 ch.) | ✅ MVP corpus built — 701 passages in `core/scriptures/corpus/gita.json` (Devanagari, IAST, Mihira modern rendering [unreviewed draft], essence, tags, Swarupananda 1909 reference) | See `scripts/gita/README.md`. 4 hand-curated passages approved; 697 drafts await review; 27 renderings close to 1909 wording listed in `bhagavad-gita/build/similarity_report.json`. |
 | 2 | Rig Veda | ~10,600 mantras | ⚪ Not started | English: Griffith (1889–96). |
 | 3 | Sama Veda | ~1,140 mantras | ⚪ Not started | English: Griffith (1895). |
 | 4 | Krishna Yajurveda | — | ⚪ Not started | English: Keith (1914). |

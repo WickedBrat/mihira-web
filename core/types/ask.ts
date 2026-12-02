@@ -60,6 +60,17 @@ export interface ScriptureGuideResponse {
   action_steps: string[];
   follow_up_prompts: string[];
   safety: AskSafetyBoundary;
+  /** How well the answer is grounded; absent on safety and empty-retrieval responses. */
+  grounding?: AskGrounding;
+}
+
+export interface AskGrounding {
+  /** Model's own read of how directly the passages address the question. */
+  evidence_fit: 'strong' | 'partial' | 'none';
+  /** True when the first draft failed the grounding check and was rewritten. */
+  repaired: boolean;
+  /** Sentences or steps removed because they still failed after the repair. */
+  removed: number;
 }
 
 export interface AskContextV2 {

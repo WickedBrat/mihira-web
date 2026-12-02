@@ -128,12 +128,18 @@ describe('handleAskRequest end-to-end auth -> log wiring (integration)', () => {
     (logAskQuery as jest.Mock).mockImplementation(actualLog.logAskQuery);
 
     const mockGetUser = jest.fn().mockResolvedValue({ data: { user: { id: 'user_123' } }, error: null });
+    // Phase 2: the ask is saved as one row in user_queries. Plan and usage reads find nothing and
+    // the counting rpc says allowed, so the request goes ahead.
     const maybeSingle = jest.fn().mockResolvedValue({ data: null, error: null });
     const eq = jest.fn(() => ({ maybeSingle }));
     const select = jest.fn(() => ({ eq }));
-    const upsert = jest.fn().mockResolvedValue({ data: null, error: null });
-    const from = jest.fn(() => ({ select, upsert }));
-    const mockSupabaseClient = { auth: { getUser: mockGetUser }, from };
+    const insert = jest.fn().mockResolvedValue({ data: null, error: null });
+    const from = jest.fn(() => ({ select, insert }));
+    const rpc = jest.fn().mockResolvedValue({
+      data: [{ allowed: true, used: 1, period_start: '2026-11-30T00:00:00Z', period_end: '2026-12-30T00:00:00Z' }],
+      error: null,
+    });
+    const mockSupabaseClient = { auth: { getUser: mockGetUser }, from, rpc };
     mockCreateClient.mockReturnValueOnce(mockSupabaseClient as never);
 
     const response = await handleAskRequest(requestFor('What is dharma?', { authorization: 'Bearer good-token' }));
@@ -141,21 +147,15 @@ describe('handleAskRequest end-to-end auth -> log wiring (integration)', () => {
 
     expect(response.status).toBe(200);
     expect(mockGetUser).toHaveBeenCalledWith('good-token');
-    expect(from).toHaveBeenCalledWith('user_ask_queries');
-    expect(select).toHaveBeenCalledWith('queries');
-    expect(upsert).toHaveBeenCalledWith(
+    expect(from).toHaveBeenCalledWith('user_queries');
+    expect(from).not.toHaveBeenCalledWith('user_ask_queries');
+    expect(insert).toHaveBeenCalledWith(
       expect.objectContaining({
         user_id: 'user_123',
-        queries: expect.arrayContaining([
-          expect.objectContaining({
-            question: 'What is dharma?',
-            topic: 'career_dharma',
-            mode: 'quick',
-          }),
-        ]),
-        updated_at: expect.any(String),
+        route: 'ask',
+        query_text: 'What is dharma?',
+        answered: true,
       }),
-      { onConflict: 'user_id' },
     );
   });
 });

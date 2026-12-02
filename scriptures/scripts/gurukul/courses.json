@@ -1,0 +1,82 @@
+{
+  "_comment": "Gurukul courses (FEATURE_PLAN F7). One course per life topic; lessons are taken in order; one lesson = one passage + its explanation (generated once on the server) + a reflection prompt. status 'approved' = verse list approved by the product owner (2026-12-01); new courses start as 'proposed'. unlock 'vow' = opens when the user has kept a vow (F6).",
+  "courses": [
+    {
+      "id": "relationships",
+      "title": "Relationships",
+      "subtitle": "Kindness that holds when people are hard",
+      "unlock": "open",
+      "status": "approved",
+      "lessons": [
+        { "id": "relationships-1", "title": "Words that do no harm", "passage_id": "gita-17-15", "reflection_prompt": "Think of one conversation coming up this week. What is one true, kind thing you could say in it?" },
+        { "id": "relationships-2", "title": "Ill will toward no one", "passage_id": "gita-12-13", "reflection_prompt": "Who do you find it hardest to wish well right now? What would wishing them well look like in one small act?" },
+        { "id": "relationships-3", "title": "Their sorrow as your own", "passage_id": "gita-6-32", "reflection_prompt": "Recall someone close to you who is struggling. What might they be feeling that you haven't asked about?" },
+        { "id": "relationships-4", "title": "How anger takes the wheel", "passage_id": "gita-2-63", "reflection_prompt": "Remember the last time anger made you forget what mattered. What did it make you forget?" },
+        { "id": "relationships-5", "title": "The gentle qualities", "passage_id": "gita-16-2", "reflection_prompt": "Which of these qualities comes easily to you, and which would the people around you most like to see more of?" },
+        { "id": "relationships-6", "title": "Friend, stranger, rival", "passage_id": "gita-6-9", "reflection_prompt": "Where do you treat people differently depending on whether they are on your side? Name one place." },
+        { "id": "relationships-7", "title": "Easy to be near", "passage_id": "gita-12-15", "reflection_prompt": "What is one way you could be a calmer presence for the people you live or work with?" }
+      ]
+    },
+    {
+      "id": "leadership",
+      "title": "Leadership",
+      "subtitle": "Leading by example, for the good of all",
+      "unlock": "open",
+      "status": "approved",
+      "lessons": [
+        { "id": "leadership-1", "title": "Others do what you do", "passage_id": "gita-3-21", "reflection_prompt": "Someone is watching how you work. What standard are you setting for them without saying a word?" },
+        { "id": "leadership-2", "title": "Holding the world together", "passage_id": "gita-3-20", "reflection_prompt": "Who benefits when you do your work well, beyond yourself? Name them." },
+        { "id": "leadership-3", "title": "Working without clinging", "passage_id": "gita-3-25", "reflection_prompt": "What part of your work would you do differently if you cared less about the credit?" },
+        { "id": "leadership-4", "title": "Don't unsettle, show the way", "passage_id": "gita-3-26", "reflection_prompt": "Is there someone you keep correcting? How could you show them by example instead?" },
+        { "id": "leadership-5", "title": "The leader's nature", "passage_id": "gita-18-43", "reflection_prompt": "Which of these qualities do you lean on, and which one do you avoid when things get hard?" },
+        { "id": "leadership-6", "title": "Reflect, then choose", "passage_id": "gita-18-63", "reflection_prompt": "Krishna gives Arjuna everything and then leaves the choice to him. Where could you give someone the same trust?" }
+      ]
+    },
+    {
+      "id": "money",
+      "title": "Money",
+      "subtitle": "Earning, wanting and giving with a clear mind",
+      "unlock": "open",
+      "status": "approved",
+      "lessons": [
+        { "id": "money-1", "title": "Receiving and giving back", "passage_id": "gita-3-12", "reflection_prompt": "What have you received this month that you haven't given anything back for?" },
+        { "id": "money-2", "title": "The next thing, and the next", "passage_id": "gita-16-13", "reflection_prompt": "What is the 'next thing' you are sure will finally be enough? What happened the last time you got one?" },
+        { "id": "money-3", "title": "When wanting bends the means", "passage_id": "gita-16-12", "reflection_prompt": "Is there anywhere you are tempted to cut a corner for money? What would it cost you that isn't money?" },
+        { "id": "money-4", "title": "Full like the ocean", "passage_id": "gita-2-70", "reflection_prompt": "Which desire keeps flowing in and stirring you up? What would it be like to let it come without chasing it?" },
+        { "id": "money-5", "title": "A gift given rightly", "passage_id": "gita-17-20", "reflection_prompt": "Think of the last thing you gave. Did you expect anything back? What would giving without expecting look like?" },
+        { "id": "money-6", "title": "Content with what comes", "passage_id": "gita-12-19", "reflection_prompt": "What do you already have that you would miss most if it were gone?" }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Food",
+      "subtitle": "Eating in balance, eating as an offering",
+      "unlock": "open",
+      "status": "approved",
+      "lessons": [
+        { "id": "food-1", "title": "Neither too much nor too little", "passage_id": "gita-6-16", "reflection_prompt": "Where are you out of balance right now: eating, sleep, or rest? Pick one." },
+        { "id": "food-2", "title": "Balance ends sorrow", "passage_id": "gita-6-17", "reflection_prompt": "What is one small change to your daily rhythm that would bring more balance this week?" },
+        { "id": "food-3", "title": "Food that brings life", "passage_id": "gita-17-8", "reflection_prompt": "Which meal of your day leaves you feeling light and clear? What is in it?" },
+        { "id": "food-4", "title": "Food that burns", "passage_id": "gita-17-9", "reflection_prompt": "What do you reach for when you are stressed? How do you feel an hour later?" },
+        { "id": "food-5", "title": "Food that dulls", "passage_id": "gita-17-10", "reflection_prompt": "When do you eat without noticing what or how much? What is going on at those times?" },
+        { "id": "food-6", "title": "Cooking for others", "passage_id": "gita-3-13", "reflection_prompt": "Who could you share a meal with, or cook for, this week?" },
+        { "id": "food-7", "title": "The meal as an offering", "passage_id": "gita-4-24", "reflection_prompt": "Before your next meal, pause for one breath. What would you like to offer thanks for?" }
+      ]
+    },
+    {
+      "id": "the-steady-mind",
+      "title": "The Steady Mind",
+      "subtitle": "Opened by your kept vow: the person of settled wisdom",
+      "unlock": "vow",
+      "status": "approved",
+      "lessons": [
+        { "id": "the-steady-mind-1", "title": "Content in the self", "passage_id": "gita-2-55", "reflection_prompt": "When did you last feel content without needing anything to change? What was happening?" },
+        { "id": "the-steady-mind-2", "title": "Not shaken by sorrow", "passage_id": "gita-2-56", "reflection_prompt": "What shakes you most easily? What would 'not shaken' look like there, in practice?" },
+        { "id": "the-steady-mind-3", "title": "Good fortune, bad fortune", "passage_id": "gita-2-57", "reflection_prompt": "Recall one recent piece of good news and one bad. How long did each move you?" },
+        { "id": "the-steady-mind-4", "title": "Like a tortoise", "passage_id": "gita-2-58", "reflection_prompt": "Which sense pulls you away most often (a screen, a sound, a taste)? When could you draw it in today?" },
+        { "id": "the-steady-mind-5", "title": "Among things, yet free", "passage_id": "gita-2-64", "reflection_prompt": "What is one thing you like or dislike so strongly that it decides for you? How could you meet it more freely?" },
+        { "id": "the-steady-mind-6", "title": "Without 'mine'", "passage_id": "gita-2-71", "reflection_prompt": "What do you hold onto as 'mine' that would feel lighter held loosely?" }
+      ]
+    }
+  ]
+}

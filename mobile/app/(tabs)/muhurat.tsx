@@ -1,5 +1,5 @@
 // app/(tabs)/muhurat.tsx
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -21,6 +21,7 @@ import { useFocusEffect } from 'expo-router';
 import { layout } from '@/lib/theme';
 import { useTheme } from '@/lib/theme-context';
 import { useUsage } from '@/lib/usage';
+import { recordVowPart } from '@/lib/vow';
 import { useSubscription } from '@/lib/subscription';
 import { PaywallSheet } from '@/features/billing/PaywallSheet';
 import { analytics } from '@/lib/analytics';
@@ -52,7 +53,7 @@ export default function MuhuratScreen() {
   }, [today]);
   const { showToast } = useToast();
   const { isPlus, isLoaded: isSubscriptionLoaded, openCheckout, refreshSubscription } = useSubscription();
-  const { isAtLimit, isLoaded: isUsageLoaded, increment } = useUsage('muhurat');
+  const { isAtLimit, isLoaded: isUsageLoaded, refresh: refreshUsage } = useUsage('muhurat');
   const [paywallMode, setPaywallMode] = useState<'blocked' | null>(null);
   const [eventDescription, setEventDescription] = useState('');
   const [startDate, setStartDate] = useState(today);
@@ -61,7 +62,22 @@ export default function MuhuratScreen() {
   const [activeDateField, setActiveDateField] = useState<DateField>('start');
   const [isIosDateSheetOpen, setIsIosDateSheetOpen] = useState(false);
   const [iosPickerValue, setIosPickerValue] = useState(today);
-  const { rankedWindows, recommendation, confidence, suggestion, reasoning, warnings, festivalNote, location, isLoading, error } = useMuhurat(request);
+  const { rankedWindows, recommendation, confidence, suggestion, reasoning, warnings, festivalNote, location, isLoading, error, limitReached } = useMuhurat(request);
+
+  // The server counts free muhurat searches: re-read the count after each answer, and show the
+  // paywall when the server says the limit is reached.
+  useEffect(() => {
+    if (!request || isLoading) return;
+    void refreshUsage();
+    // A timing result is part of the Growth vow.
+    if (!error && !limitReached && (recommendation || rankedWindows.length)) {
+      void recordVowPart('timing').catch(() => {});
+    }
+    if (limitReached) {
+      analytics.paywallShown({ feature: 'muhurat', mode: 'blocked' });
+      setPaywallMode('blocked');
+    }
+  }, [error, isLoading, limitReached, rankedWindows.length, recommendation, refreshUsage, request]);
 
   const { colors } = useTheme();
 
@@ -134,14 +150,10 @@ export default function MuhuratScreen() {
       return;
     }
 
-    if (!isPlus) {
-      if (isAtLimit) {
-        analytics.paywallShown({ feature: 'muhurat', mode: 'blocked' });
-        setPaywallMode('blocked');
-        return;
-      }
-
-      await increment();
+    if (!isPlus && isAtLimit) {
+      analytics.paywallShown({ feature: 'muhurat', mode: 'blocked' });
+      setPaywallMode('blocked');
+      return;
     }
 
     runQuery();

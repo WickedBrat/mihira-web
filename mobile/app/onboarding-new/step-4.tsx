@@ -22,7 +22,7 @@ export default function OnboardingNewS4() {
     if (!trimmed) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setOnboardingNewData({ name: trimmed });
-    router.push('/onboarding-new/step-5');
+    router.push('/onboarding-new/step-7');
   }
 
   return (

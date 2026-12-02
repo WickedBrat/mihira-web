@@ -10,6 +10,7 @@ import {
 import type { Session, User } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import { getSupabaseClient } from '@/lib/supabase';
+import { deleteAccountAndLocalData } from '@/lib/accountDeletion';
 
 type EmailAddress = {
   emailAddress: string;
@@ -199,11 +200,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const deleteAccount = useCallback(async () => {
-    const client = getSupabaseClient();
-    const { error } = await client.rpc('delete_current_user');
-    if (error) throw error;
-
-    await client.auth.signOut().catch(() => {});
+    await deleteAccountAndLocalData(getSupabaseClient());
     setSession(null);
   }, []);
 

@@ -10,6 +10,9 @@ import type {
   ScriptureSource,
 } from '@core/types/ask';
 import { apiFetch } from '@/lib/apiFetch';
+import { onHistoryUpdated } from '@/lib/historySync';
+import { recordVowPart } from '@/lib/vow';
+import { readUsageLimit, UsageLimitError, type UsageLimitInfo } from '@/lib/usageClient';
 import { getSupabaseClient } from '@/lib/supabase';
 import { analytics } from '@/lib/analytics';
 import {
@@ -27,7 +30,14 @@ import {
 
 const PAGE_SIZE = 12;
 
-export function useAskState() {
+export interface UseAskStateOptions {
+  /** The server refused the question with 429 (free limit reached): show the paywall. */
+  onUsageLimit?: (info: UsageLimitInfo) => void;
+}
+
+export function useAskState(options: UseAskStateOptions = {}) {
+  const onUsageLimitRef = useRef(options.onUsageLimit);
+  onUsageLimitRef.current = options.onUsageLimit;
   const { user } = useUser();
   const allMessagesRef = useRef<AskChatItem[]>([]);
   const [messages, setMessages] = useState<AskChatItem[]>([]);
@@ -59,6 +69,10 @@ export function useAskState() {
     };
 
     load();
+    // History synced from the account (or cleared at sign-out): show the phone's new copy.
+    return onHistoryUpdated(() => {
+      void load();
+    });
   }, []);
 
   useEffect(() => {
@@ -149,12 +163,17 @@ export function useAskState() {
         }),
       });
 
+      const limit = await readUsageLimit(response, 'ask');
+      if (limit) throw new UsageLimitError(limit);
+
       if (!response.ok) {
         const errData = await response.json().catch(() => ({ error: `HTTP ${response.status}` }));
         throw new Error((errData as { error?: string }).error ?? `HTTP ${response.status}`);
       }
 
       const parsed = await response.json() as ScriptureGuideResponse;
+      // An answered Saarthi question is part of the Mastery vow.
+      void recordVowPart('saarthi').catch(() => {});
       const assistantMessage: AskChatItem = {
         id: `ask-ai-${Date.now()}`,
         kind: 'assistant_response',
@@ -193,6 +212,15 @@ export function useAskState() {
       ];
       await saveAskHistory(nextHistory);
     } catch (err) {
+      if (err instanceof UsageLimitError) {
+        // Not an error to show in the chat: take the question back out (it was not answered) and
+        // put it back in the input, then let the screen show the paywall.
+        allMessagesRef.current = allMessagesRef.current.filter((item) => item.id !== userMessage.id);
+        setMessages((prev) => prev.filter((item) => item.id !== userMessage.id));
+        setInputText(trimmed);
+        onUsageLimitRef.current?.(err.info);
+        return;
+      }
       console.error('[ask] sendMessage error:', err);
       const errorMessage: AskChatItem = {
         id: `ask-ai-error-${Date.now()}`,

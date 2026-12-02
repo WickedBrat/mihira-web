@@ -2,6 +2,8 @@ import { generateScriptureGuide } from '../../ai/askService';
 import { serverErrorResponse } from '../errorResponse';
 import { getAuthenticatedSupabaseClient } from '../auth';
 import { logAskQuery } from '../askQueryLog';
+import { saveUserQuery } from '../queryLog';
+import { limitReachedResponse, releaseUsage, reserveUsage } from '../usage';
 import type { AskHistoryTurn, AskResponseMode, AskContextV2 } from '../../types/ask';
 
 function isMode(value: unknown): value is AskResponseMode {
@@ -29,24 +31,41 @@ export async function handleAskRequest(request: Request): Promise<Response> {
       return Response.json({ error: 'mode must be quick, deep, or compare' }, { status: 400 });
     }
 
-    const response = await generateScriptureGuide({
-      message: body.message,
-      mode: body.mode,
-      userContext: body.userContext,
-      history: body.history,
-    });
+    const message = body.message;
+    const mode = body.mode;
 
-    getAuthenticatedSupabaseClient(request)
-      .then((auth) => {
-        if (!auth) return;
-        return logAskQuery(auth.supabase, auth.userId, {
-          question: body.message as string,
+    // Signed-in free users are counted (5 per 30 days); tokenless requests behave as before.
+    const auth = await getAuthenticatedSupabaseClient(request).catch(() => null);
+    const reservation = auth ? await reserveUsage(auth, 'ask') : null;
+    if (reservation?.status === 'limited') return limitReachedResponse(reservation);
+
+    let response;
+    try {
+      response = await generateScriptureGuide({
+        message,
+        mode,
+        userContext: body.userContext,
+        history: body.history,
+      });
+    } catch (err) {
+      if (auth && reservation) {
+        // Only answered requests count; the failed one is still saved, after the response.
+        void releaseUsage(auth, reservation);
+        void saveUserQuery(auth.supabase, auth.userId, { route: 'ask', text: message, answered: false });
+      }
+      throw err;
+    }
+
+    if (auth) {
+      Promise.resolve()
+        .then(() => logAskQuery(auth.supabase, auth.userId, {
+          question: message,
           topic: response.topic,
-          mode: body.mode as AskResponseMode,
+          mode,
           timestamp: new Date().toISOString(),
-        });
-      })
-      .catch(() => {});
+        }))
+        .catch(() => {});
+    }
 
     return Response.json(response);
   } catch (err) {

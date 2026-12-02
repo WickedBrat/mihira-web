@@ -1,94 +1,161 @@
-import React from 'react';
-import {
-  Pressable,
-  View,
-  Image,
-  useWindowDimensions,
-} from 'react-native';
+import React, { useCallback, useMemo, useState } from 'react';
+import { Pressable, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { BookOpen, ChevronRight, Flame } from 'lucide-react-native';
+import type { AskTopic } from '@core/types/ask';
+import { recommendCourses } from '@core/gurukul/recommend';
 import { Text } from '@/components/ui/Text';
-import { LinearGradient } from 'expo-linear-gradient';
-import { layout } from '@/lib/theme';
-import { useTheme } from '@/lib/theme-context';
-import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { analytics } from '@/lib/analytics';
+import { loadAskContext, loadAskHistory } from '@/lib/askStorage';
+import { useVow } from '@/features/vow/useVow';
+import { BadgeShelf } from '@/features/gurukul/Badges';
+import { CategoryCard } from '@/features/gurukul/CategoryCard';
+import { FeaturedCard } from '@/features/gurukul/FeaturedCard';
+import { ForYouCard } from '@/features/gurukul/ForYouCard';
+import { GurukulAccessSheet } from '@/features/gurukul/GurukulAccessSheet';
+import { GurukulScreenShell, SectionLabel, useGurukulPalette } from '@/features/gurukul/GurukulScreenShell';
+import { VowStrip } from '@/features/gurukul/VowStrip';
+import { continueLesson, courseProgress, getCourse, gurukul } from '@/features/gurukul/content';
+import { isCourseOpen } from '@/features/gurukul/access';
+import { CourseIcon, courseAccent } from '@/features/gurukul/courseStyle';
+import { badgeViews, useGurukulProgress } from '@/features/gurukul/useGurukulProgress';
+import { useLessonAccess } from '@/features/gurukul/useLessonAccess';
+
+async function loadRecentAskTopics(): Promise<AskTopic[]> {
+  const [history, context] = await Promise.all([loadAskHistory(), loadAskContext()]);
+  const topics = history.map((h) => h.topic).reverse(); // stored oldest first
+  if (context.lastTopic && topics[0] !== context.lastTopic) topics.unshift(context.lastTopic);
+  return topics;
+}
 
 export default function GurukulScreen() {
-  const { colors, isDark } = useTheme();
-  const insets = useSafeAreaInsets();
-  const { height } = useWindowDimensions();
-  const heroHeight = Math.min(Math.max(height * 0.32, 260), 340);
-  const sheetOverlap = 30;
+  const { badge, body, colors } = useGurukulPalette();
+  const { progress, completedCount, streak, isLoaded } = useGurukulProgress();
+  const { status: vowStatus } = useVow();
+  const { vowKept, signedIn, openLesson, accessSheet } = useLessonAccess();
+  const [recentTopics, setRecentTopics] = useState<AskTopic[]>([]);
+  const badges = badgeViews(progress, vowKept);
 
-  const panelColor = isDark ? '#15110d' : colors.surface;
-  const badgeColor = isDark ? '#e8b25b' : '#a56a18';
-  const bodyColor = isDark ? 'rgba(255,244,226,0.76)' : colors.onSurfaceVariant;
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      void loadRecentAskTopics().then((t) => { if (active) setRecentTopics(t); });
+      return () => { active = false; };
+    }, [])
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      if (isLoaded) analytics.gurukulViewed({ completed_count: completedCount, streak, badge_count: badges.length });
+      // Once per focus, after progress has loaded.
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isLoaded])
+  );
+
+  const openCourses = useMemo(() => gurukul.courses.filter((c) => isCourseOpen(c, vowKept)), [vowKept]);
+  const forYou = useMemo(() => recommendCourses(recentTopics, openCourses, 2), [recentTopics, openCourses]);
+  const next = continueLesson(progress, forYou[0], openCourses);
+  const isNewUser = completedCount === 0 && !progress.current;
+
+  const openCourse = (courseId: string, source: 'continue' | 'for_you' | 'courses') => {
+    analytics.gurukulCourseOpened({ course_id: courseId, source });
+    router.push({ pathname: '/gurukul/course/[id]', params: { id: courseId } });
+  };
 
   return (
-    <View className="flex-1 bg-surface">
-      <View className="absolute inset-x-0 top-0 overflow-hidden" style={{ height: heroHeight }}>
-        <Image
-          source={{ uri: 'https://raw.githubusercontent.com/WickedBrat/images/refs/heads/master/mihira/gurukul_coming_soon.webp' }}
-          className="absolute"
-          resizeMode="cover"
-          style={{
-            top: -36,
-            backgroundColor: 'black',
-            height: heroHeight + 56,
-            width: '100%',
-            transform: [{ scale: 1.02 }],
-          }}
-        />
-        <View
-          className="absolute left-6 right-6 top-0 rounded-b-[36px]"
-          style={{
-            height: heroHeight - 18,
-            backgroundColor: 'rgba(255,255,255,0.03)',
-          }}
-        />
+    <GurukulScreenShell bottomInset={110} testID="gurukul-home" overlay={<GurukulAccessSheet {...accessSheet} />}>
+      <Text className="mb-2 font-label text-[11px] uppercase tracking-[2px]" style={{ color: badge }}>
+        Gurukul
+      </Text>
+      <Text className="font-headline-extra text-[38px] leading-[44px] tracking-[-0.8px] text-on-surface">
+        Wisdom for your life
+      </Text>
+      <View className="mt-3 flex-row items-center gap-2" testID="gurukul-stats">
+        <Flame size={14} color={badge} />
+        <Text className="font-body text-sm" style={{ color: body }}>
+          {completedCount} {completedCount === 1 ? 'lesson' : 'lessons'} · {streak}-day streak · {badges.length} {badges.length === 1 ? 'badge' : 'badges'}
+        </Text>
       </View>
 
-      <SafeAreaView className="flex-1" edges={['top']}>
-        <View className="flex-1" style={{ paddingTop: heroHeight - sheetOverlap }}>
-          <View
-            className="flex-1 rounded-t-[34px]"
-            style={{
-              backgroundColor: panelColor,
-              paddingHorizontal: layout.screenPaddingX,
-              paddingTop: 24,
-              paddingBottom: Math.max(insets.bottom + 110, 132),
-            }}
-          >
-            <View className="items-center">
-              <Text
-                className="mb-2 font-label text-[11px] uppercase tracking-[2px]"
-                style={{ color: badgeColor }}
-              >
-                Gurukul
-              </Text>
-              <Text
-                className="text-center font-headline-extra text-[40px] tracking-[-0.8px]"
-                style={{ color: colors.onSurface }}
-              >
-                Coming Soon
-              </Text>
-              <Text
-                className="mt-3 max-w-[292px] text-center font-body text-base leading-[24px]"
-                style={{ color: bodyColor }}
-              >
-                A guided library of wisdom, breathwork, and philosophy is on the way.
-              </Text>
-              <Pressable
-                accessibilityRole="button"
-                className="mt-7 rounded-full border px-5 py-3 active:opacity-80"
-                style={{ borderColor: `${colors.secondaryFixed}55`, backgroundColor: `${colors.secondaryFixed}12` }}
-                onPress={() => router.push('/ask')}
-              >
-                <Text className="font-label text-sm text-secondary-fixed">Explore Guidance</Text>
-              </Pressable>
-            </View>
-          </View>
+      {vowStatus ? <VowStrip status={vowStatus} /> : null}
+
+      {next ? (
+        <View className="mt-6">
+          <FeaturedCard
+            eyebrow={isNewUser ? 'Start here' : 'Continue'}
+            title={next.title}
+            description={gurukul.passages[next.passage_id]?.relevance_reason ?? ''}
+            duration={`Lesson ${next.index + 1} · ${getCourse(next.course_id)?.title ?? ''}`}
+            ctaLabel={progress.current?.lessonId === next.id ? 'Continue lesson' : 'Begin lesson'}
+            onBegin={() => openLesson(next.id)}
+          />
         </View>
-      </SafeAreaView>
-    </View>
+      ) : null}
+
+      {forYou.length && !isNewUser ? (
+        <>
+          <SectionLabel>For you</SectionLabel>
+          <View className="gap-3">
+            {forYou.map((c) => (
+              <ForYouCard key={c.id} course={c} done={courseProgress(c, progress).done} onPress={() => openCourse(c.id, 'for_you')} />
+            ))}
+          </View>
+        </>
+      ) : null}
+
+      <SectionLabel>Courses</SectionLabel>
+      <View className="gap-3">
+        {chunk(gurukul.courses, 2).map((row) => (
+          <View key={row.map((c) => c.id).join()} className="flex-row gap-3">
+            {row.map((c) => {
+              const { done, total } = courseProgress(c, progress);
+              const open = isCourseOpen(c, vowKept);
+              return (
+                <CategoryCard
+                  key={c.id}
+                  testID={`course-card-${c.id}`}
+                  icon={<CourseIcon courseId={c.id} />}
+                  title={c.title}
+                  sessionCount={open ? `${done}/${total} lessons` : 'Opens with a kept vow'}
+                  progress={total ? done / total : 0}
+                  accentColor={courseAccent(c.id)}
+                  locked={!open}
+                  onPress={() => openCourse(c.id, 'courses')}
+                />
+              );
+            })}
+            {row.length === 1 ? <View className="flex-1" /> : null}
+          </View>
+        ))}
+      </View>
+
+      <SectionLabel>Your badges</SectionLabel>
+      <BadgeShelf badges={badges} signedIn={signedIn} />
+
+      <SectionLabel>Read the Gita</SectionLabel>
+      <Pressable
+        testID="open-reader"
+        accessibilityRole="button"
+        onPress={() => router.push('/gurukul/gita')}
+        className="flex-row items-center gap-4 rounded-3xl border border-black/[0.05] bg-[rgba(232,225,212,0.6)] p-5 active:opacity-80 dark:border-white/[0.04] dark:bg-[rgba(37,38,38,0.6)]"
+      >
+        <View className="h-12 w-12 items-center justify-center rounded-2xl" style={{ backgroundColor: `${badge}1F` }}>
+          <BookOpen size={20} color={badge} />
+        </View>
+        <View className="flex-1">
+          <Text className="font-headline text-xl text-on-surface">The Bhagavad Gita</Text>
+          <Text className="mt-0.5 font-body text-xs text-on-surface-variant">
+            {gurukul.chapters.length} chapters · {gurukul.chapters.reduce((n, c) => n + c.verse_count, 0)} verses · always free
+          </Text>
+        </View>
+        <ChevronRight size={16} color={colors.onSurfaceVariant} />
+      </Pressable>
+    </GurukulScreenShell>
   );
+}
+
+function chunk<T>(items: T[], size: number): T[][] {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
 }

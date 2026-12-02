@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import {
   View,
 } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { ConstellationLoader } from '@/components/ui/ConstellationLoader';
 import { FocusAreaCard } from './FocusAreaCard';
+import { sortFocusAreasByTime } from './focusAreaOrder';
 import type { BirthChart } from '@core/vedic/types';
 import type { DailyFocusArea } from '@core/types/dailyAlignment';
 
@@ -17,6 +18,9 @@ interface Props {
 }
 
 export function DailyAlignmentCard({ chart, focusAreas, gender, isLoading, error }: Props) {
+  // Cards follow the day: earliest window first, "Any time today" last.
+  const orderedFocusAreas = useMemo(() => sortFocusAreasByTime(focusAreas), [focusAreas]);
+
   if (isLoading) {
     return (
       <View className="py-2">
@@ -42,12 +46,12 @@ export function DailyAlignmentCard({ chart, focusAreas, gender, isLoading, error
 
   return (
     <View>
-      {focusAreas.map((area, index) => (
+      {orderedFocusAreas.map((area, index) => (
         <FocusAreaCard
           key={area.area}
           focusArea={area}
           gender={gender}
-          isLast={index === focusAreas.length - 1}
+          isLast={index === orderedFocusAreas.length - 1}
         />
       ))}
     </View>

@@ -82,6 +82,11 @@ export async function scheduleDailyDayPreviewNotificationAsync(
   return { status: 'scheduled', identifier };
 }
 
+export async function cancelDailyDayPreviewNotificationAsync(): Promise<void> {
+  if (Platform.OS === 'web') return;
+  await Notifications.cancelScheduledNotificationAsync(DAILY_DAY_PREVIEW_NOTIFICATION_ID).catch(() => {});
+}
+
 export function getNotificationResponseRoute(
   response: Notifications.NotificationResponse | null | undefined
 ) {

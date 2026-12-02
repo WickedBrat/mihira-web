@@ -12,6 +12,9 @@ import {
   type MuhuratDayContext,
 } from '../../ai/prompts';
 import { serverErrorResponse } from '../errorResponse';
+import { getAuthenticatedSupabaseClient } from '../auth';
+import { saveUserQuery } from '../queryLog';
+import { limitReachedResponse, releaseUsage, reserveUsage } from '../usage';
 import { resolveLocation, type LocationHints, type RequestLocation } from '../location';
 import { getMuhuratWindowsForRange, getTithiAt, sunriseSunset } from '../../vedic/muhurat';
 import type { MuhuratWindow } from '../../vedic/types';
@@ -175,7 +178,38 @@ async function computeLocal(body: MuhuratBody, start: Date, end: Date, loc: Requ
   });
 }
 
+/**
+ * Muhurat search. Signed-in free users get 3 per 30 days (429 after that); only answered searches
+ * count, and each signed-in search is saved to user_queries after the answer. Tokenless requests
+ * behave exactly as before.
+ */
 export async function handleMuhuratWisdomRequest(request: Request): Promise<Response> {
+  if (!request.headers.get('authorization')) return computeMuhuratResponse(request);
+
+  const auth = await getAuthenticatedSupabaseClient(request).catch(() => null);
+  if (!auth) return computeMuhuratResponse(request);
+
+  let eventDescription = '';
+  try {
+    const peek = (await request.clone().json()) as { eventDescription?: unknown };
+    if (typeof peek.eventDescription === 'string') eventDescription = peek.eventDescription;
+  } catch {
+    // Invalid JSON: computeMuhuratResponse answers with its usual error.
+  }
+
+  const reservation = await reserveUsage(auth, 'muhurat');
+  if (reservation.status === 'limited') return limitReachedResponse(reservation);
+
+  const response = await computeMuhuratResponse(request);
+  if (!response.ok) void releaseUsage(auth, reservation);
+  // Validation errors (400) never reached the model; anything else is a real attempt, saved either way.
+  if (response.status !== 400) {
+    void saveUserQuery(auth.supabase, auth.userId, { route: 'muhurat', text: eventDescription, answered: response.ok });
+  }
+  return response;
+}
+
+async function computeMuhuratResponse(request: Request): Promise<Response> {
   try {
     const body = await request.json() as MuhuratBody;
     const { eventDescription, startDate, endDate } = body;

@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import {
+  Platform,
   ScrollView,
   View,
 } from 'react-native';
@@ -11,6 +12,11 @@ import { PageFooter } from '@/components/ui/PageFooter';
 import { useGuide } from '@/lib/guideStore';
 import { ProfileAuthSheet } from '@/features/profile/components/ProfileAuthSheet';
 import { ProfileFields } from '@/features/profile/components/ProfileFields';
+import { DailyReminderCard, DailyReminderTimeSheet } from '@/features/profile/components/DailyReminderCard';
+import { useDailyReminder } from '@/features/profile/useDailyReminder';
+import { useVow } from '@/features/vow/useVow';
+import { VowProfileCard } from '@/features/vow/VowProfileCard';
+import { GurukulBadgesCard } from '@/features/gurukul/GurukulBadgesCard';
 import { ProfileHeader } from '@/features/profile/components/ProfileHeader';
 import { ProfileHero } from '@/features/profile/components/ProfileHero';
 import { ProfileSettingsSheet } from '@/features/profile/components/ProfileSettingsSheet';
@@ -26,7 +32,7 @@ import { useSignIn } from '@/features/auth/useSignIn';
 import { useSubscription } from '@/lib/subscription';
 import { PlansScreen } from '@/features/billing/PlansScreen';
 import { layout } from '@/lib/theme';
-import { clearCachedProfile } from '@/lib/profileStorage';
+import { clearDeviceStateAfterSignOut } from '@/lib/signOutCleanup';
 import { clearCachedDailyAlignment } from '@/lib/dailyAlignmentStorage';
 import { router } from 'expo-router';
 import { useFocusEffect } from 'expo-router';
@@ -36,7 +42,6 @@ import { deriveMoonProfileFromBirthDt } from '@core/vedic/moonProfile';
 import { clearAskState } from '@/lib/askStorage';
 import { clearNaradState } from '@/lib/naradStorage';
 import { clearOnboardingCompleted } from '@/lib/onboardingStatus';
-import { resetOnboardingData } from '@/lib/onboardingStore';
 import { resetOnboardingNewData } from '@/lib/onboardingNewStore';
 
 const ENABLE_DEV_BUTTONS = Constants.expoConfig?.extra?.enableDevButtons === true;
@@ -54,6 +59,9 @@ export default function ProfileScreen() {
   const { clearGuide } = useGuide();
   const { isPlus, openCheckout, openCustomerCenter, refreshSubscription } = useSubscription();
   const [isPlansOpen, setIsPlansOpen] = useState(false);
+  const dailyReminder = useDailyReminder(signedIn ? userId : null);
+  const vow = useVow();
+  const [isReminderTimeSheetOpen, setIsReminderTimeSheetOpen] = useState(false);
 
   useFocusEffect(
     React.useCallback(() => {
@@ -112,6 +120,23 @@ export default function ProfileScreen() {
 
         <ProfileFields profile={profile} moonProfile={moonProfile} />
 
+        {vow.status ? (
+          <VowProfileCard status={vow.status} onChangeVow={(next) => void vow.changeVow(next)} />
+        ) : null}
+
+        <GurukulBadgesCard vowKept={Boolean(vow.status?.everKept)} />
+
+        {Platform.OS !== 'web' && dailyReminder.setting ? (
+          <DailyReminderCard
+            setting={dailyReminder.setting}
+            onChangeEnabled={(enabled) => void dailyReminder.setEnabled(enabled)}
+            onChangeMinutes={(minutes) => void dailyReminder.setMinutes(minutes)}
+            onOpenIosTimeSheet={() => setIsReminderTimeSheetOpen(true)}
+            sacredDaysEnabled={dailyReminder.sacredDaysEnabled}
+            onChangeSacredDaysEnabled={(enabled) => void dailyReminder.setSacredDaysEnabled(enabled)}
+          />
+        ) : null}
+
         {ENABLE_DEV_BUTTONS && (
           <View className="gap-3">
             <SacredButton
@@ -130,8 +155,7 @@ export default function ProfileScreen() {
               label="Trigger Onboarding Flow"
               onPress={async () => {
                 await clearOnboardingCompleted({ userId: signedIn ? userId : null });
-                resetOnboardingData();
-                resetOnboardingNewData();
+                await resetOnboardingNewData();
                 router.push('/onboarding-new');
               }}
               variant="secondary"
@@ -177,14 +201,17 @@ export default function ProfileScreen() {
           try {
             analytics.userSignedOut();
             posthog.reset();
+            const signedOutUserId = userId;
             await signOut();
-            await clearCachedProfile();
+            await clearDeviceStateAfterSignOut(signedOutUserId);
             closeSettingsSheet();
             showToast({
               type: 'success',
               title: 'Signed out',
               message: 'Your account session has been cleared.',
             });
+            // Whoever uses the app next starts from the beginning of onboarding.
+            router.replace('/onboarding-new');
           } catch (error) {
             console.error('[profile] sign out error', error);
             showToast({
@@ -195,6 +222,18 @@ export default function ProfileScreen() {
           }
         }}
       />
+
+      {Platform.OS === 'ios' && dailyReminder.setting ? (
+        <DailyReminderTimeSheet
+          visible={isReminderTimeSheetOpen}
+          minutes={dailyReminder.setting.minutes}
+          onClose={() => setIsReminderTimeSheetOpen(false)}
+          onConfirm={(minutes) => {
+            setIsReminderTimeSheetOpen(false);
+            void dailyReminder.setMinutes(minutes);
+          }}
+        />
+      ) : null}
 
       <ProfileAuthSheet
         visible={isAuthSheetOpen}

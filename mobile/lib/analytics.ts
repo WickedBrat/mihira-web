@@ -61,6 +61,31 @@ export const analytics = {
   paywallProceedTapped: (props: { feature: 'ask' | 'muhurat' }) =>
     posthog.capture('paywall_proceed_tapped', props),
 
+  // Gurukul. Never send reflection text.
+  gurukulViewed: (props: { completed_count: number; streak: number; badge_count: number }) =>
+    posthog.capture('gurukul_viewed', props),
+
+  gurukulCourseOpened: (props: { course_id: string; source: 'continue' | 'for_you' | 'courses' }) =>
+    posthog.capture('gurukul_course_opened', props),
+
+  gurukulLessonStarted: (props: { lesson_id: string; course_id: string; resumed: boolean }) =>
+    posthog.capture('gurukul_lesson_started', props),
+
+  gurukulStepViewed: (props: { lesson_id: string; step_index: number; step_type: string }) =>
+    posthog.capture('gurukul_step_viewed', props),
+
+  gurukulLessonCompleted: (props: { lesson_id: string; course_id: string; streak: number; completed_count: number; signed_in: boolean }) =>
+    posthog.capture('gurukul_lesson_completed', props),
+
+  gurukulLessonLocked: (props: { lesson_id: string; course_id: string; reason: 'vow' | 'signin' | 'order' }) =>
+    posthog.capture('gurukul_lesson_locked', props),
+
+  gurukulReaderChapterOpened: (props: { chapter: number; from_cache: boolean }) =>
+    posthog.capture('gurukul_reader_chapter_opened', props),
+
+  gurukulAskHandoff: (props: { source: 'lesson' | 'reader'; lesson_id?: string; verse_id?: string }) =>
+    posthog.capture('gurukul_ask_handoff', props),
+
   // Revenue
   subscriptionUpgraded: (props: { plan: string; simulated?: boolean }) =>
     posthog.capture('subscription_upgraded', props),

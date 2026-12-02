@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getSupabaseClient } from '@/lib/supabase';
 import { withTimeout } from '@/lib/withTimeout';
+import { fetchEngineSacredDayById, fetchEngineSacredDays, isEngineSacredDayId } from '@/lib/sacredDaysClient';
 
 const SUPABASE_TIMEOUT_MS = 15000;
 
@@ -13,7 +14,8 @@ export function getLocalCalendarDateKey(date = new Date()) {
 }
 
 export interface CalendarEvent {
-  id: number;
+  /** A number for hand-entered aksha_calendar rows; a string like "diwali-2026-11-08" for engine days. */
+  id: number | string;
   title: string;
   date: string;
   tag: string | null;
@@ -22,6 +24,21 @@ export interface CalendarEvent {
   mantra: string | null;
   rituals: string[] | null;
   image_url: string | null;
+}
+
+function sameTitle(a: string, b: string): boolean {
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, '');
+  return norm(a) === norm(b);
+}
+
+/**
+ * Hand-entered aksha_calendar rows and the festival engine's days for the user's city, merged.
+ * A table row wins over an engine day with the same title on the same date. Either source failing
+ * leaves the other's days; both failing is an error.
+ */
+export function mergeCalendarEvents(tableRows: CalendarEvent[], engineDays: CalendarEvent[]): CalendarEvent[] {
+  const extra = engineDays.filter((day) => !tableRows.some((row) => row.date === day.date && sameTitle(row.title, day.title)));
+  return [...tableRows, ...extra].sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export function useCalendarEvents(dateOverride?: string) {
@@ -40,17 +57,27 @@ export function useCalendarEvents(dateOverride?: string) {
       try {
         const today = dateOverride ?? getLocalCalendarDateKey();
         const client = await getClient();
-        const { data, error: err } = await withTimeout(
-          client
-            .from('aksha_calendar')
-            .select('*')
-            .eq('date', today),
-          SUPABASE_TIMEOUT_MS,
-          'Calendar request timed out. Check Supabase connectivity.'
-        );
+        const [table, engine] = await Promise.allSettled([
+          withTimeout(
+            client
+              .from('aksha_calendar')
+              .select('*')
+              .eq('date', today),
+            SUPABASE_TIMEOUT_MS,
+            'Calendar request timed out. Check Supabase connectivity.'
+          ).then(({ data, error: err }) => {
+            if (err) throw err;
+            return (data ?? []) as CalendarEvent[];
+          }),
+          fetchEngineSacredDays(today, 1),
+        ]);
 
-        if (err) throw err;
-        if (!isCancelled) setEvents(data ?? []);
+        if (table.status === 'rejected' && engine.status === 'rejected') throw table.reason;
+        const merged = mergeCalendarEvents(
+          table.status === 'fulfilled' ? table.value : [],
+          engine.status === 'fulfilled' ? engine.value : [],
+        );
+        if (!isCancelled) setEvents(merged);
       } catch (e) {
         if (!isCancelled) setError(e instanceof Error ? e.message : 'Failed to fetch events');
       } finally {
@@ -65,7 +92,8 @@ export function useCalendarEvents(dateOverride?: string) {
   return { events, isLoading, error };
 }
 
-export function useCalendarEventById(id: number | null) {
+/** `id` is a table row's number or an engine day's string id, as found in the route. */
+export function useCalendarEventById(id: number | string | null) {
   const [event, setEvent] = useState<CalendarEvent | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,6 +112,13 @@ export function useCalendarEventById(id: number | null) {
 
     const fetch = async () => {
       try {
+        if (isEngineSacredDayId(id)) {
+          const day = await fetchEngineSacredDayById(id);
+          if (!day) throw new Error('Sacred day not found');
+          if (!isCancelled) setEvent(day);
+          return;
+        }
+
         const client = await getClient();
         const { data, error: err } = await withTimeout(
           client

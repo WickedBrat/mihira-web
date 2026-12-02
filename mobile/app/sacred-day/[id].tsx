@@ -27,8 +27,9 @@ const ACCENT_COLOR = '#e8a020';
 
 export default function SacredDayDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const numericId = id ? parseInt(id, 10) : null;
-  const { event: day, isLoading, error } = useCalendarEventById(numericId);
+  // Hand-entered rows have numeric ids; festival-engine days have ids like "diwali-2026-11-08".
+  const eventId = !id ? null : /^\d+$/.test(id) ? parseInt(id, 10) : id;
+  const { event: day, isLoading, error } = useCalendarEventById(eventId);
 
   if (isLoading) {
     return (

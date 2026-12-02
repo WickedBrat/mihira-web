@@ -52,7 +52,7 @@ export default function OnboardingNewS21() {
               </View>
               <View>
                 <Text className="font-manrope-bold text-[10px] tracking-[1.5px] text-obn-muted-dim">VOW</Text>
-                <Text className="font-serif-medium text-[17px] text-obn-text">{vow.name} · 21 days</Text>
+                <Text className="font-serif-medium text-[17px] text-obn-text">{vow.name} · {vow.min} days</Text>
               </View>
             </View>
           </View>

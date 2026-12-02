@@ -3,8 +3,7 @@ import { AppState, Platform } from 'react-native';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/components/ui/ToastProvider';
 import { analytics } from '@/lib/analytics';
-import { getSupabaseClient } from '@/lib/supabase';
-import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
+import { fetchUsage } from '@/lib/usageClient';
 import {
   getRevenueCatUiUnavailableMessage,
   getPaywallResult,
@@ -144,49 +143,16 @@ export function useSubscription(): UseSubscriptionReturn {
 
   const isInitializingRef = useRef(false);
   const isOpeningPaywallRef = useRef(false);
-  const lastMirroredPlanKeyRef = useRef<string | null>(null);
 
   const apiKey = useMemo(() => getRevenueCatApiKey(), []);
   const entitlementId = useMemo(() => getRevenueCatEntitlementId(), []);
   const modules = useMemo(() => loadRevenueCatModules(), []);
   const hasResolvedPlanState = !isSignedIn || isLoaded || source === 'revenuecat';
 
-  const getClient = useCallback(async () => {
-    if (!isSignedIn || !userId) return null;
 
-    try {
-      return getSupabaseClient();
-    } catch (error) {
-      console.error('[useSubscription] supabase client error', error);
-      return null;
-    }
-  }, [isSignedIn, userId]);
-
-  const mirrorPlanToSupabase = useCallback(async (nextIsPlus: boolean) => {
-    if (!isSignedIn || !userId) return;
-
-    const planKey = `${userId}:${nextIsPlus ? 'plus' : 'free'}`;
-    if (lastMirroredPlanKeyRef.current === planKey) return;
-
-    const client = await getClient();
-    if (!client) return;
-
-    const now = new Date().toISOString();
-    const { error } = await client
-      .from(USER_DETAILS_TABLE)
-      .upsert(
-        getSubscriptionUserDetailsPatch(userId, nextIsPlus ? 'plus' : 'free', 'revenuecat', now),
-        { onConflict: USER_DETAILS_USER_ID_COLUMN }
-      );
-
-    if (error) {
-      console.error('[useSubscription] mirror error', error);
-      return;
-    }
-
-    lastMirroredPlanKeyRef.current = planKey;
-  }, [getClient, isSignedIn, userId]);
-
+  // Phase 2: the server keeps its own plan record (RevenueCat webhook) and no longer trusts the
+  // subscription_* columns in user_details, so the app stops writing them. When RevenueCat isn't
+  // available on this device (web, Expo Go), the plan comes from the server's usage route.
   const loadMirroredPlan = useCallback(async () => {
     if (!isSignedIn || !userId) {
       setIsPlus(false);
@@ -194,33 +160,19 @@ export function useSubscription(): UseSubscriptionReturn {
       return false;
     }
 
-    const client = await getClient();
-    if (!client) return false;
+    const summary = await fetchUsage();
+    if (!summary) return false;
 
-    const { data, error } = await client
-      .from(USER_DETAILS_TABLE)
-      .select('subscription_plan, subscription_status')
-      .eq(USER_DETAILS_USER_ID_COLUMN, userId)
-      .maybeSingle();
-
-    if (error) {
-      console.error('[useSubscription] mirrored load error', error);
-      return false;
-    }
-
-    const nextIsPlus = isMirroredPlus(data as MirroredSubscriptionRecord);
-    setIsPlus(nextIsPlus);
+    setIsPlus(summary.plus);
     setSource('supabase');
-    lastMirroredPlanKeyRef.current = `${userId}:${nextIsPlus ? 'plus' : 'free'}`;
     return true;
-  }, [getClient, isSignedIn, userId]);
+  }, [isSignedIn, userId]);
 
   const applyRevenueCatCustomerInfo = useCallback(async (customerInfo: unknown) => {
     const nextIsPlus = hasActiveEntitlement(customerInfo, entitlementId);
     setIsPlus(nextIsPlus);
     setSource('revenuecat');
-    await mirrorPlanToSupabase(nextIsPlus);
-  }, [entitlementId, mirrorPlanToSupabase]);
+  }, [entitlementId]);
 
   const syncCustomerInfo = useCallback(async () => {
     if (!modules.purchases || !apiKey || Platform.OS === 'web') {
@@ -386,7 +338,6 @@ export function useSubscription(): UseSubscriptionReturn {
       if (isRevenueCatResultSuccessful(result)) {
         setIsPlus(true);
         setSource('revenuecat');
-        await mirrorPlanToSupabase(true);
         analytics.subscriptionUpgraded({ plan: 'plus' });
         showToast({
           type: 'success',

@@ -8,7 +8,8 @@ import * as Haptics from 'expo-haptics';
 import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
 import { PrimaryButton, ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { formatMinutesAsClock, getOnboardingNewData, setOnboardingNewData } from '@/lib/onboardingNewStore';
-import { requestNotificationPermissionAsync, scheduleDailyDayPreviewNotificationAsync } from '@/lib/notifications';
+import { requestNotificationPermissionAsync } from '@/lib/notifications';
+import { updateDailyReminderSetting } from '@/lib/dailyReminder';
 
 export default function OnboardingNewS20() {
   const stored = getOnboardingNewData();
@@ -35,15 +36,13 @@ export default function OnboardingNewS20() {
       console.error('[onboarding-new] notification permission request failed', err);
     });
 
-    if (alignMode === 'suggested') {
-      const hour = Math.floor(alignMinutes / 60);
-      const minute = alignMinutes % 60;
-      void scheduleDailyDayPreviewNotificationAsync(hour, minute).catch((err) => {
-        console.error('[onboarding-new] notification scheduling failed', err);
-      });
-    }
+    // "Use this window" turns the daily reminder on at that time; "fresh" means no daily reminder
+    // (it can be turned on later in Profile).
+    void updateDailyReminderSetting({ enabled: alignMode === 'suggested', minutes: alignMinutes }).catch((err) => {
+      console.error('[onboarding-new] notification scheduling failed', err);
+    });
 
-    router.push('/onboarding-new/step-21');
+    router.push('/onboarding-new/step-22');
   }
 
   return (

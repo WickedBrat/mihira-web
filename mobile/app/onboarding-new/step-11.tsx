@@ -58,7 +58,7 @@ export default function OnboardingNewS11() {
     if (!place) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setOnboardingNewData({ birthPlace: place });
-    router.push('/onboarding-new/step-12');
+    router.push('/onboarding-new/step-20');
   }
 
   return (

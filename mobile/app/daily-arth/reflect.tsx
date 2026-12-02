@@ -11,6 +11,9 @@ import { ArrowLeft, CheckCircle2, Feather, Flame, Sparkles } from 'lucide-react-
 import { ConstellationLoader } from '@/components/ui/ConstellationLoader';
 import { Text } from '@/components/ui/Text';
 import { getDailyArthReflection } from '@/lib/dailyArthReflectionClient';
+import { isReflectionDoneOn, markReflectionDone } from '@/lib/reflectionDone';
+import { recordVowPart } from '@/lib/vow';
+import { SacredButton } from '@/components/ui/SacredButton';
 import { hapticLight } from '@/lib/haptics';
 import { layout } from '@/lib/theme';
 import { useTheme } from '@/lib/theme-context';
@@ -84,6 +87,30 @@ export default function DailyArthReflectScreen() {
   const [reflection, setReflection] = useState<DailyArthReflection | null>(initialReflection);
   const [isLoading, setIsLoading] = useState(!initialReflection);
   const [error, setError] = useState<string | null>(null);
+  const [isDoneToday, setIsDoneToday] = useState(false);
+
+  useEffect(() => {
+    let isCancelled = false;
+    void isReflectionDoneOn(new Date()).then((done) => {
+      if (!isCancelled && done) setIsDoneToday(true);
+    });
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
+  const handleMarkDone = async () => {
+    hapticLight();
+    setIsDoneToday(true);
+    try {
+      await markReflectionDone(quoteId);
+      // A reflection marked done is part of the Growth and Mastery vows.
+      void recordVowPart('reflection').catch(() => {});
+    } catch (err) {
+      console.error('[daily-arth] could not save reflection done', err);
+      setIsDoneToday(false);
+    }
+  };
 
   useEffect(() => {
     let isCancelled = false;
@@ -243,6 +270,29 @@ export default function DailyArthReflectScreen() {
                   {reflection.mantra}
                 </Text>
               </ReflectionSection>
+
+              <View className="mt-2">
+                {isDoneToday ? (
+                  <View
+                    testID="reflection-done-state"
+                    accessibilityRole="text"
+                    className="flex-row items-center justify-center gap-2 rounded-full px-5 py-4"
+                    style={{ backgroundColor: `${colors.secondaryFixed}20` }}
+                  >
+                    <CheckCircle2 size={18} color={colors.secondaryFixed} />
+                    <Text className="font-label text-sm uppercase tracking-[1.6px] text-secondary-fixed">
+                      Reflection done for today
+                    </Text>
+                  </View>
+                ) : (
+                  <SacredButton
+                    label="Mark reflection done"
+                    onPress={() => void handleMarkDone()}
+                    icon={<CheckCircle2 size={18} color="black" />}
+                    fullWidth
+                  />
+                )}
+              </View>
             </>
           ) : null}
         </View>

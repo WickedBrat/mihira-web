@@ -1,0 +1,1454 @@
+{
+ "version": 2,
+ "courses": [
+  {
+   "id": "relationships",
+   "title": "Relationships",
+   "subtitle": "Kindness that holds when people are hard",
+   "unlock": "open",
+   "status": "approved",
+   "lesson_ids": [
+    "relationships-1",
+    "relationships-2",
+    "relationships-3",
+    "relationships-4",
+    "relationships-5",
+    "relationships-6",
+    "relationships-7"
+   ]
+  },
+  {
+   "id": "leadership",
+   "title": "Leadership",
+   "subtitle": "Leading by example, for the good of all",
+   "unlock": "open",
+   "status": "approved",
+   "lesson_ids": [
+    "leadership-1",
+    "leadership-2",
+    "leadership-3",
+    "leadership-4",
+    "leadership-5",
+    "leadership-6"
+   ]
+  },
+  {
+   "id": "money",
+   "title": "Money",
+   "subtitle": "Earning, wanting and giving with a clear mind",
+   "unlock": "open",
+   "status": "approved",
+   "lesson_ids": [
+    "money-1",
+    "money-2",
+    "money-3",
+    "money-4",
+    "money-5",
+    "money-6"
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Food",
+   "subtitle": "Eating in balance, eating as an offering",
+   "unlock": "open",
+   "status": "approved",
+   "lesson_ids": [
+    "food-1",
+    "food-2",
+    "food-3",
+    "food-4",
+    "food-5",
+    "food-6",
+    "food-7"
+   ]
+  },
+  {
+   "id": "the-steady-mind",
+   "title": "The Steady Mind",
+   "subtitle": "Opened by your kept vow: the person of settled wisdom",
+   "unlock": "vow",
+   "status": "approved",
+   "lesson_ids": [
+    "the-steady-mind-1",
+    "the-steady-mind-2",
+    "the-steady-mind-3",
+    "the-steady-mind-4",
+    "the-steady-mind-5",
+    "the-steady-mind-6"
+   ]
+  }
+ ],
+ "lessons": {
+  "relationships-1": {
+   "id": "relationships-1",
+   "course_id": "relationships",
+   "index": 0,
+   "title": "Words that do no harm",
+   "passage_id": "gita-17-15",
+   "reflection_prompt": "Think of one conversation coming up this week. What is one true, kind thing you could say in it?"
+  },
+  "relationships-2": {
+   "id": "relationships-2",
+   "course_id": "relationships",
+   "index": 1,
+   "title": "Ill will toward no one",
+   "passage_id": "gita-12-13",
+   "reflection_prompt": "Who do you find it hardest to wish well right now? What would wishing them well look like in one small act?"
+  },
+  "relationships-3": {
+   "id": "relationships-3",
+   "course_id": "relationships",
+   "index": 2,
+   "title": "Their sorrow as your own",
+   "passage_id": "gita-6-32",
+   "reflection_prompt": "Recall someone close to you who is struggling. What might they be feeling that you haven't asked about?"
+  },
+  "relationships-4": {
+   "id": "relationships-4",
+   "course_id": "relationships",
+   "index": 3,
+   "title": "How anger takes the wheel",
+   "passage_id": "gita-2-63",
+   "reflection_prompt": "Remember the last time anger made you forget what mattered. What did it make you forget?"
+  },
+  "relationships-5": {
+   "id": "relationships-5",
+   "course_id": "relationships",
+   "index": 4,
+   "title": "The gentle qualities",
+   "passage_id": "gita-16-2",
+   "reflection_prompt": "Which of these qualities comes easily to you, and which would the people around you most like to see more of?"
+  },
+  "relationships-6": {
+   "id": "relationships-6",
+   "course_id": "relationships",
+   "index": 5,
+   "title": "Friend, stranger, rival",
+   "passage_id": "gita-6-9",
+   "reflection_prompt": "Where do you treat people differently depending on whether they are on your side? Name one place."
+  },
+  "relationships-7": {
+   "id": "relationships-7",
+   "course_id": "relationships",
+   "index": 6,
+   "title": "Easy to be near",
+   "passage_id": "gita-12-15",
+   "reflection_prompt": "What is one way you could be a calmer presence for the people you live or work with?"
+  },
+  "leadership-1": {
+   "id": "leadership-1",
+   "course_id": "leadership",
+   "index": 0,
+   "title": "Others do what you do",
+   "passage_id": "gita-3-21",
+   "reflection_prompt": "Someone is watching how you work. What standard are you setting for them without saying a word?"
+  },
+  "leadership-2": {
+   "id": "leadership-2",
+   "course_id": "leadership",
+   "index": 1,
+   "title": "Holding the world together",
+   "passage_id": "gita-3-20",
+   "reflection_prompt": "Who benefits when you do your work well, beyond yourself? Name them."
+  },
+  "leadership-3": {
+   "id": "leadership-3",
+   "course_id": "leadership",
+   "index": 2,
+   "title": "Working without clinging",
+   "passage_id": "gita-3-25",
+   "reflection_prompt": "What part of your work would you do differently if you cared less about the credit?"
+  },
+  "leadership-4": {
+   "id": "leadership-4",
+   "course_id": "leadership",
+   "index": 3,
+   "title": "Don't unsettle, show the way",
+   "passage_id": "gita-3-26",
+   "reflection_prompt": "Is there someone you keep correcting? How could you show them by example instead?"
+  },
+  "leadership-5": {
+   "id": "leadership-5",
+   "course_id": "leadership",
+   "index": 4,
+   "title": "The leader's nature",
+   "passage_id": "gita-18-43",
+   "reflection_prompt": "Which of these qualities do you lean on, and which one do you avoid when things get hard?"
+  },
+  "leadership-6": {
+   "id": "leadership-6",
+   "course_id": "leadership",
+   "index": 5,
+   "title": "Reflect, then choose",
+   "passage_id": "gita-18-63",
+   "reflection_prompt": "Krishna gives Arjuna everything and then leaves the choice to him. Where could you give someone the same trust?"
+  },
+  "money-1": {
+   "id": "money-1",
+   "course_id": "money",
+   "index": 0,
+   "title": "Receiving and giving back",
+   "passage_id": "gita-3-12",
+   "reflection_prompt": "What have you received this month that you haven't given anything back for?"
+  },
+  "money-2": {
+   "id": "money-2",
+   "course_id": "money",
+   "index": 1,
+   "title": "The next thing, and the next",
+   "passage_id": "gita-16-13",
+   "reflection_prompt": "What is the 'next thing' you are sure will finally be enough? What happened the last time you got one?"
+  },
+  "money-3": {
+   "id": "money-3",
+   "course_id": "money",
+   "index": 2,
+   "title": "When wanting bends the means",
+   "passage_id": "gita-16-12",
+   "reflection_prompt": "Is there anywhere you are tempted to cut a corner for money? What would it cost you that isn't money?"
+  },
+  "money-4": {
+   "id": "money-4",
+   "course_id": "money",
+   "index": 3,
+   "title": "Full like the ocean",
+   "passage_id": "gita-2-70",
+   "reflection_prompt": "Which desire keeps flowing in and stirring you up? What would it be like to let it come without chasing it?"
+  },
+  "money-5": {
+   "id": "money-5",
+   "course_id": "money",
+   "index": 4,
+   "title": "A gift given rightly",
+   "passage_id": "gita-17-20",
+   "reflection_prompt": "Think of the last thing you gave. Did you expect anything back? What would giving without expecting look like?"
+  },
+  "money-6": {
+   "id": "money-6",
+   "course_id": "money",
+   "index": 5,
+   "title": "Content with what comes",
+   "passage_id": "gita-12-19",
+   "reflection_prompt": "What do you already have that you would miss most if it were gone?"
+  },
+  "food-1": {
+   "id": "food-1",
+   "course_id": "food",
+   "index": 0,
+   "title": "Neither too much nor too little",
+   "passage_id": "gita-6-16",
+   "reflection_prompt": "Where are you out of balance right now: eating, sleep, or rest? Pick one."
+  },
+  "food-2": {
+   "id": "food-2",
+   "course_id": "food",
+   "index": 1,
+   "title": "Balance ends sorrow",
+   "passage_id": "gita-6-17",
+   "reflection_prompt": "What is one small change to your daily rhythm that would bring more balance this week?"
+  },
+  "food-3": {
+   "id": "food-3",
+   "course_id": "food",
+   "index": 2,
+   "title": "Food that brings life",
+   "passage_id": "gita-17-8",
+   "reflection_prompt": "Which meal of your day leaves you feeling light and clear? What is in it?"
+  },
+  "food-4": {
+   "id": "food-4",
+   "course_id": "food",
+   "index": 3,
+   "title": "Food that burns",
+   "passage_id": "gita-17-9",
+   "reflection_prompt": "What do you reach for when you are stressed? How do you feel an hour later?"
+  },
+  "food-5": {
+   "id": "food-5",
+   "course_id": "food",
+   "index": 4,
+   "title": "Food that dulls",
+   "passage_id": "gita-17-10",
+   "reflection_prompt": "When do you eat without noticing what or how much? What is going on at those times?"
+  },
+  "food-6": {
+   "id": "food-6",
+   "course_id": "food",
+   "index": 5,
+   "title": "Cooking for others",
+   "passage_id": "gita-3-13",
+   "reflection_prompt": "Who could you share a meal with, or cook for, this week?"
+  },
+  "food-7": {
+   "id": "food-7",
+   "course_id": "food",
+   "index": 6,
+   "title": "The meal as an offering",
+   "passage_id": "gita-4-24",
+   "reflection_prompt": "Before your next meal, pause for one breath. What would you like to offer thanks for?"
+  },
+  "the-steady-mind-1": {
+   "id": "the-steady-mind-1",
+   "course_id": "the-steady-mind",
+   "index": 0,
+   "title": "Content in the self",
+   "passage_id": "gita-2-55",
+   "reflection_prompt": "When did you last feel content without needing anything to change? What was happening?"
+  },
+  "the-steady-mind-2": {
+   "id": "the-steady-mind-2",
+   "course_id": "the-steady-mind",
+   "index": 1,
+   "title": "Not shaken by sorrow",
+   "passage_id": "gita-2-56",
+   "reflection_prompt": "What shakes you most easily? What would 'not shaken' look like there, in practice?"
+  },
+  "the-steady-mind-3": {
+   "id": "the-steady-mind-3",
+   "course_id": "the-steady-mind",
+   "index": 2,
+   "title": "Good fortune, bad fortune",
+   "passage_id": "gita-2-57",
+   "reflection_prompt": "Recall one recent piece of good news and one bad. How long did each move you?"
+  },
+  "the-steady-mind-4": {
+   "id": "the-steady-mind-4",
+   "course_id": "the-steady-mind",
+   "index": 3,
+   "title": "Like a tortoise",
+   "passage_id": "gita-2-58",
+   "reflection_prompt": "Which sense pulls you away most often (a screen, a sound, a taste)? When could you draw it in today?"
+  },
+  "the-steady-mind-5": {
+   "id": "the-steady-mind-5",
+   "course_id": "the-steady-mind",
+   "index": 4,
+   "title": "Among things, yet free",
+   "passage_id": "gita-2-64",
+   "reflection_prompt": "What is one thing you like or dislike so strongly that it decides for you? How could you meet it more freely?"
+  },
+  "the-steady-mind-6": {
+   "id": "the-steady-mind-6",
+   "course_id": "the-steady-mind",
+   "index": 5,
+   "title": "Without 'mine'",
+   "passage_id": "gita-2-71",
+   "reflection_prompt": "What do you hold onto as 'mine' that would feel lighter held loosely?"
+  }
+ },
+ "passages": {
+  "gita-17-15": {
+   "id": "gita-17-15",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "17",
+   "verse": "15",
+   "citation_label": "Bhagavad Gita 17.15",
+   "original_text": "अनुद्वेगकरं वाक्यं सत्यं प्रियहितं च यत् ।\nस्वाध्यायाभ्यसनं चैव वाङ्मयं तप उच्यते ॥",
+   "transliteration": "anudvegakaraṃ vākyaṃ satyaṃ priyahitaṃ ca yat |\nsvādhyāyābhyasanaṃ caiva vāṅmayaṃ tapa ucyate ||",
+   "translation": "Speech that causes no distress, that is true, pleasant, and beneficial, along with the regular practice of sacred study: this is called austerity of speech.",
+   "relevance_reason": "Speak what is true, kind, and helpful, and never words that wound needlessly.",
+   "confidence": "medium",
+   "themes": [
+    "speech",
+    "integrity",
+    "discipline"
+   ],
+   "life_topics": [
+    "relationships",
+    "conflict",
+    "anger"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "Speech which causes no vexation, and is true, as also agreeable and beneficial, and regular study of the Vedas,-- these are said to form the austerity of speech.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-12-13": {
+   "id": "gita-12-13",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "12",
+   "verse": "13",
+   "citation_label": "Bhagavad Gita 12.13",
+   "original_text": "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च ।\nनिर्ममो निरहङ्कारः समदुःखसुखः क्षमी ॥",
+   "transliteration": "adveṣṭā sarvabhūtānāṃ maitraḥ karuṇa eva ca |\nnirmamo nirahaṅkāraḥ samaduḥkhasukhaḥ kṣamī ||",
+   "translation": "One who bears ill will toward no being, who is friendly and compassionate, free of possessiveness and ego, even in pain and pleasure, and forgiving,",
+   "relevance_reason": "Real devotion shows in how you treat others: without hatred, with kindness, ego set aside, ready to forgive.",
+   "confidence": "medium",
+   "themes": [
+    "devotion",
+    "relationships",
+    "compassion",
+    "ego",
+    "equanimity",
+    "humility"
+   ],
+   "life_topics": [
+    "relationships",
+    "family",
+    "anger",
+    "forgiveness",
+    "ego"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "He who hates no creature, and is friendly and compassionate towards all, who is free from the feelings of 'I and mine,' even-minded in pain and pleasure, forbearing, ever content, steady in meditation, self-controlled, and possessed of firm conviction, with mind and intellect fixed on Me,--he who is thus devoted to Me, is dear to Me.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-6-32": {
+   "id": "gita-6-32",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "6",
+   "verse": "32",
+   "citation_label": "Bhagavad Gita 6.32",
+   "original_text": "आत्मौपम्येन सर्वत्र समं पश्यति योऽर्जुन ।\nसुखं वा यदि वा दुःखं सः योगी परमो मतः ॥",
+   "transliteration": "ātmaupamyena sarvatra samaṃ paśyati yo'rjuna |\nsukhaṃ vā yadi vā duḥkhaṃ saḥ yogī paramo mataḥ ||",
+   "translation": "Arjuna, one who looks on the joy or sorrow of every being as if it were their own, seeing all alike, is considered the highest yogi.",
+   "relevance_reason": "Feeling another's pain and joy as your own is the truest measure of spiritual depth.",
+   "confidence": "medium",
+   "themes": [
+    "compassion",
+    "equanimity",
+    "service"
+   ],
+   "life_topics": [
+    "relationships",
+    "ethics",
+    "forgiveness"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "He who judges of pleasure or pain everywhere, by the same standard as he applies to himself, that Yogi, O Arjuna, is regarded as the highest.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-63": {
+   "id": "gita-2-63",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "63",
+   "citation_label": "Bhagavad Gita 2.63",
+   "original_text": "क्रोधाद्भवति संमोहः संमोहात्स्मृतिविभ्रमः ।\nस्मृतिभ्रंशाद् बुद्धिनाशो बुद्धिनाशात्प्रणश्यति ॥",
+   "transliteration": "krodhādbhavati saṃmohaḥ saṃmohātsmṛtivibhramaḥ |\nsmṛtibhraṃśād buddhināśo buddhināśātpraṇaśyati ||",
+   "translation": "From anger comes delusion; from delusion, confusion of memory; from the loss of memory, the ruin of understanding; and with understanding ruined, a person is lost.",
+   "relevance_reason": "A clear map of how unchecked anger erodes memory, judgment and finally the person themselves.",
+   "confidence": "medium",
+   "themes": [
+    "mind",
+    "discernment",
+    "self-mastery"
+   ],
+   "life_topics": [
+    "anger",
+    "conflict",
+    "decision-making",
+    "mental_health"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "From anger comes delusion, and from delusion loss of memory. From loss of memory comes the ruin of discrimination, and from the ruin of discrimination he perishes.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-16-2": {
+   "id": "gita-16-2",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "16",
+   "verse": "2",
+   "citation_label": "Bhagavad Gita 16.2",
+   "original_text": "अहिंसा सत्यमक्रोधस्त्यागः शान्तिरपैशुनम् ।\nदया भूतेष्वलोलुप्त्वं मार्दवं ह्रीरचापलम् ॥",
+   "transliteration": "ahiṃsā satyamakrodhastyāgaḥ śāntirapaiśunam |\ndayā bhūteṣvaloluptvaṃ mārdavaṃ hrīracāpalam ||",
+   "translation": "Non-violence, truthfulness, freedom from anger, letting go, inner calm, refusing to slander, kindness toward all beings, freedom from craving, gentleness, a sense of modesty, and an unwavering mind;",
+   "relevance_reason": "Gentleness, honesty and calm are named as strengths, offering a measure for how we treat others daily.",
+   "confidence": "medium",
+   "themes": [
+    "compassion",
+    "restraint",
+    "speech",
+    "steadiness"
+   ],
+   "life_topics": [
+    "anger",
+    "relationships",
+    "ethics",
+    "restlessness"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "Non-injury, truth, absence of anger, renunciation, tranquillity, absence of calumny, compassion to beings, un-covetousness, gentleness, modesty, absence of fickleness;",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-6-9": {
+   "id": "gita-6-9",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "6",
+   "verse": "9",
+   "citation_label": "Bhagavad Gita 6.9",
+   "original_text": "सुहृन्मित्रार्युदासीनमध्यस्थद्वेष्यबन्धुषु ।\nसाधुष्वपि च पापेषु समबुद्धिर्विशिष्यते ॥",
+   "transliteration": "suhṛnmitrāryudāsīnamadhyasthadveṣyabandhuṣu |\nsādhuṣvapi ca pāpeṣu samabuddhirviśiṣyate ||",
+   "translation": "One who sees with an even mind well-wishers, friends and enemies, the indifferent and the impartial, the hateful and kin, the virtuous and even the wicked, stands out above all.",
+   "relevance_reason": "The highest equanimity extends past circumstances to people, meeting friend and foe with the same clear regard.",
+   "confidence": "medium",
+   "themes": [
+    "equanimity",
+    "compassion",
+    "discernment"
+   ],
+   "life_topics": [
+    "relationships",
+    "conflict",
+    "anger",
+    "forgiveness"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "He attains excellence who looks with equal regard upon well-wishers, friends, foes, neutrals, arbiters, the hateful, the relatives, and upon the righteous and the unrighteous alike.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-12-15": {
+   "id": "gita-12-15",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "12",
+   "verse": "15",
+   "citation_label": "Bhagavad Gita 12.15",
+   "original_text": "यस्मान्नोद्विजते लोको लोकान्नोद्विजते च यः ।\nहर्षामर्षभयोद्वेगैर्मुक्तो यः स च मे प्रियः ॥",
+   "transliteration": "yasmānnodvijate loko lokānnodvijate ca yaḥ |\nharṣāmarṣabhayodvegairmukto yaḥ sa ca me priyaḥ ||",
+   "translation": "One from whom the world does not shrink in distress, and who does not shrink from the world, who is free from elation, resentment, fear and agitation, that one too is dear to me.",
+   "relevance_reason": "Be someone who neither disturbs others nor is shaken by them, free of resentment and fear.",
+   "confidence": "medium",
+   "themes": [
+    "equanimity",
+    "steadiness",
+    "compassion"
+   ],
+   "life_topics": [
+    "anxiety",
+    "fear",
+    "envy",
+    "relationships"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "He by whom the world is not agitated and who cannot be agitated by the world, who is freed from joy, envy, fear and anxiety,--he is dear to Me.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-3-21": {
+   "id": "gita-3-21",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "3",
+   "verse": "21",
+   "citation_label": "Bhagavad Gita 3.21",
+   "original_text": "यद्यदाचरति श्रेष्ठस्तत्तदेवेतरो जनः ।\nस यत्प्रमाणं कुरुते लोकस्तदनुवर्तते ॥",
+   "transliteration": "yadyadācarati śreṣṭhastattadevetaro janaḥ |\nsa yatpramāṇaṃ kurute lokastadanuvartate ||",
+   "translation": "Whatever a leading person does, others do too; whatever standard such a person sets, the world follows.",
+   "relevance_reason": "People follow what leaders do more than what they say, so your conduct sets the standard.",
+   "confidence": "medium",
+   "themes": [
+    "leadership",
+    "integrity",
+    "responsibility"
+   ],
+   "life_topics": [
+    "leadership",
+    "responsibility",
+    "family",
+    "ethics"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "Whatsoever the superior person does, that is followed by others. What he demonstrates by action, that, people follow.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-3-20": {
+   "id": "gita-3-20",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "3",
+   "verse": "20",
+   "citation_label": "Bhagavad Gita 3.20",
+   "original_text": "कर्मणैव हि संसिद्धिमास्थिता जनकादयः ।\nलोकसंग्रहमेवापि संपश्यन्कर्तुमर्हसि ॥",
+   "transliteration": "karmaṇaiva hi saṃsiddhimāsthitā janakādayaḥ |\nlokasaṃgrahamevāpi saṃpaśyankartumarhasi ||",
+   "translation": "Janaka and others reached perfection through action alone. And with an eye to holding the world together, you too should act.",
+   "relevance_reason": "Even the wise keep working, both for their own growth and for the good of the community around them.",
+   "confidence": "medium",
+   "themes": [
+    "action",
+    "service",
+    "leadership"
+   ],
+   "life_topics": [
+    "leadership",
+    "purpose",
+    "work"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "Verily by action alone, Janaka and others attained perfection;--also, simply with the view for the guidance of men, thou shouldst perform action.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-3-25": {
+   "id": "gita-3-25",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "3",
+   "verse": "25",
+   "citation_label": "Bhagavad Gita 3.25",
+   "original_text": "सक्ताः कर्मण्यविद्वांसो यथा कुर्वन्ति भारत ।\nकुर्याद्विद्वांस्तथासक्तश्चिकीर्षुर्लोकसंग्रहम् ॥",
+   "transliteration": "saktāḥ karmaṇyavidvāṃso yathā kurvanti bhārata |\nkuryādvidvāṃstathāsaktaścikīrṣurlokasaṃgraham ||",
+   "translation": "Just as the unwise act, attached to their work, Arjuna, descendant of Bharata, so the wise should act, but without attachment, wishing to hold the world together.",
+   "relevance_reason": "Work as wholeheartedly as anyone driven by ambition, but let the motive be the good of others, not personal gain.",
+   "confidence": "medium",
+   "themes": [
+    "action",
+    "detachment",
+    "service",
+    "leadership"
+   ],
+   "life_topics": [
+    "work",
+    "leadership",
+    "purpose",
+    "motivation"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "As do the unwise, attached to work, act, so should the wise act, O descendant of Bharata, (but) without attachment, desirous of the guidance of the world.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-3-26": {
+   "id": "gita-3-26",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "3",
+   "verse": "26",
+   "citation_label": "Bhagavad Gita 3.26",
+   "original_text": "न बुद्धिभेदं जनयेदज्ञानां कर्मसङ्गिनाम् ।\nजोषयेत्सर्वकर्माणि विद्वान् युक्तः समाचरन् ॥",
+   "transliteration": "na buddhibhedaṃ janayedajñānāṃ karmasaṅginām |\njoṣayetsarvakarmāṇi vidvān yuktaḥ samācaran ||",
+   "translation": "The wise should not unsettle the minds of the unknowing who are attached to action. Rather, acting with steady discipline themselves, they should encourage others to take joy in all their work.",
+   "relevance_reason": "Rather than lecturing people out of their path, show a better way through your own steady, engaged example.",
+   "confidence": "medium",
+   "themes": [
+    "leadership",
+    "action",
+    "compassion",
+    "wisdom"
+   ],
+   "life_topics": [
+    "leadership",
+    "relationships",
+    "family",
+    "work"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "One should not unsettle the understanding of the ignorant, attached to action; the wise, (himself) steadily acting, should engage (the ignorant) in all work.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-18-43": {
+   "id": "gita-18-43",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "18",
+   "verse": "43",
+   "citation_label": "Bhagavad Gita 18.43",
+   "original_text": "शौर्यं तेजो धृतिर्दाक्ष्यं युद्धे चाप्यपलायनम् ।\nदानमीश्वरभावश्च क्षात्रं कर्म स्वभावजम् ॥",
+   "transliteration": "śauryaṃ tejo dhṛtirdākṣyaṃ yuddhe cāpyapalāyanam |\ndānamīśvarabhāvaśca kṣātraṃ karma svabhāvajam ||",
+   "translation": "Valor, vigor, steadfastness, skill, not fleeing in battle, generosity and the bearing of a leader: these are the work of the Kshatriya, born of his nature.",
+   "relevance_reason": "Courage, skill, steadfastness, generosity, and leadership together form a protector's calling.",
+   "confidence": "medium",
+   "themes": [
+    "courage",
+    "leadership",
+    "duty"
+   ],
+   "life_topics": [
+    "leadership",
+    "purpose"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "Prowess, boldness, fortitude, dexterity, and also not flying from battle, generosity and sovereignty are the duties of the Kshatriyas, born of (their own) nature.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-18-63": {
+   "id": "gita-18-63",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "18",
+   "verse": "63",
+   "citation_label": "Bhagavad Gita 18.63",
+   "original_text": "इति ते ज्ञानमाख्यातं गुह्याद्गुह्यतरं मया ।\nविमृश्यैतदशेषेण यथेच्छसि तथा कुरु ॥",
+   "transliteration": "iti te jñānamākhyātaṃ guhyādguhyataraṃ mayā |\nvimṛśyaitadaśeṣeṇa yathecchasi tathā kuru ||",
+   "translation": "So I have shared with you this knowledge, more secret than any secret. Reflect on it fully, then do as you choose.",
+   "relevance_reason": "After the deepest teaching, Krishna hands the choice back: reflect thoroughly, then act freely.",
+   "confidence": "medium",
+   "themes": [
+    "wisdom",
+    "discernment",
+    "self-trust",
+    "responsibility"
+   ],
+   "life_topics": [
+    "decision-making",
+    "responsibility",
+    "overthinking"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "Thus has wisdom more profound than all profundities, been declared to. thee by Me; reflecting over it fully, act as thou likest.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-3-12": {
+   "id": "gita-3-12",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "3",
+   "verse": "12",
+   "citation_label": "Bhagavad Gita 3.12",
+   "original_text": "इष्टान्भोगान्हि वो देवा दास्यन्ते यज्ञभाविताः ।\nतैर्दत्तानप्रदायैभ्यो यो भुङ्क्ते स्तेन एव सः ॥",
+   "transliteration": "iṣṭānbhogānhi vo devā dāsyante yajñabhāvitāḥ |\ntairdattānapradāyaibhyo yo bhuṅkte stena eva saḥ ||",
+   "translation": "\"Nourished by sacrifice, the gods will give you the enjoyments you desire.\" Whoever enjoys their gifts without offering anything back is nothing but a thief.",
+   "relevance_reason": "Taking life's gifts without giving back is a kind of theft; gratitude must become reciprocity.",
+   "confidence": "medium",
+   "themes": [
+    "sacrifice",
+    "integrity",
+    "abundance"
+   ],
+   "life_topics": [
+    "wealth",
+    "ethics"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "\"The Devas, cherished by Yajna, will give you desired-for objects.\" So, he who enjoys objects given by the Devas without offering (in return) to them, is verily a thief.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-16-13": {
+   "id": "gita-16-13",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "16",
+   "verse": "13",
+   "citation_label": "Bhagavad Gita 16.13",
+   "original_text": "इदमद्य मया लब्धमिमं प्राप्स्ये मनोरथम् ।\nइदमस्तीदमपि मे भविष्यति पुनर्धनम् ॥",
+   "transliteration": "idamadya mayā labdhamimaṃ prāpsye manoratham |\nidamastīdamapi me bhaviṣyati punardhanam ||",
+   "translation": "\"This I have gained today; this wish I will fulfil next. This is mine, and this wealth too will be mine.\"",
+   "relevance_reason": "The restless inner monologue of acquisition, always counting what is gained and what comes next.",
+   "confidence": "medium",
+   "themes": [
+    "desire",
+    "wealth",
+    "mind"
+   ],
+   "life_topics": [
+    "wealth",
+    "comparison",
+    "restlessness"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "\"This to-day has been gained by me; this desire I shall obtain; this is mine, and this wealth also shall be mine in future.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-16-12": {
+   "id": "gita-16-12",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "16",
+   "verse": "12",
+   "citation_label": "Bhagavad Gita 16.12",
+   "original_text": "आशापाशशतैर्बद्धाः कामक्रोधपरायणाः ।\nईहन्ते कामभोगार्थमन्यायेनार्थसञ्चयान् ॥",
+   "transliteration": "āśāpāśaśatairbaddhāḥ kāmakrodhaparāyaṇāḥ |\nīhante kāmabhogārthamanyāyenārthasañcayān ||",
+   "translation": "Bound by hundreds of cords of expectation, given over to desire and anger, they strive to pile up wealth by unjust means for the sake of indulgence.",
+   "relevance_reason": "Expectations become chains, and chasing pleasure pushes people to gain wealth unfairly.",
+   "confidence": "medium",
+   "themes": [
+    "desire",
+    "wealth",
+    "integrity"
+   ],
+   "life_topics": [
+    "wealth",
+    "ethics",
+    "anger",
+    "temptation"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "Bound by a hundred ties of hope, given over to lust and wrath, they strive to secure by unjust means hoards of wealth for sensual enjoyment.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-70": {
+   "id": "gita-2-70",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "70",
+   "citation_label": "Bhagavad Gita 2.70",
+   "original_text": "आपूर्यमाणमचलप्रतिष्ठं\nसमुद्रमापः प्रविशन्ति यद्वत् ।\nतद्वत्कामा यं प्रविशन्ति सर्वे\nस शान्तिमाप्नोति न कामकामी ॥",
+   "transliteration": "āpūryamāṇamacalapratiṣṭhaṃ\nsamudramāpaḥ praviśanti yadvat |\ntadvatkāmā yaṃ praviśanti sarve\nsa śāntimāpnoti na kāmakāmī ||",
+   "translation": "Just as waters flow into the ocean, which is always being filled yet stays unmoved in its depths, so one into whom all desires flow finds peace, not one who chases desires.",
+   "relevance_reason": "Desires will still arrive; peace belongs to the one who receives them like the ocean, without overflowing.",
+   "confidence": "medium",
+   "themes": [
+    "desire",
+    "equanimity",
+    "contentment",
+    "stillness"
+   ],
+   "life_topics": [
+    "restlessness",
+    "temptation",
+    "anxiety",
+    "comparison"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "As into the ocean,--brimful, and still,--flow the waters, even so the Muni into whom enter all desires, he, and not the desirer of desires, attains to peace.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-17-20": {
+   "id": "gita-17-20",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "17",
+   "verse": "20",
+   "citation_label": "Bhagavad Gita 17.20",
+   "original_text": "दातव्यमिति यद्दानं दीयतेऽनुपकारिणे ।\nदेशे काले च पात्रे च तद्दानं सात्त्विकं स्मृतम् ॥",
+   "transliteration": "dātavyamiti yaddānaṃ dīyate'nupakāriṇe |\ndeśe kāle ca pātre ca taddānaṃ sāttvikaṃ smṛtam ||",
+   "translation": "A gift given simply because giving is right, to someone who cannot return the favour, at the proper place and time, and to a worthy recipient, is considered sattvic.",
+   "relevance_reason": "Give because it is right, to those who need it, expecting nothing back.",
+   "confidence": "medium",
+   "themes": [
+    "service",
+    "compassion",
+    "detachment"
+   ],
+   "life_topics": [
+    "wealth",
+    "ethics",
+    "relationships"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "To give is right, gift given with this idea, to one who does no service in return, in a fit place and to a worthy person, that gift is held to be Sattvika.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-12-19": {
+   "id": "gita-12-19",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "12",
+   "verse": "19",
+   "citation_label": "Bhagavad Gita 12.19",
+   "original_text": "तुल्यनिन्दास्तुतिर्मौनी सन्तुष्टो येनकेनचित् ।\nअनिकेतः स्थिरमतिर्भक्तिमान्मे प्रियो नरः ॥",
+   "transliteration": "tulyanindāstutirmaunī santuṣṭo yenakenacit |\naniketaḥ sthiramatirbhaktimānme priyo naraḥ ||",
+   "translation": "who treats blame and praise alike, who is restrained in speech, content with whatever comes, not bound to a home, steady in mind and full of devotion, that person is dear to me.",
+   "relevance_reason": "When praise and blame weigh the same, you are free to stay quiet, content and steady.",
+   "confidence": "medium",
+   "themes": [
+    "equanimity",
+    "contentment",
+    "speech",
+    "devotion"
+   ],
+   "life_topics": [
+    "self-worth",
+    "comparison",
+    "ego"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "He who is the same to friend and foe, and also in honour and dishonour; who is the same in heat and cold, and in pleasure and pain; who is free from attachment; to whom censure and praise are equal; who is silent, content with anything, homeless, steady-minded, full of devotion,--that man is dear to Me.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-6-16": {
+   "id": "gita-6-16",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "6",
+   "verse": "16",
+   "citation_label": "Bhagavad Gita 6.16",
+   "original_text": "नात्यश्नतस्तु योगोऽस्ति न चैकान्तमनश्नतः ।\nन चातिस्वप्नशीलस्य जाग्रतो नैव चार्जुन ॥",
+   "transliteration": "nātyaśnatastu yogo'sti na caikāntamanaśnataḥ |\nna cātisvapnaśīlasya jāgrato naiva cārjuna ||",
+   "translation": "Yoga is not for one who eats too much, nor for one who does not eat at all, Arjuna; nor for one who sleeps too much, nor for one who stays awake too much.",
+   "relevance_reason": "Spiritual growth does not come from extremes; overindulgence and harsh denial both undermine practice.",
+   "confidence": "medium",
+   "themes": [
+    "discipline",
+    "food",
+    "practice",
+    "restraint"
+   ],
+   "life_topics": [
+    "health",
+    "habits",
+    "burnout"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "(Success in) Yoga is not for him who eats too much or too little--nor, O Arjuna, for him who sleeps too much or too little.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-6-17": {
+   "id": "gita-6-17",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "6",
+   "verse": "17",
+   "citation_label": "Bhagavad Gita 6.17",
+   "original_text": "युक्ताहारविहारस्य युक्तचेष्टस्य कर्मसु ।\nयुक्तस्वप्नावबोधस्य योगो भवति दुःखहा ॥",
+   "transliteration": "yuktāhāravihārasya yuktaceṣṭasya karmasu |\nyuktasvapnāvabodhasya yogo bhavati duḥkhahā ||",
+   "translation": "For one who is balanced in eating and recreation, balanced in effort at work, balanced in sleep and waking, yoga becomes the destroyer of sorrow.",
+   "relevance_reason": "Balance in food, rest, play and work is not a luxury; it is the ground on which suffering dissolves.",
+   "confidence": "medium",
+   "themes": [
+    "discipline",
+    "food",
+    "practice",
+    "action"
+   ],
+   "life_topics": [
+    "health",
+    "burnout",
+    "habits",
+    "work"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "To him who is temperate in eating and recreation, in his effort for work, and in sleep and wakefulness, Yoga becomes the destroyer of misery.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-17-8": {
+   "id": "gita-17-8",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "17",
+   "verse": "8",
+   "citation_label": "Bhagavad Gita 17.8",
+   "original_text": "आयुःसत्त्वबलारोग्यसुखप्रीतिविवर्धनाः ।\nरस्याः स्निग्धाः स्थिरा हृद्या आहाराः सात्त्विकप्रियाः ॥",
+   "transliteration": "āyuḥsattvabalārogyasukhaprītivivardhanāḥ |\nrasyāḥ snigdhāḥ sthirā hṛdyā āhārāḥ sāttvikapriyāḥ ||",
+   "translation": "Foods that increase life, vitality, strength, health, happiness, and contentment, that are flavourful, rich, nourishing, and pleasing to the heart, are dear to the sattvic.",
+   "relevance_reason": "Choose food that sustains your life, strength, and cheerfulness, not just your cravings.",
+   "confidence": "medium",
+   "themes": [
+    "food",
+    "nature",
+    "discipline"
+   ],
+   "life_topics": [
+    "health",
+    "habits"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "The foods which augment vitality, energy, strength, health, cheerfulness and appetite, which are savoury and oleaginous, substantial and, are liked by the Sattvika.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-17-9": {
+   "id": "gita-17-9",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "17",
+   "verse": "9",
+   "citation_label": "Bhagavad Gita 17.9",
+   "original_text": "कट्वम्ललवणात्युष्णतीक्ष्णरूक्षविदाहिनः ।\nआहारा राजसस्येष्टा दुःखशोकामयप्रदाः ॥",
+   "transliteration": "kaṭvamlalavaṇātyuṣṇatīkṣṇarūkṣavidāhinaḥ |\nāhārā rājasasyeṣṭā duḥkhaśokāmayapradāḥ ||",
+   "translation": "Foods that are bitter, sour, salty, very hot, sharp, dry, and burning are liked by the rajasic; they bring pain, sorrow, and disease.",
+   "relevance_reason": "Overstimulating food feeds restlessness and leaves pain and illness in its wake.",
+   "confidence": "medium",
+   "themes": [
+    "food",
+    "desire",
+    "restraint"
+   ],
+   "life_topics": [
+    "health",
+    "habits",
+    "impulse"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "The foods that are bitter, sour, saline, excessively hot, pungent, dry and burning, are liked by the Rajasika, and are productive of pain, grief and disease.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-17-10": {
+   "id": "gita-17-10",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "17",
+   "verse": "10",
+   "citation_label": "Bhagavad Gita 17.10",
+   "original_text": "यातयामं गतरसं पूति पर्युषितं च यत् ।\nउच्छिष्टमपि चामेध्यं भोजनं तामसप्रियम् ॥",
+   "transliteration": "yātayāmaṃ gatarasaṃ pūti paryuṣitaṃ ca yat |\nucchiṣṭamapi cāmedhyaṃ bhojanaṃ tāmasapriyam ||",
+   "translation": "Food that is stale, tasteless, putrid, left overnight, leftover from others, or impure is dear to the tamasic.",
+   "relevance_reason": "Lifeless, careless eating both reflects and deepens inertia.",
+   "confidence": "medium",
+   "themes": [
+    "food",
+    "nature"
+   ],
+   "life_topics": [
+    "health",
+    "habits"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "That which is stale, tasteless, stinking, cooked overnight, refuse and impure, is the food liked by the Tamasika. [",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-3-13": {
+   "id": "gita-3-13",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "3",
+   "verse": "13",
+   "citation_label": "Bhagavad Gita 3.13",
+   "original_text": "यज्ञशिष्टाशिनः सन्तो मुच्यन्ते सर्वकिल्बिषैः ।\nभुञ्जते ते त्वघं पापा ये पचन्त्यात्मकारणात् ॥",
+   "transliteration": "yajñaśiṣṭāśinaḥ santo mucyante sarvakilbiṣaiḥ |\nbhuñjate te tvaghaṃ pāpā ye pacantyātmakāraṇāt ||",
+   "translation": "The good, who eat what remains of the offering, are released from all wrongs; but the wicked who cook only for themselves eat sin itself.",
+   "relevance_reason": "Food shared and offered first purifies; food prepared only for oneself feeds selfishness.",
+   "confidence": "medium",
+   "themes": [
+    "food",
+    "sacrifice",
+    "service"
+   ],
+   "life_topics": [
+    "ethics",
+    "family"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "The good, eating the remnants of Yajna, are freed from all sins: but who cook food (only) for themselves, those sinful ones eat sin.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-4-24": {
+   "id": "gita-4-24",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "4",
+   "verse": "24",
+   "citation_label": "Bhagavad Gita 4.24",
+   "original_text": "ब्रह्मार्पणं ब्रह्महविर्ब्रह्माग्नौ ब्रह्मणा हुतम् ।\nब्रह्मैव तेन गन्तव्यं ब्रह्मकर्मसमाधिना ॥",
+   "transliteration": "brahmārpaṇaṃ brahmahavirbrahmāgnau brahmaṇā hutam |\nbrahmaiva tena gantavyaṃ brahmakarmasamādhinā ||",
+   "translation": "The act of offering is Brahman, the offering is Brahman, poured by Brahman into the fire that is Brahman. One who sees Brahman in every action reaches Brahman alone.",
+   "relevance_reason": "Seeing the sacred in every part of an act, giver, gift and act itself, turns ordinary life into worship.",
+   "confidence": "medium",
+   "themes": [
+    "the divine",
+    "sacrifice",
+    "meditation",
+    "devotion"
+   ],
+   "life_topics": [
+    "spirituality",
+    "meaning",
+    "work"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "The process is Brahman, the clarified butter is Brahman, offered by Brahman in the fire of Brahman; by seeing Brahman in action, he reaches Brahman alone.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-55": {
+   "id": "gita-2-55",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "55",
+   "citation_label": "Bhagavad Gita 2.55",
+   "original_text": "प्रजहाति यदा कामान् सर्वान् पार्थ मनोगतान् ।\nआत्मन्येवात्मना तुष्टः स्थितप्रज्ञस्तदोच्यते ॥",
+   "transliteration": "prajahāti yadā kāmān sarvān pārtha manogatān |\nātmanyevātmanā tuṣṭaḥ sthitaprajñastadocyate ||",
+   "translation": "Krishna said: Partha, when a person gives up every desire that rises in the mind and is content in the self, by the self alone, then they are called one of steady wisdom.",
+   "relevance_reason": "Steadiness begins when contentment is found within rather than in the next thing the mind craves.",
+   "confidence": "medium",
+   "themes": [
+    "contentment",
+    "desire",
+    "self-knowledge",
+    "steadiness"
+   ],
+   "life_topics": [
+    "comparison",
+    "envy",
+    "restlessness",
+    "self-worth"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "When a man completely casts away, O Partha, all the desires of the mind, satisfied in the Self alone by the Self, then is he said to be one of steady wisdom.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-56": {
+   "id": "gita-2-56",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "56",
+   "citation_label": "Bhagavad Gita 2.56",
+   "original_text": "दुःखेष्वनुद्विग्नमनाः सुखेषु विगतस्पृहः ।\nवीतरागभयक्रोधः स्थितधीर्मुनिरुच्यते ॥",
+   "transliteration": "duḥkheṣvanudvignamanāḥ sukheṣu vigataspṛhaḥ |\nvītarāgabhayakrodhaḥ sthitadhīrmunirucyate ||",
+   "translation": "One whose mind is not shaken by sorrow, who does not crave pleasures, and who is free of attachment, fear and anger, is called a sage of steady mind.",
+   "relevance_reason": "Being unshaken in pain, uncraving in pleasure, and free of fear and anger is the portrait of inner strength.",
+   "confidence": "medium",
+   "themes": [
+    "equanimity",
+    "steadiness",
+    "detachment",
+    "self-mastery"
+   ],
+   "life_topics": [
+    "anger",
+    "fear",
+    "anxiety",
+    "stress"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "He whose mind is not shaken by adversity, who does not hanker after happiness, who has become free from affection, fear, and wrath, is indeed the Muni of steady wisdom.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-57": {
+   "id": "gita-2-57",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "57",
+   "citation_label": "Bhagavad Gita 2.57",
+   "original_text": "यः सर्वत्रानभिस्नेहस्तत्तत्प्राप्य शुभाशुभम् ।\nनाभिनन्दति न द्वेष्टि तस्य प्रज्ञा प्रतिष्ठिता ॥",
+   "transliteration": "yaḥ sarvatrānabhisnehastattatprāpya śubhāśubham |\nnābhinandati na dveṣṭi tasya prajñā pratiṣṭhitā ||",
+   "translation": "One who is unattached everywhere, who neither rejoices on meeting good fortune nor resents misfortune, has wisdom that is firmly established.",
+   "relevance_reason": "Meeting good and bad without elation or resentment lets wisdom take root rather than swing with events.",
+   "confidence": "medium",
+   "themes": [
+    "equanimity",
+    "detachment",
+    "wisdom"
+   ],
+   "life_topics": [
+    "stress",
+    "loss",
+    "mental_health"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "He who is everywhere unattached, not pleased at receiving good, nor vexed at evil, his wisdom is fixed.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-58": {
+   "id": "gita-2-58",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "58",
+   "citation_label": "Bhagavad Gita 2.58",
+   "original_text": "यदा संहरते चायं कूर्मोऽङ्गानीव सर्वशः ।\nइन्द्रियाणीन्द्रियार्थेभ्यस्तस्य प्रज्ञा प्रतिष्ठिता ॥",
+   "transliteration": "yadā saṃharate cāyaṃ kūrmo'ṅgānīva sarvaśaḥ |\nindriyāṇīndriyārthebhyastasya prajñā pratiṣṭhitā ||",
+   "translation": "When a person can withdraw the senses from their objects completely, as a tortoise draws in its limbs, their wisdom is firmly established.",
+   "relevance_reason": "Like a tortoise, we can learn to pull our attention inward when the world pulls too hard.",
+   "confidence": "medium",
+   "themes": [
+    "restraint",
+    "self-mastery",
+    "attention",
+    "stillness"
+   ],
+   "life_topics": [
+    "focus",
+    "impulse",
+    "temptation",
+    "habits"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "When also, like the tortoise its limbs, he can completely withdraw the senses from their objects, then his wisdom becomes steady.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-64": {
+   "id": "gita-2-64",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "64",
+   "citation_label": "Bhagavad Gita 2.64",
+   "original_text": "रागद्वेषवियुक्तैस्तु विषयानिन्द्रियैश्चरन् ।\nआत्मवश्यैर्विधेयात्मा प्रसादमधिगच्छति ॥",
+   "transliteration": "rāgadveṣaviyuktaistu viṣayānindriyaiścaran |\nātmavaśyairvidheyātmā prasādamadhigacchati ||",
+   "translation": "But one who is self-governed, moving among sense objects with senses that are free of attraction and aversion and under the self's control, attains serenity.",
+   "relevance_reason": "Peace does not require withdrawing from the world, only engaging it without being ruled by like and dislike.",
+   "confidence": "medium",
+   "themes": [
+    "self-mastery",
+    "equanimity",
+    "restraint",
+    "stillness"
+   ],
+   "life_topics": [
+    "stress",
+    "relationships",
+    "habits",
+    "mental_health"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "But the self-controlled man, moving among objects with senses under restraint, and free from attraction and aversion, attains to tranquillity.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  },
+  "gita-2-71": {
+   "id": "gita-2-71",
+   "scripture": "Bhagavad Gita",
+   "book": "Bhagavad Gita",
+   "chapter": "2",
+   "verse": "71",
+   "citation_label": "Bhagavad Gita 2.71",
+   "original_text": "विहाय कामान्यः सर्वान्पुमांश्चरति निःस्पृहः ।\nनिर्ममो निरहंकारः स शांतिमधिगच्छति ॥",
+   "transliteration": "vihāya kāmānyaḥ sarvānpumāṃścarati niḥspṛhaḥ |\nnirmamo nirahaṃkāraḥ sa śāṃtimadhigacchati ||",
+   "translation": "One who gives up all desires and moves through life without craving, without the sense of 'mine', without ego, attains peace.",
+   "relevance_reason": "Loosening the grip of 'I' and 'mine' is the direct path to lasting peace.",
+   "confidence": "medium",
+   "themes": [
+    "ego",
+    "detachment",
+    "renunciation",
+    "contentment"
+   ],
+   "life_topics": [
+    "ego",
+    "wealth",
+    "envy",
+    "meaning"
+   ],
+   "speaker": "Krishna",
+   "source_edition": "Mihira modern rendering from the Sanskrit (draft); reference translation: Swami Swarupananda, Srimad-Bhagavad-Gita (1909, public domain)",
+   "review_status": "unreviewed",
+   "source_translation": {
+    "text": "That man who lives devoid of longing, abandoning all desires, without the sense of 'I' and 'mine,' he attains to peace.",
+    "translator": "Swami Swarupananda",
+    "year": 1909
+   }
+  }
+ },
+ "chapters": [
+  {
+   "chapter": 1,
+   "title": "Arjuna Vishada Yoga · Arjuna's Despair",
+   "verse_count": 47
+  },
+  {
+   "chapter": 2,
+   "title": "Sankhya Yoga · The Yoga of Knowledge",
+   "verse_count": 72
+  },
+  {
+   "chapter": 3,
+   "title": "Karma Yoga · The Yoga of Action",
+   "verse_count": 43
+  },
+  {
+   "chapter": 4,
+   "title": "Jnana Karma Sannyasa Yoga · Knowledge and the Renunciation of Action",
+   "verse_count": 42
+  },
+  {
+   "chapter": 5,
+   "title": "Karma Sannyasa Yoga · Renunciation",
+   "verse_count": 29
+  },
+  {
+   "chapter": 6,
+   "title": "Dhyana Yoga · The Yoga of Meditation",
+   "verse_count": 47
+  },
+  {
+   "chapter": 7,
+   "title": "Jnana Vijnana Yoga · Knowledge and Realisation",
+   "verse_count": 30
+  },
+  {
+   "chapter": 8,
+   "title": "Akshara Brahma Yoga · The Imperishable Absolute",
+   "verse_count": 28
+  },
+  {
+   "chapter": 9,
+   "title": "Raja Vidya Raja Guhya Yoga · The Royal Secret",
+   "verse_count": 34
+  },
+  {
+   "chapter": 10,
+   "title": "Vibhuti Yoga · Divine Manifestations",
+   "verse_count": 42
+  },
+  {
+   "chapter": 11,
+   "title": "Vishvarupa Darshana Yoga · The Vision of the Universal Form",
+   "verse_count": 55
+  },
+  {
+   "chapter": 12,
+   "title": "Bhakti Yoga · The Yoga of Devotion",
+   "verse_count": 20
+  },
+  {
+   "chapter": 13,
+   "title": "Kshetra Kshetrajna Vibhaga Yoga · The Field and its Knower",
+   "verse_count": 35
+  },
+  {
+   "chapter": 14,
+   "title": "Gunatraya Vibhaga Yoga · The Three Gunas",
+   "verse_count": 27
+  },
+  {
+   "chapter": 15,
+   "title": "Purushottama Yoga · The Supreme Person",
+   "verse_count": 20
+  },
+  {
+   "chapter": 16,
+   "title": "Daivasura Sampad Vibhaga Yoga · The Divine and the Demonic",
+   "verse_count": 24
+  },
+  {
+   "chapter": 17,
+   "title": "Shraddhatraya Vibhaga Yoga · The Threefold Faith",
+   "verse_count": 28
+  },
+  {
+   "chapter": 18,
+   "title": "Moksha Sannyasa Yoga · Liberation through Renunciation",
+   "verse_count": 78
+  }
+ ]
+}

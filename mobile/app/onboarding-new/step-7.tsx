@@ -17,7 +17,7 @@ export default function OnboardingNewS7() {
   function proceed() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
     setOnboardingNewData({ gender });
-    router.push('/onboarding-new/step-8');
+    router.push('/onboarding-new/step-9');
   }
 
   return (

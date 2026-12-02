@@ -1,5 +1,5 @@
 import type { TextStyle, ViewStyle } from 'react-native';
-import { OB } from '@/lib/onboardingStore';
+import { OB } from '@/lib/onboardingShared';
 
 export const absoluteFillStyle: ViewStyle = {
   position: 'absolute',

@@ -1,149 +1,79 @@
 // lib/usage.ts
-import { useState, useEffect, useCallback } from 'react';
+// Free-tier usage as the server counts it (Phase 2). The app no longer reads or writes the count
+// columns in user_details; the server enforces the limit (429) and GET /api/usage reports it.
+import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@/lib/auth';
-import { getSupabaseClient } from '@/lib/supabase';
-import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
+import { fetchUsage, type UsageFeature } from '@/lib/usageClient';
 
-export type Feature = 'muhurat' | 'ask';
+export type Feature = UsageFeature;
 
+/** Free uses per 30 days, for display. The server's numbers win when it reports them. */
 export const LIMITS: Record<Feature, number> = {
   muhurat: 3,
   ask: 5,
 };
 
-interface UsageRow {
-  user_id: string;
-  muhurat_count: number;
-  ask_count: number;
-  period_start: string;
-  period_end: string;
-}
-
 interface UseUsageReturn {
   count: number;
   limit: number;
+  /** null for Plus or when unknown. */
+  remaining: number | null;
+  resetsAt: string | null;
+  isPlus: boolean;
   isNearLimit: boolean;
   isAtLimit: boolean;
   isLoaded: boolean;
-  increment: () => Promise<void>;
-}
-
-function isExpired(periodEnd: string): boolean {
-  return new Date() > new Date(periodEnd);
-}
-
-function newPeriod() {
-  const now = new Date();
-  const end = new Date(now);
-  end.setDate(end.getDate() + 30);
-  return { period_start: now.toISOString(), period_end: end.toISOString() };
+  /** Re-reads usage from the server (after an answer, or after a 429). */
+  refresh: () => Promise<void>;
 }
 
 export function useUsage(feature: Feature): UseUsageReturn {
   const { isSignedIn, userId } = useAuth();
-  const limit = LIMITS[feature];
-
-  const [count, setCount] = useState(0);
+  const [state, setState] = useState<{
+    count: number;
+    limit: number;
+    remaining: number | null;
+    resetsAt: string | null;
+    isPlus: boolean;
+  }>({ count: 0, limit: LIMITS[feature], remaining: null, resetsAt: null, isPlus: false });
   const [isLoaded, setIsLoaded] = useState(false);
 
-  const getClient = useCallback(async () => {
-    if (!isSignedIn || !userId) return null;
-    try {
-      return getSupabaseClient();
-    } catch {
-      return null;
-    }
-  }, [isSignedIn, userId]);
-
-  useEffect(() => {
+  const refresh = useCallback(async () => {
     if (!isSignedIn || !userId) {
-      setCount(0);
+      setState({ count: 0, limit: LIMITS[feature], remaining: null, resetsAt: null, isPlus: false });
       setIsLoaded(true);
       return;
     }
 
-    let cancelled = false;
-
-    async function load() {
-      const client = await getClient();
-      if (cancelled) return;
-      if (!client) {
-        setIsLoaded(true);
-        return;
-      }
-
-      const { data } = await client
-        .from(USER_DETAILS_TABLE)
-        .select('*')
-        .eq(USER_DETAILS_USER_ID_COLUMN, userId)
-        .single<UsageRow>();
-
-      if (cancelled) return;
-
-      if (!data || isExpired(data.period_end)) {
-        setCount(0);
-      } else {
-        setCount(data[`${feature}_count` as keyof UsageRow] as number);
-      }
-
-      setIsLoaded(true);
+    const summary = await fetchUsage();
+    if (summary) {
+      const entry = summary[feature];
+      setState({
+        count: entry.used,
+        limit: entry.limit,
+        remaining: entry.remaining,
+        resetsAt: summary.resetsAt,
+        isPlus: summary.plus,
+      });
     }
+    // Server unreachable: keep what we had; the server still enforces the limit on the request.
+    setIsLoaded(true);
+  }, [feature, isSignedIn, userId]);
 
-    load();
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
 
-    return () => {
-      cancelled = true;
-    };
-  }, [isSignedIn, userId, feature, getClient]);
-
-  const increment = useCallback(async () => {
-    if (!isSignedIn || !userId) return;
-
-    const client = await getClient();
-    if (!client) return;
-
-    const { data: existing } = await client
-      .from(USER_DETAILS_TABLE)
-      .select('*')
-      .eq(USER_DETAILS_USER_ID_COLUMN, userId)
-      .single<UsageRow>();
-
-    const expired = !existing || isExpired(existing.period_end);
-    const baseCount = expired ? 0 : (existing[`${feature}_count` as keyof UsageRow] as number);
-    const newCount = baseCount + 1;
-
-    const period = expired ? newPeriod() : {
-      period_start: existing.period_start,
-      period_end: existing.period_end,
-    };
-
-    const upsertRow = {
-      user_id: userId,
-      muhurat_count: existing?.muhurat_count ?? 0,
-      ask_count: existing?.ask_count ?? 0,
-      ...period,
-      [`${feature}_count`]: newCount,
-      updated_at: new Date().toISOString(),
-    };
-
-    setCount(newCount); // optimistic
-
-    const { error } = await client
-      .from(USER_DETAILS_TABLE)
-      .upsert(upsertRow, { onConflict: USER_DETAILS_USER_ID_COLUMN });
-
-    if (error) {
-      console.error('[useUsage] increment error', error);
-      setCount(baseCount); // rollback to pre-increment count
-    }
-  }, [isSignedIn, userId, feature, getClient]);
-
+  const { count, limit, remaining, resetsAt, isPlus } = state;
   return {
     count,
     limit,
-    isNearLimit: count === limit - 1,
-    isAtLimit: count >= limit,
+    remaining,
+    resetsAt,
+    isPlus,
+    isNearLimit: !isPlus && remaining === 1,
+    isAtLimit: !isPlus && remaining === 0,
     isLoaded,
-    increment,
+    refresh,
   };
 }

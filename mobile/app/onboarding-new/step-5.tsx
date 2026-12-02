@@ -6,48 +6,11 @@ import { router } from 'expo-router';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { getQuestionPrompts, getScriptureGuidance } from '@/features/onboarding/personalGuidance';
-import type { OnboardingData } from '@/lib/onboardingStore';
-import type { ScriptureGuideResponse } from '@core/types/ask';
-import { apiFetch } from '@/lib/apiFetch';
+import type { OnboardingData } from '@/lib/onboardingShared';
+import { fetchRealGuidance, type DisplayGuidance } from '@/features/onboarding-new/fetchRealGuidance';
 import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
 import { PrimaryButton, ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { ACHES, CONTEXTS, getOnboardingNewData, setOnboardingNewData } from '@/lib/onboardingNewStore';
-
-interface DisplayGuidance {
-  hearing: string;
-  anchor: string;
-  reference: string;
-  action: string;
-}
-
-async function fetchRealGuidance(question: string, userName: string): Promise<DisplayGuidance> {
-  const response = await apiFetch('/api/ask', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      message: question,
-      mode: 'quick',
-      userContext: {
-        userName: userName || 'Seeker',
-        interactionCount: 0,
-        lastMode: 'quick',
-        lastTopic: null,
-        lastQuestion: null,
-      },
-    }),
-  });
-
-  const data = (await response.json()) as ScriptureGuideResponse & { error?: string };
-  if (!response.ok || data.error) throw new Error(data.error ?? `Ask API failed with status ${response.status}`);
-
-  const topSource = data.sources[0];
-  return {
-    hearing: data.answer.summary,
-    anchor: topSource?.translation ?? data.interpretation.synthesis,
-    reference: topSource?.citation_label ?? '',
-    action: data.answer.practical_guidance,
-  };
-}
 
 function toLegacyShim(name: string, aches: string[], contexts: string[], question: string): OnboardingData {
   return {

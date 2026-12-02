@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getSupabaseClient } from '@/lib/supabase';
 import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
-import type { OnboardingData } from '@/lib/onboardingStore';
+import type { OnboardingData } from '@/lib/onboardingShared';
 
 const ONBOARDING_COMPLETED_KEY = '@mihira/onboarding-completed:v3';
 const LEGACY_ONBOARDING_COMPLETED_KEY = '@mihira/onboarding-completed';
@@ -66,7 +66,23 @@ async function upsertRemoteOnboardingState(
   if (error) throw error;
 }
 
+async function saveLocalCompletion(step: string | null): Promise<void> {
+  await Promise.all([
+    AsyncStorage.setItem(ONBOARDING_COMPLETED_KEY, 'true'),
+    AsyncStorage.setItem(ONBOARDING_STEP_KEY, step ?? 'completed'),
+  ]);
+}
+
+/**
+ * Completion stored on the phone wins: when the phone says onboarding is complete, the server is not
+ * asked, so an offline launch never sends a finished user back into onboarding. Only when the phone
+ * has no completion is the server read (signed-in users); a server "completed" is then saved to the
+ * phone (new phone, or completed before completion was stored locally).
+ */
 export async function getOnboardingState(options: OnboardingStatusOptions = {}): Promise<OnboardingFlowState> {
+  const localState = await getLocalOnboardingState();
+  if (localState.completed) return localState;
+
   if (options.userId) {
     try {
       const client = getSupabaseClient();
@@ -78,17 +94,23 @@ export async function getOnboardingState(options: OnboardingStatusOptions = {}):
 
       if (error) throw error;
       if (data) {
-        return {
+        const remoteState = {
           completed: Boolean(data.onboarding_completed),
           step: typeof data.onboarding_step === 'string' ? data.onboarding_step : null,
         };
+        if (remoteState.completed) {
+          await saveLocalCompletion(remoteState.step).catch((saveError) => {
+            console.error('[onboardingStatus] local completion save error', saveError);
+          });
+        }
+        return remoteState;
       }
     } catch (error) {
       console.error('[onboardingStatus] remote read error', error);
     }
   }
 
-  return getLocalOnboardingState();
+  return localState;
 }
 
 export async function getOnboardingCompleted(options: OnboardingStatusOptions = {}): Promise<boolean> {

@@ -2,6 +2,8 @@
 import { useState, useEffect } from 'react';
 import type { MuhuratWindow } from '@core/vedic/types';
 import { apiFetch } from '@/lib/apiFetch';
+import { getOptionalAuthHeaders } from '@/lib/authHeaders';
+import { readUsageLimit, UsageLimitError, type UsageLimitInfo } from '@/lib/usageClient';
 
 export interface MuhuratRequest {
   eventDescription: string;
@@ -20,33 +22,42 @@ interface MuhuratState {
   location: { label: string | null; timeZone: string; source: string } | null;
   isLoading: boolean;
   error: string | null;
+  /** Set when the server refused the search with 429 (free limit reached). */
+  limitReached: UsageLimitInfo | null;
 }
 
 export function useMuhurat(request: MuhuratRequest | null): MuhuratState {
   const [state, setState] = useState<MuhuratState>({
     rankedWindows: [], recommendation: null, confidence: null,
     suggestion: null, reasoning: null, warnings: null, festivalNote: null,
-    location: null, isLoading: false, error: null,
+    location: null, isLoading: false, error: null, limitReached: null,
   });
 
   useEffect(() => {
     if (!request) return;
 
-    setState(s => ({ ...s, isLoading: true, error: null }));
+    setState(s => ({ ...s, isLoading: true, error: null, limitReached: null }));
 
-    apiFetch('/api/wisdom/muhurat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        eventDescription: request.eventDescription,
-        startDate: request.startDate,
-        endDate: request.endDate,
-        // Lets the server compute for the user's own zone; coordinates come
-        // from IP geolocation server-side when the app doesn't send them.
-        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-      }),
-    })
+    // The signed-in token is sent when there is one (the server accepts requests without it).
+    getOptionalAuthHeaders()
+      .then((authHeaders) =>
+        apiFetch('/api/wisdom/muhurat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', ...authHeaders },
+          body: JSON.stringify({
+            eventDescription: request.eventDescription,
+            startDate: request.startDate,
+            endDate: request.endDate,
+            // Lets the server compute for the user's own zone; coordinates come
+            // from IP geolocation server-side when the app doesn't send them.
+            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+          }),
+        })
+      )
       .then(async (response) => {
+        const limit = await readUsageLimit(response, 'muhurat');
+        if (limit) throw new UsageLimitError(limit);
+
         const contentType = response.headers.get('content-type') ?? '';
 
         if (!contentType.includes('application/json')) {
@@ -79,10 +90,17 @@ export function useMuhurat(request: MuhuratRequest | null): MuhuratState {
             location: data.location ?? null,
             isLoading: false,
             error: null,
+            limitReached: null,
           });
         }
       })
-      .catch((err: Error) => setState(s => ({ ...s, isLoading: false, error: err.message })));
+      .catch((err: Error) => {
+        if (err instanceof UsageLimitError) {
+          setState(s => ({ ...s, isLoading: false, error: null, limitReached: err.info }));
+          return;
+        }
+        setState(s => ({ ...s, isLoading: false, error: err.message }));
+      });
   }, [request]);
 
   return state;

@@ -38,7 +38,7 @@ function headers(): Record<string, string> {
 
 // Callers pass OpenAI-style messages; Claude takes system prompts separately
 // and the conversation must start with a user turn.
-function toClaudeBody(messages: Message[], options: ClaudeOptions = {}, stream = false) {
+function toClaudeBody(messages: Message[], options: ClaudeOptions = {}, stream = false, model = CLAUDE_MODEL) {
   const system = messages
     .filter((m) => m.role === 'system')
     .map((m) => m.content)
@@ -49,7 +49,7 @@ function toClaudeBody(messages: Message[], options: ClaudeOptions = {}, stream =
   while (turns.length && turns[0].role !== 'user') turns.shift();
 
   return {
-    model: CLAUDE_MODEL,
+    model,
     max_tokens: options.maxTokens ?? DEFAULT_MAX_TOKENS,
     ...(system ? { system } : {}),
     messages: turns,
@@ -90,6 +90,51 @@ export async function claudeChat(messages: Message[], options: ClaudeOptions = {
   return (data.content ?? [])
     .map((block) => (block.type === 'text' ? block.text ?? '' : ''))
     .join('');
+}
+
+export interface ClaudeUsage {
+  input_tokens: number;
+  output_tokens: number;
+  cache_creation_input_tokens?: number;
+  cache_read_input_tokens?: number;
+}
+
+export interface ClaudeChatResult {
+  text: string;
+  usage: ClaudeUsage;
+  /** The model that actually answered (may differ from the one requested if a fallback served it). */
+  model: string;
+  stopReason: string | null;
+}
+
+/**
+ * Same request as claudeChat, but on a chosen model and returning token usage.
+ * Used by the eval bench; app code keeps calling claudeChat.
+ */
+export async function claudeChatWithUsage(
+  messages: Message[],
+  options: ClaudeOptions & { model?: string } = {},
+): Promise<ClaudeChatResult> {
+  const { model = CLAUDE_MODEL, ...rest } = options;
+  const res = await post(toClaudeBody(messages, rest, false, model));
+  const data = await res.json() as {
+    content?: ContentBlock[];
+    stop_reason?: string | null;
+    usage?: Partial<ClaudeUsage>;
+    model?: string;
+  };
+  checkStop(data.stop_reason, Boolean(rest.schema));
+  return {
+    text: (data.content ?? []).map((block) => (block.type === 'text' ? block.text ?? '' : '')).join(''),
+    usage: {
+      input_tokens: data.usage?.input_tokens ?? 0,
+      output_tokens: data.usage?.output_tokens ?? 0,
+      cache_creation_input_tokens: data.usage?.cache_creation_input_tokens,
+      cache_read_input_tokens: data.usage?.cache_read_input_tokens,
+    },
+    model: data.model ?? model,
+    stopReason: data.stop_reason ?? null,
+  };
 }
 
 /** Streams text deltas from the Messages API's server-sent events. */

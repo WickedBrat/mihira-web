@@ -5,7 +5,7 @@ import { setAudioModeAsync, useAudioPlayer } from 'expo-audio';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { Volume2, VolumeX } from 'lucide-react-native';
-import { OB } from '@/lib/onboardingStore';
+import { OB } from '@/lib/onboardingShared';
 
 const ASTRAL_MUSIC = require('../../assets/onboarding-astral.mp3');
 const MUSIC_VOLUME = 1;

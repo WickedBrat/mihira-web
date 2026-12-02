@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Platform, View } from 'react-native';
+import { AppState, Platform, View } from 'react-native';
 import { Stack, SplashScreen, router, usePathname, useGlobalSearchParams, type Href } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 import { SystemBars } from 'react-native-edge-to-edge';
@@ -36,12 +36,18 @@ import { AuthProvider, useAuth, useUser } from '@/lib/auth';
 import { ThemeProvider, useTheme } from '@/lib/theme-context';
 import { getThemeColorVariables } from '@/lib/theme';
 import { getOnboardingState, setOnboardingStep } from '@/lib/onboardingStatus';
-import { getSavedAlignmentPreference } from '@/lib/onboardingNewStore';
-import {
-  getNotificationResponseRoute,
-  scheduleDailyDayPreviewNotificationAsync,
-} from '@/lib/notifications';
+import { hydrateOnboardingNewData } from '@/lib/onboardingNewStore';
+import { getOnboardingNavigation } from '@/lib/onboardingRouting';
+import { getNotificationResponseRoute } from '@/lib/notifications';
+import { syncDailyReminderAsync } from '@/lib/dailyReminder';
+import { syncGurukulProgress } from '@/lib/gurukulSync';
+import { onGurukulRecorded } from '@/lib/gurukulProgress';
+import { syncSacredDayRemindersAsync } from '@/lib/sacredDayReminders';
+import { syncHistory } from '@/lib/historySync';
+import { syncVow } from '@/lib/vowSync';
+import { onVowRecorded } from '@/lib/vow';
 import { OnboardingAudioControl } from '@/features/onboarding/OnboardingAudioControl';
+import { OfflineGate } from '@/components/ui/OfflineScreen';
 import '../global.css';
 
 SplashScreen.preventAutoHideAsync();
@@ -96,9 +102,13 @@ function GuardedNavigation() {
     setOnboardingState(null);
 
     async function checkOnboarding() {
-      const nextState = await getOnboardingState({
-        userId: isSignedIn ? userId : null,
-      });
+      // Saved onboarding answers must be in memory before we route to a saved onboarding step.
+      const [nextState] = await Promise.all([
+        getOnboardingState({
+          userId: isSignedIn ? userId : null,
+        }),
+        hydrateOnboardingNewData(),
+      ]);
       if (!isActive) return;
 
       setOnboardingState({ ...nextState, pathname });
@@ -114,24 +124,15 @@ function GuardedNavigation() {
   useEffect(() => {
     if (!isLoaded || !onboardingState || onboardingState.pathname !== pathname) return;
 
-    const isOnboardingRoute = pathname.startsWith('/onboarding');
-    const onboardingUserId = isSignedIn ? userId : null;
+    const navigation = getOnboardingNavigation(onboardingState, pathname);
 
-    if (onboardingState.completed && isOnboardingRoute) {
-      router.replace('/(tabs)');
+    if (navigation.type === 'replace') {
+      router.replace(navigation.href as Href);
       return;
     }
 
-    if (!onboardingState.completed && isOnboardingRoute) {
-      void setOnboardingStep(pathname, { userId: onboardingUserId });
-      return;
-    }
-
-    if (!onboardingState.completed && !isOnboardingRoute) {
-      const nextStep = onboardingState.step?.startsWith('/onboarding-new')
-        ? onboardingState.step
-        : '/onboarding-new';
-      router.replace(nextStep as Href);
+    if (navigation.type === 'record-step') {
+      void setOnboardingStep(navigation.step, { userId: isSignedIn ? userId : null });
     }
   }, [isLoaded, isSignedIn, onboardingState, pathname, userId]);
 
@@ -157,14 +158,12 @@ function NotificationBootstrapper() {
       });
       if (!isActive || !onboardingState.completed) return;
 
-      const preference = isSignedIn && userId ? await getSavedAlignmentPreference(userId) : null;
-      if (preference?.alignMode === 'suggested') {
-        const hour = Math.floor(preference.alignMinutes / 60);
-        const minute = preference.alignMinutes % 60;
-        await scheduleDailyDayPreviewNotificationAsync(hour, minute);
-      } else {
-        await scheduleDailyDayPreviewNotificationAsync();
-      }
+      // Reschedules at the saved time, or cancels when the user chose "fresh" / switched it off.
+      await syncDailyReminderAsync(isSignedIn && userId ? userId : null);
+      // Sacred-day reminders for the next 60 days (7:00 PM the evening before), if switched on.
+      await syncSacredDayRemindersAsync().catch((error) => {
+        console.error('[notifications] sacred-day reminders error', error);
+      });
       if (isActive) scheduledForRef.current = scheduleKey;
     }
 
@@ -176,6 +175,66 @@ function NotificationBootstrapper() {
       isActive = false;
     };
   }, [isLoaded, isSignedIn, pathname, userId]);
+
+  return null;
+}
+
+/**
+ * Sends Gurukul completions to the account and merges the account copy (badges are awarded on the
+ * server): at sign-in/launch (so signed-out lessons move into the account), on return to the app,
+ * and shortly after a lesson is completed. Runs after the vow sync, so a kept vow reaches the server
+ * before it awards the vow badge. Never blocks anything.
+ */
+function GurukulProgressSync() {
+  const { isLoaded, isSignedIn, userId } = useAuth();
+  const activeUserId = isLoaded && isSignedIn && userId ? userId : null;
+  useEffect(() => {
+    if (!activeUserId) return;
+    const run = () => void syncVow(activeUserId).finally(() => void syncGurukulProgress(activeUserId));
+    run();
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state === 'active') run();
+    });
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    const stop = onGurukulRecorded(() => {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(run, 1500);
+    });
+    return () => {
+      subscription.remove();
+      stop();
+      if (timer) clearTimeout(timer);
+    };
+  }, [activeUserId]);
+  return null;
+}
+
+/** Syncs Ask/Narad/guide history and vow progress with the account: at sign-in/launch, on return to the app, and after a vow part is recorded. */
+function HistorySyncBootstrapper() {
+  const { isLoaded, isSignedIn, userId } = useAuth();
+  const activeUserId = isLoaded && isSignedIn && userId ? userId : null;
+
+  useEffect(() => {
+    if (!activeUserId) return;
+    void syncHistory(activeUserId);
+    void syncVow(activeUserId);
+    const subscription = AppState.addEventListener('change', (state) => {
+      if (state !== 'active') return;
+      void syncHistory(activeUserId);
+      void syncVow(activeUserId);
+    });
+    // A vow part recorded or the vow changed here: send it shortly.
+    let vowTimer: ReturnType<typeof setTimeout> | null = null;
+    const stopVow = onVowRecorded(() => {
+      if (vowTimer) clearTimeout(vowTimer);
+      vowTimer = setTimeout(() => void syncVow(activeUserId), 2000);
+    });
+    return () => {
+      subscription.remove();
+      stopVow();
+      if (vowTimer) clearTimeout(vowTimer);
+    };
+  }, [activeUserId]);
 
   return null;
 }
@@ -209,26 +268,13 @@ function ThemedStack() {
           contentStyle: { backgroundColor: colors.background },
         }}
       >
-        <Stack.Screen name="onboarding/index" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-2" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-3" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-4" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-5" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-6" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-7" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-8" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-9" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-10" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-11" options={{ gestureEnabled: false, animation: 'fade' }} />
-        <Stack.Screen name="onboarding/step-12" options={{ gestureEnabled: false, animation: 'fade' }} />
-        <Stack.Screen name="onboarding/step-13" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-14" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-15" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-16" options={{ gestureEnabled: false }} />
-        <Stack.Screen name="onboarding/step-17" options={{ gestureEnabled: false, animation: 'fade' }} />
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
         <Stack.Screen name="daily-arth/reflect" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="sacred-day/[id]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="gurukul/course/[id]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="gurukul/lesson/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
+        <Stack.Screen name="gurukul/gita/index" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="gurukul/gita/[chapter]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="pricing" options={{ headerShown: false }} />
         <Stack.Screen name="payment-success" options={{ headerShown: false }} />
         <Stack.Screen name="user-profile" options={{ headerShown: false }} />
@@ -302,9 +348,12 @@ export default function RootLayout() {
                 <ScreenTracker />
                 <GuardedNavigation />
                 <NotificationBootstrapper />
+                <HistorySyncBootstrapper />
+                <GurukulProgressSync />
                 {Platform.OS !== 'web' && <NotificationResponseRouter />}
                 <ThemedStack />
                 <OnboardingAudioControl />
+                <OfflineGate />
               </ToastProvider>
             </PostHogProvider>
           </SafeAreaProvider>

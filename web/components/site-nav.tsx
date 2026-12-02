@@ -38,6 +38,9 @@ export function SiteNav() {
           <Link className={navLinkClass} href="/ask-mihira">
             Ask Mihira
           </Link>
+          <Link className={navLinkClass} href="/gurukul">
+            Gurukul
+          </Link>
           <Link className={navLinkClass} href="/#plans">
             Plans
           </Link>

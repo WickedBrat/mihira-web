@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   ScrollView,
@@ -14,11 +14,21 @@ import { useDailyAlignment } from '@/features/horoscope/useDailyAlignment';
 import { useCalendarEvents } from '@/features/daily/useCalendarEvents';
 import { layout } from '@/lib/theme';
 import { useUser } from '@/lib/auth';
+import { recordVowPart } from '@/lib/vow';
+import { useVow } from '@/features/vow/useVow';
+import { VowProgressCard } from '@/features/vow/VowProgressCard';
 
 export default function HomeScreen() {
   const { chart, focusAreas, gender, isLoading, error } = useDailyAlignment();
   const { events: todayEvents } = useCalendarEvents();
   const { user } = useUser();
+  const { status: vowStatus } = useVow();
+
+  // The Daily tab's alignment loaded: part of every vow.
+  const alignmentLoaded = !isLoading && !error && focusAreas.length > 0;
+  useEffect(() => {
+    if (alignmentLoaded) void recordVowPart('alignment').catch(() => {});
+  }, [alignmentLoaded]);
 
   return (
     <View className="flex-1">
@@ -38,6 +48,12 @@ export default function HomeScreen() {
         <GlowCard style={{ alignSelf: 'stretch', maxWidth: 480, marginHorizontal: layout.screenPaddingX }}>
           <DailyArthCard />
         </GlowCard>
+
+        {vowStatus ? (
+          <View className="mt-10 max-w-[480px] self-stretch" style={{ paddingHorizontal: layout.screenPaddingX }}>
+            <VowProgressCard status={vowStatus} />
+          </View>
+        ) : null}
 
         {/* What's Special Today */}
         {todayEvents.length > 0 && (

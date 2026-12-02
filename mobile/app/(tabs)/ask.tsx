@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import { MoreVertical } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Text } from '@/components/ui/Text';
 import { PageHero } from '@/components/ui/PageHero';
 import { ClearChatSheet } from '@/features/ask/ClearChatSheet';
@@ -43,7 +43,7 @@ function TypingIndicator() {
 
 export default function AskScreen() {
   const { isPlus, isLoaded: isSubscriptionLoaded, openCheckout, refreshSubscription } = useSubscription();
-  const { isAtLimit, isLoaded: isUsageLoaded, increment } = useUsage('ask');
+  const { isAtLimit, isLoaded: isUsageLoaded, refresh: refreshUsage } = useUsage('ask');
   const [paywallMode, setPaywallMode] = React.useState<'blocked' | null>(null);
   const [isClearSheetOpen, setIsClearSheetOpen] = React.useState(false);
   const [shouldClearHistory, setShouldClearHistory] = React.useState(true);
@@ -61,7 +61,14 @@ export default function AskScreen() {
     savedPassages,
     toggleSavedPassage,
     setFollowUpPrompt,
-  } = useAskState();
+  } = useAskState({
+    // The server counts free asks; when it says the limit is reached, show the paywall.
+    onUsageLimit: () => {
+      analytics.paywallShown({ feature: 'ask', mode: 'blocked' });
+      setPaywallMode('blocked');
+      void refreshUsage();
+    },
+  });
   const [hasEnteredChat, setHasEnteredChat] = React.useState(false);
   const showIntro = isContextLoaded && askContext.interactionCount === 0 && !hasEnteredChat;
   const flatListRef = useRef<FlatList>(null);
@@ -69,6 +76,15 @@ export default function AskScreen() {
   const { colors } = useTheme();
   const savedSourceIds = useMemo(() => new Set(savedPassages.map((entry) => entry.source.id)), [savedPassages]);
   const hasMessages = messages.length > 0;
+  // Gurukul hands off a question with ?prompt=…: pre-fill the input (not sent) and skip the intro.
+  const { prompt: handoffPrompt } = useLocalSearchParams<{ prompt?: string }>();
+
+  React.useEffect(() => {
+    if (!handoffPrompt || !isContextLoaded) return;
+    setInputText(handoffPrompt);
+    setHasEnteredChat(true);
+    router.setParams({ prompt: undefined });
+  }, [handoffPrompt, isContextLoaded, setInputText]);
 
   useFocusEffect(
     useCallback(() => {
@@ -107,18 +123,16 @@ export default function AskScreen() {
     const trimmed = inputText.trim();
     if (!trimmed || !isSubscriptionLoaded || !isUsageLoaded) return;
 
-    if (!isPlus) {
-      if (isAtLimit) {
-        analytics.paywallShown({ feature: 'ask', mode: 'blocked' });
-        setPaywallMode('blocked');
-        return;
-      }
-
-      await increment();
+    if (!isPlus && isAtLimit) {
+      analytics.paywallShown({ feature: 'ask', mode: 'blocked' });
+      setPaywallMode('blocked');
+      return;
     }
 
+    // The server counts the ask (only if it is answered); re-read the count afterwards.
     await sendMessage(trimmed);
-  }, [increment, inputText, isAtLimit, isPlus, isSubscriptionLoaded, isUsageLoaded, sendMessage]);
+    void refreshUsage();
+  }, [inputText, isAtLimit, isPlus, isSubscriptionLoaded, isUsageLoaded, refreshUsage, sendMessage]);
 
   if (!isContextLoaded) return <View className="flex-1" />;
 

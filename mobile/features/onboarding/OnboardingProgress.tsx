@@ -2,7 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { Text } from '@/components/ui/Text';
-import { OB } from '@/lib/onboardingStore';
+import { OB } from '@/lib/onboardingShared';
 
 // Three phases, each covering a range of actual screen steps.
 // Phase boundaries are intentionally vague to the user — they see the name, not the count.

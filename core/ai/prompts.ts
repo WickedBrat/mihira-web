@@ -37,13 +37,13 @@ function oneLine(text: string, max = 300): string {
 // JSON schema helpers. Structured outputs require every property to be listed
 // in `required` and every object to set additionalProperties: false; optional
 // values are expressed as nullable instead.
-function obj(properties: Record<string, unknown>): JsonSchema {
+export function obj(properties: Record<string, unknown>): JsonSchema {
   return { type: 'object', properties, required: Object.keys(properties), additionalProperties: false };
 }
-const str = (description: string) => ({ type: 'string', description });
+export const str = (description: string) => ({ type: 'string', description });
 const nullableStr = (description: string) => ({ type: ['string', 'null'], description });
-const strEnum = (values: readonly string[], description: string) => ({ type: 'string', enum: [...values], description });
-const arr = (items: unknown, description: string) => ({ type: 'array', items, description });
+export const strEnum = (values: readonly string[], description: string) => ({ type: 'string', enum: [...values], description });
+export const arr = (items: unknown, description: string) => ({ type: 'array', items, description });
 
 // ─── Daily Alignment ─────────────────────────────────────────────────────────
 
@@ -300,6 +300,8 @@ Grounding:
 - Keep what a text says separate from what you take it to mean for the reader. A line like "The Gita says…" must match the translation given; how it applies to their life is your interpretation and should read as such.
 - Paraphrase. Quote at most a short phrase.
 - If the passages only partly fit the question, say so plainly and answer within what they support. Cite only passages that actually shape your answer; two well-chosen sources beat four loose ones.
+- evidence_fit: "strong" when the passages speak directly to the question, "partial" when they touch it only in part, "none" when none of them genuinely address it. With "none", leave source_reasons empty, say plainly that the texts Mihira holds don't speak closely to this, and give brief, practical guidance that attributes nothing to any scripture. An honest "the texts don't cover this" is better than a forced citation.
+- Every answer is checked automatically: verse references must point to a passage you cite, and anything in quotation marks must appear in that passage's translation.
 
 Answering:
 - The first sentence of the summary answers the question that was asked.
@@ -315,8 +317,11 @@ const ASK_MODE_GUIDANCE: Record<AskResponseMode, string> = {
   compare: 'Comparison: summary in 2–3 sentences; use at least two different scriptures if the passages include them. synthesis (4–6 sentences) sets out how each text frames the situation; alternate_view (required) shows where a second text places the emphasis differently, and calls it a contradiction only if the passages actually conflict. 3 action_steps that stay practical, not academic.',
 };
 
+export const EVIDENCE_FIT = ['strong', 'partial', 'none'] as const;
+
 export function buildAskSchema(sourceIds: string[], requireAlternateView: boolean): JsonSchema {
   return obj({
+    evidence_fit: strEnum(EVIDENCE_FIT, 'How directly the retrieved passages address the question.'),
     answer: obj({
       title: nullableStr('A short title of 2–6 words, or null.'),
       summary: str('The direct answer; the first sentence answers the question.'),
@@ -327,7 +332,7 @@ export function buildAskSchema(sourceIds: string[], requireAlternateView: boolea
         source_id: strEnum(sourceIds, 'A retrieved passage id.'),
         relevance_reason: str('One sentence on why this passage speaks to their situation.'),
       }),
-      'Only the passages that actually shape the answer, most important first.',
+      'Only the passages that actually shape the answer, most important first. Empty when evidence_fit is "none".',
     ),
     interpretation: obj({
       synthesis: str('How the cited passages apply to this situation.'),
@@ -362,6 +367,15 @@ function formatPassages(sources: RetrievalCandidate[]): string {
   ].filter(Boolean).join('\n')).join('\n');
 }
 
+/** Follow-up turn sent when the grounding check finds problems in a draft answer. */
+export function buildAskRepairPrompt(issues: { field: string; text: string; detail: string }[]): string {
+  const list = issues.slice(0, 10).map((issue) => `- ${issue.field}: ${issue.text} (${issue.detail})`).join('\n');
+  return `The automatic grounding check found problems in that answer:
+${list}
+
+Return the full answer again as JSON with only these problems fixed. Refer to a verse only if it is one of the passages you cite in source_reasons, and put words in quotation marks only if they appear in that passage's translation; otherwise paraphrase or drop the line. Keep everything else as it was.`;
+}
+
 export function buildAskPrompt(params: {
   question: string;
   mode: AskResponseMode;
@@ -393,7 +407,7 @@ ${formatPassages(sources)}
 
 THIS ANSWER
 - ${ASK_MODE_GUIDANCE[mode]}
-- Cite between 1 and ${config.finalSourceCount} passages.
+- Cite between 1 and ${config.finalSourceCount} passages (none if evidence_fit is "none").
 - Give exactly ${config.followUpPromptCount} follow_up_prompts.`;
 }
 

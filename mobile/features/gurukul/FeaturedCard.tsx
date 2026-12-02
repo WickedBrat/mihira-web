@@ -13,15 +13,24 @@ interface FeaturedCardProps {
   description: string;
   duration: string;
   onBegin: () => void;
+  eyebrow?: string;
+  ctaLabel?: string;
 }
 
-export function FeaturedCard({ title, description, duration, onBegin }: FeaturedCardProps) {
+export function FeaturedCard({
+  title,
+  description,
+  duration,
+  onBegin,
+  eyebrow = 'Featured Wisdom',
+  ctaLabel = 'Begin Session',
+}: FeaturedCardProps) {
   const { colors } = useTheme();
   const bgGradientColors: [string, string] = [colors.surfaceContainerHigh, colors.surface];
   const fadeGradientColors: ['transparent', string] = ['transparent', colors.surface];
 
   return (
-    <View className="h-[280px] justify-end overflow-hidden rounded-[28px] border border-black/[0.08] dark:border-[rgba(37,38,38,0.6)]">
+    <View className="min-h-[240px] justify-end overflow-hidden rounded-[28px] border border-black/[0.08] dark:border-[rgba(37,38,38,0.6)]">
       <LinearGradient
         colors={bgGradientColors}
         start={{ x: 0, y: 0 }}
@@ -34,15 +43,15 @@ export function FeaturedCard({ title, description, duration, onBegin }: Featured
         start={{ x: 0.5, y: 0 }}
         end={{ x: 0.5, y: 1 }}
       />
-      <View className="gap-2.5 p-8">
+      <View className="gap-2.5 p-7">
         <View className="mb-1.5 flex-row items-center gap-1.5">
           <Sparkles size={12} color={colors.primary} />
-          <Text className="font-label text-[9px] uppercase tracking-[2px] text-primary">Featured Wisdom</Text>
+          <Text className="font-label text-[9px] uppercase tracking-[2px] text-primary">{eyebrow}</Text>
         </View>
         <Text className="font-headline text-[26px] leading-8 tracking-[-0.4px] text-on-surface">{title}</Text>
-        <Text className="font-body text-sm leading-[18px] text-on-surface-variant">{description}</Text>
+        <Text className="font-body text-sm leading-[20px] text-on-surface-variant">{description}</Text>
         <Text className="font-label text-[9px] uppercase tracking-[2px] text-on-surface-variant opacity-60">{duration}</Text>
-        <SacredButton label="Begin Session" onPress={onBegin} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
+        <SacredButton label={ctaLabel} onPress={onBegin} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
       </View>
     </View>
   );

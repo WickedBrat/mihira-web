@@ -73,3 +73,30 @@ describe('claudeStream', () => {
     expect(JSON.parse(mockFetch.mock.calls[0][1].body).stream).toBe(true);
   });
 });
+
+describe('claudeChatWithUsage', () => {
+  beforeEach(() => {
+    mockFetch.mockReset();
+    process.env.ANTHROPIC_API_KEY = 'test-key';
+  });
+
+  it('sends the chosen model and returns text, usage and the serving model', async () => {
+    mockFetch.mockResolvedValueOnce(jsonResponse({
+      stop_reason: 'end_turn',
+      model: 'claude-other',
+      usage: { input_tokens: 12, output_tokens: 7 },
+      content: [{ type: 'text', text: 'hello' }],
+    }));
+    const { claudeChatWithUsage } = await import('@core/ai/claude');
+    const out = await claudeChatWithUsage([{ role: 'user', content: 'hi' }], { model: 'claude-other' });
+    expect(JSON.parse(mockFetch.mock.calls[0][1].body).model).toBe('claude-other');
+    expect(out).toMatchObject({ text: 'hello', model: 'claude-other', usage: { input_tokens: 12, output_tokens: 7 } });
+  });
+
+  it('leaves claudeChat on CLAUDE_MODEL', async () => {
+    mockFetch.mockResolvedValueOnce(jsonResponse({ stop_reason: 'end_turn', content: [{ type: 'text', text: 'ok' }] }));
+    const { CLAUDE_MODEL } = await import('@core/ai/claude');
+    await claudeChat([{ role: 'user', content: 'hi' }]);
+    expect(JSON.parse(mockFetch.mock.calls[0][1].body).model).toBe(CLAUDE_MODEL);
+  });
+});

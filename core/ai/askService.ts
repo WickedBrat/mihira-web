@@ -7,14 +7,18 @@ import type {
 } from '../types/ask';
 import { parseModelJson } from './parseModelJson';
 import { claudeChat } from './claude';
-import { ASK_GUIDANCE_SYSTEM, buildAskPrompt, buildAskSchema } from './prompts';
+import type { Message } from './claude';
+import { ASK_GUIDANCE_SYSTEM, buildAskPrompt, buildAskRepairPrompt, buildAskSchema } from './prompts';
+import { checkGrounding, stripIssues } from './groundingCheck';
+import type { GroundingIssue } from './groundingCheck';
 import { getScriptureModeConfig } from './scriptureModes';
 import type { ModelScriptureGuidePayload } from './askValidators';
 import { validateModelScriptureGuidePayload } from './askValidators';
 import { rankScriptureCandidates } from './scriptureRanking';
 import { classifyAskQuestion, retrieveScriptureCandidates } from './scriptureRetrieval';
 import { buildSafetyResponse, detectAskSafetyBoundary } from './scriptureSafety';
-import { toScriptureSource } from './scriptureCorpus';
+import { getScriptureCorpus, toScriptureSource } from './scriptureCorpus';
+import type { RetrievalCandidate } from './scriptureRetrieval';
 
 export interface AskRequestPayload {
   message: string;
@@ -87,6 +91,7 @@ function normalizeModelPayload(
 
   return {
     ...payload,
+    evidence_fit: payload.evidence_fit === 'none' || payload.evidence_fit === 'partial' ? payload.evidence_fit : 'strong',
     answer: {
       title: clean(payload.answer?.title),
       summary: clean(payload.answer?.summary) ?? '',
@@ -133,27 +138,74 @@ export async function generateScriptureGuide(
     config,
   });
 
-  const raw = await claudeChat([
+  const messages: Message[] = [
     { role: 'system', content: ASK_GUIDANCE_SYSTEM },
     { role: 'user', content: prompt },
-  ], {
+  ];
+  const chatOptions = {
     schema: buildAskSchema(ranked.map((source) => source.id), config.includeAlternateView),
-    effort: mode === 'quick' ? 'low' : 'medium',
-  });
+    effort: mode === 'quick' ? 'low' as const : 'medium' as const,
+  };
+  const draft = async (turns: Message[]) => {
+    const raw = await claudeChat(turns, chatOptions);
+    const parsed = normalizeModelPayload(
+      parseModelJson<ModelScriptureGuidePayload>(raw, [
+        'answer',
+        'source_reasons',
+        'interpretation',
+        'action_steps',
+        'follow_up_prompts',
+      ]),
+      config.finalSourceCount,
+      config.followUpPromptCount,
+    );
+    validateModelScriptureGuidePayload(parsed, ranked, mode);
+    return { raw, payload: parsed };
+  };
 
-  const modelPayload = normalizeModelPayload(
-    parseModelJson<ModelScriptureGuidePayload>(raw, [
-      'answer',
-      'source_reasons',
-      'interpretation',
-      'action_steps',
-      'follow_up_prompts',
-    ]),
-    config.finalSourceCount,
-    config.followUpPromptCount,
-  );
+  const corpus = getScriptureCorpus();
+  const check = (candidate: ModelScriptureGuidePayload) =>
+    checkGrounding(groundingFields(candidate), citedPassages(candidate, ranked), corpus, payload.message);
 
-  validateModelScriptureGuidePayload(modelPayload, ranked, mode);
+  // Grounding: verse references must point to cited passages, quotes must exist in them,
+  // Sanskrit must exist in the corpus. One repair turn, then strip whatever still fails.
+  const first = await draft(messages);
+  let modelPayload = first.payload;
+  let issues = check(modelPayload);
+  let repaired = false;
+  if (issues.length > 0) {
+    try {
+      const second = await draft([
+        ...messages,
+        { role: 'assistant', content: first.raw },
+        { role: 'user', content: buildAskRepairPrompt(issues) },
+      ]);
+      modelPayload = second.payload;
+      issues = check(modelPayload);
+      repaired = true;
+    } catch (err) {
+      console.warn('[ask] grounding repair failed; stripping instead', err);
+    }
+  }
+  let removed = 0;
+  if (issues.length > 0) {
+    console.warn('[ask] grounding issues after repair', issues.map((i) => `${i.kind}: ${i.text}`));
+    ({ payload: modelPayload, removed } = stripPayload(modelPayload, issues));
+    if (!modelPayload.answer.summary) {
+      return buildEmptyRetrievalResponse(mode, classification.primary_topic);
+    }
+  }
+
+  const evidenceFit = modelPayload.evidence_fit ?? 'strong';
+  if (evidenceFit === 'none') {
+    modelPayload.source_reasons = [];
+    modelPayload.interpretation = {
+      synthesis: [
+        'None of the texts Mihira holds speak closely to this, so this is general guidance rather than scripture.',
+        modelPayload.interpretation.synthesis,
+      ].filter(Boolean).join(' '),
+    };
+  }
 
   // Keep the model's order: it lists the passages that matter most first.
   const rankedById = new Map(ranked.map((source) => [source.id, source]));
@@ -177,5 +229,62 @@ export async function generateScriptureGuide(
     action_steps: modelPayload.action_steps,
     follow_up_prompts: modelPayload.follow_up_prompts,
     safety,
+    grounding: { evidence_fit: evidenceFit, repaired, removed },
   };
+}
+
+function groundingFields(payload: ModelScriptureGuidePayload): Record<string, string | undefined> {
+  const fields: Record<string, string | undefined> = {
+    'answer.title': payload.answer.title,
+    'answer.summary': payload.answer.summary,
+    'answer.practical_guidance': payload.answer.practical_guidance,
+    'interpretation.synthesis': payload.interpretation.synthesis,
+    'interpretation.alternate_view': payload.interpretation.alternate_view,
+  };
+  payload.action_steps.forEach((step, i) => { fields[`action_steps[${i}]`] = step; });
+  payload.source_reasons.forEach((entry, i) => { fields[`source_reasons[${i}].relevance_reason`] = entry.relevance_reason; });
+  return fields;
+}
+
+function citedPassages(payload: ModelScriptureGuidePayload, ranked: RetrievalCandidate[]): RetrievalCandidate[] {
+  const ids = new Set(payload.source_reasons.map((entry) => entry.source_id));
+  return ranked.filter((source) => ids.has(source.id));
+}
+
+/** Drops sentences (or whole action steps) that still fail the grounding check. */
+function stripPayload(
+  payload: ModelScriptureGuidePayload,
+  issues: GroundingIssue[],
+): { payload: ModelScriptureGuidePayload; removed: number } {
+  let removed = 0;
+  const forField = (field: string) => issues.filter((issue) => issue.field === field);
+  const fix = (field: string, text: string | undefined) => {
+    const found = forField(field);
+    if (!text || found.length === 0) return text;
+    removed += found.length;
+    return clean(stripIssues(text, found));
+  };
+  const actionSteps = payload.action_steps.filter((_, i) => {
+    const bad = forField(`action_steps[${i}]`).length > 0;
+    if (bad) removed += 1;
+    return !bad;
+  });
+  const cleaned: ModelScriptureGuidePayload = {
+    ...payload,
+    answer: {
+      title: fix('answer.title', payload.answer.title),
+      summary: fix('answer.summary', payload.answer.summary) ?? '',
+      practical_guidance: fix('answer.practical_guidance', payload.answer.practical_guidance) ?? '',
+    },
+    interpretation: {
+      synthesis: fix('interpretation.synthesis', payload.interpretation.synthesis) ?? '',
+      alternate_view: fix('interpretation.alternate_view', payload.interpretation.alternate_view),
+    },
+    source_reasons: payload.source_reasons.map((entry, i) => ({
+      ...entry,
+      relevance_reason: fix(`source_reasons[${i}].relevance_reason`, entry.relevance_reason) ?? 'Selected for thematic relevance.',
+    })),
+    action_steps: actionSteps,
+  };
+  return { payload: cleaned, removed };
 }

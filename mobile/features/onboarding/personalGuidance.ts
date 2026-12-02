@@ -1,4 +1,4 @@
-import type { OnboardingData } from '@/lib/onboardingStore';
+import type { OnboardingData } from '@/lib/onboardingShared';
 
 type GuidanceTheme = 'decision' | 'pressure' | 'restless' | 'roots' | 'purpose' | 'burnout' | 'default';
 

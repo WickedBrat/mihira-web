@@ -10,7 +10,7 @@ import { Text } from '@/components/ui/Text';
 import type { ScriptureSource } from '@core/types/ask';
 import { SavedPassageButton } from '@/features/ask/SavedPassageButton';
 import { analytics } from '@/lib/analytics';
-import { getSanskritDisplayText } from '@/lib/sanskrit';
+import { PassageText, type ReferenceTranslation } from '@/features/ask/PassageText';
 
 const SOURCE_LAYOUT_TRANSITION = LinearTransition
   .duration(220)
@@ -20,15 +20,19 @@ interface SourceCardProps {
   source: ScriptureSource;
   isSaved: boolean;
   onToggleSaved: (source: ScriptureSource) => void;
+  /**
+   * answer (Ask, default): why it was chosen, two lines of translation, the full passage on request.
+   * lesson (Gurukul): the full passage always shown, with its reference translation; no retrieval
+   * confidence, since nothing was retrieved.
+   */
+  variant?: 'answer' | 'lesson';
+  reference?: ReferenceTranslation | null;
 }
 
-export function SourceCard({ source, isSaved, onToggleSaved }: SourceCardProps) {
-  const [expanded, setExpanded] = useState(false);
-  const { devanagari, transliteration } = getSanskritDisplayText(
-    source.original_text,
-    source.transliteration,
-  );
-  const hasSanskrit = devanagari.length > 0;
+export function SourceCard({ source, isSaved, onToggleSaved, variant = 'answer', reference }: SourceCardProps) {
+  const lesson = variant === 'lesson';
+  const [toggled, setToggled] = useState(false);
+  const expanded = lesson || toggled;
 
   return (
     <Animated.View
@@ -43,16 +47,19 @@ export function SourceCard({ source, isSaved, onToggleSaved }: SourceCardProps) 
         <Text className="font-body text-lg leading-8 text-on-surface">
           {source.relevance_reason}
         </Text>
-        <Text className="font-body text-lg leading-8 text-on-surface-variant" numberOfLines={2}>
-          {source.translation}
-        </Text>
+        {lesson ? null : (
+          <Text className="font-body text-lg leading-8 text-on-surface-variant" numberOfLines={2}>
+            {source.translation}
+          </Text>
+        )}
       </View>
 
-      <View className="mt-3 flex-row items-center justify-between gap-3">
+      <View className={`mt-3 flex-row items-center gap-3 ${lesson ? 'justify-end' : 'justify-between'}`}>
+        {lesson ? null : (
         <Pressable
           onPress={() => {
-            const next = !expanded;
-            setExpanded(next);
+            const next = !toggled;
+            setToggled(next);
             if (next) {
               analytics.askSourceExpanded({ source_id: source.id, scripture: source.scripture });
             }
@@ -63,6 +70,7 @@ export function SourceCard({ source, isSaved, onToggleSaved }: SourceCardProps) 
             {expanded ? 'Hide Full Passage' : 'Read Full Passage'}
           </Text>
         </Pressable>
+        )}
         <SavedPassageButton isSaved={isSaved} onPress={() => onToggleSaved(source)} />
       </View>
 
@@ -73,25 +81,19 @@ export function SourceCard({ source, isSaved, onToggleSaved }: SourceCardProps) 
           exiting={FadeOutUp.duration(180)}
           className="mt-4 gap-4"
         >
-          {hasSanskrit ? (
-            <View className="rounded-[22px] border border-[rgba(212,175,55,0.16)] bg-[rgba(242,206,173,0.08)] px-5 py-5">
-              <Text
-                className="text-center text-3xl leading-normal text-[rgba(212,175,55,0.95)]"
-                style={{ letterSpacing: 0 }}
-              >
-                {devanagari}
-              </Text>
-              {transliteration ? (
-                <Text className="mt-3 text-center font-body text-lg italic leading-8 text-on-surface-variant">
-                  {transliteration}
-                </Text>
-              ) : null}
-            </View>
-          ) : null}
-          <Text className="font-body text-lg leading-8 text-on-surface">{source.translation}</Text>
+          <PassageText
+            id={source.id}
+            originalText={source.original_text}
+            transliteration={source.transliteration}
+            translation={source.translation}
+            reference={reference}
+            size={lesson ? 'lesson' : 'answer'}
+          />
+          {lesson ? null : (
           <Text className="font-label text-xs uppercase tracking-[1px] text-outline">
             Retrieval Confidence {source.confidence}
           </Text>
+          )}
         </Animated.View>
       ) : null}
     </Animated.View>

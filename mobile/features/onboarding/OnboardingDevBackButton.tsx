@@ -5,7 +5,7 @@ import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { ChevronLeft } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { OB } from '@/lib/onboardingStore';
+import { OB } from '@/lib/onboardingShared';
 
 export const ENABLE_DEV_BUTTONS = Constants.expoConfig?.extra?.enableDevButtons === true;
 
