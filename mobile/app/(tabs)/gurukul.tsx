@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { BookOpen, ChevronRight, Flame } from 'lucide-react-native';
+import { ChevronRight, Flame } from 'lucide-react-native';
 import type { AskTopic } from '@core/types/ask';
 import { recommendCourses } from '@core/gurukul/recommend';
 import { Text } from '@/components/ui/Text';
@@ -17,7 +17,7 @@ import { GurukulScreenShell, SectionLabel, useGurukulPalette } from '@/features/
 import { VowStrip } from '@/features/gurukul/VowStrip';
 import { continueLesson, courseProgress, getCourse, gurukul } from '@/features/gurukul/content';
 import { isCourseOpen } from '@/features/gurukul/access';
-import { CourseIcon, courseAccent } from '@/features/gurukul/courseStyle';
+import { CourseIcon, GITA_ICON_URI, courseAccent } from '@/features/gurukul/courseStyle';
 import { badgeViews, useGurukulProgress } from '@/features/gurukul/useGurukulProgress';
 import { useLessonAccess } from '@/features/gurukul/useLessonAccess';
 
@@ -64,10 +64,10 @@ export default function GurukulScreen() {
 
   return (
     <GurukulScreenShell bottomInset={110} testID="gurukul-home" overlay={<GurukulAccessSheet {...accessSheet} />}>
-      <Text className="mb-2 font-label text-[11px] uppercase tracking-[2px]" style={{ color: badge }}>
+      <Text className="mb-2 font-label text-[12px] uppercase tracking-[2px]" style={{ color: badge }}>
         Gurukul
       </Text>
-      <Text className="font-headline-extra text-[38px] leading-[44px] tracking-[-0.8px] text-on-surface">
+      <Text className="font-headline-extra text-[42px] leading-[48px] tracking-[-0.8px] text-on-surface">
         Wisdom for your life
       </Text>
       <View className="mt-3 flex-row items-center gap-2" testID="gurukul-stats">
@@ -114,7 +114,7 @@ export default function GurukulScreen() {
                 <CategoryCard
                   key={c.id}
                   testID={`course-card-${c.id}`}
-                  icon={<CourseIcon courseId={c.id} />}
+                  icon={<CourseIcon courseId={c.id} size={84} />}
                   title={c.title}
                   sessionCount={open ? `${done}/${total} lessons` : 'Opens with a kept vow'}
                   progress={total ? done / total : 0}
@@ -140,7 +140,7 @@ export default function GurukulScreen() {
         className="flex-row items-center gap-4 rounded-3xl border border-black/[0.05] bg-[rgba(232,225,212,0.6)] p-5 active:opacity-80 dark:border-white/[0.04] dark:bg-[rgba(37,38,38,0.6)]"
       >
         <View className="h-12 w-12 items-center justify-center rounded-2xl" style={{ backgroundColor: `${badge}1F` }}>
-          <BookOpen size={20} color={badge} />
+          <Image source={{ uri: GITA_ICON_URI }} style={{ width: 44, height: 44 }} resizeMode="contain" />
         </View>
         <View className="flex-1">
           <Text className="font-headline text-xl text-on-surface">The Bhagavad Gita</Text>

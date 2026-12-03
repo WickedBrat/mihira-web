@@ -129,14 +129,14 @@ export const lightColors = {
 } as const satisfies ColorPalette;
 
 export const fonts = {
-  headlineExtra: 'CormorantGaramond_700Bold',
-  headline: 'CormorantGaramond_600SemiBold',
+  headlineExtra: 'Fraunces_600SemiBold',
+  headline: 'Fraunces_500Medium',
   label: 'GoogleSans_600SemiBold',
   bodyMedium: 'GoogleSans_500Medium',
   body: 'GoogleSans_400Regular',
   labelLight: 'GoogleSans_400Regular',
-  brand: 'CormorantGaramond_600SemiBold',
-  brandBold: 'CormorantGaramond_700Bold',
+  brand: 'Fraunces_500Medium',
+  brandBold: 'Fraunces_600SemiBold',
 } as const;
 
 type GlassMorphismType = {

@@ -69,7 +69,7 @@ describe('Gita reader chapter', () => {
 
     fireEvent.press(screen.getByTestId('reader-verse-2.47'));
     expect(screen.getByTestId('verse-sheet')).toBeTruthy();
-    expect(screen.getByText('Ask Aksha about this verse')).toBeTruthy();
+    expect(screen.getByText('Ask Mihira about this verse')).toBeTruthy();
 
     expect(await AsyncStorage.getItem('gurukul_gita_chapter_v1:2')).toContain('gita-2-47');
   });

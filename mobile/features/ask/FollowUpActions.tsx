@@ -30,7 +30,7 @@ export function FollowUpActions({
       </View>
       {onToggleAlternateSources ? (
         <Pressable onPress={onToggleAlternateSources} className="self-start rounded-full px-1 py-1">
-          <Text className="font-label text-[11px] uppercase tracking-[1px] text-secondary-dim">
+          <Text className="font-label text-[12px] uppercase tracking-[1px] text-secondary-dim">
             {showAlternateSources ? 'Hide Alternate Sources' : 'Show Alternate Sources'}
           </Text>
         </Pressable>

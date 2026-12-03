@@ -58,8 +58,8 @@ export function ChapterReader({ chapter, onSelectVerse, checkOnline = defaultChe
 
   return (
     <View testID="reader-chapter">
-      <Text className="mb-2 font-label text-[11px] uppercase tracking-[2px]" style={{ color: badge }}>Chapter {data.chapter}</Text>
-      <Text className="font-headline-extra text-[34px] leading-[40px] tracking-[-0.6px] text-on-surface">{english || sanskrit}</Text>
+      <Text className="mb-2 font-label text-[12px] uppercase tracking-[2px]" style={{ color: badge }}>Chapter {data.chapter}</Text>
+      <Text className="font-headline-extra text-[37px] leading-[44px] tracking-[-0.6px] text-on-surface">{english || sanskrit}</Text>
       <Text className="mb-6 mt-1 font-body text-sm text-on-surface-variant">{english ? `${sanskrit} · ` : ''}{data.verse_count} verses</Text>
 
       <View className="gap-2">
@@ -74,12 +74,12 @@ export function ChapterReader({ chapter, onSelectVerse, checkOnline = defaultChe
               <Pressable
                 testID={`reader-verse-${v.ref}`}
                 accessibilityRole="button"
-                accessibilityHint="Shows themes and asks Aksha about this verse"
+                accessibilityHint="Shows themes and asks Mihira about this verse"
                 onPress={() => onSelectVerse(v)}
                 className="rounded-3xl border border-black/[0.05] p-4 active:opacity-80 dark:border-white/[0.05]"
               >
                 <View className="mb-3 flex-row items-center justify-between">
-                  <Text className="font-label text-[11px] uppercase tracking-[1.6px]" style={{ color: badge }}>Gita {v.ref}</Text>
+                  <Text className="font-label text-[12px] uppercase tracking-[1.6px]" style={{ color: badge }}>Gita {v.ref}</Text>
                   {v.speaker ? <Text className="font-body text-xs text-on-surface-variant">{v.speaker}</Text> : null}
                 </View>
                 <PassageText
@@ -96,7 +96,7 @@ export function ChapterReader({ chapter, onSelectVerse, checkOnline = defaultChe
         })}
       </View>
 
-      <Text className="mt-8 text-center font-body text-[11px] text-on-surface-variant opacity-70">
+      <Text className="mt-8 text-center font-body text-[12px] text-on-surface-variant opacity-70">
         Translation by Mihira, drawn from the Sanskrit. 1909 translation: Swami Swarupananda (public domain).
       </Text>
     </View>

@@ -1,0 +1,387 @@
+[
+  {
+    "id": "isha-1-2-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Isha Upanishad",
+    "book": "Isha Upanishad",
+    "section_title": "Work that does not cling",
+    "speaker": "",
+    "citation_label": "Isha Upanishad 1–2",
+    "translation": "All this, whatsoever moves on earth, is to be hidden in the Lord (the Self). When thou hast surrendered all this, then thou mayest enjoy. Do not covet the wealth of any man! Though a man may wish to live a hundred years, performing works, it will be thus with him; but not in any other way: work will thus not cling to a man.",
+    "commentary_summary": "Hold everything lightly and don't covet; then a whole life of work does not cling to you.",
+    "themes": [
+      "detachment",
+      "work",
+      "contentment"
+    ],
+    "life_topics": [
+      "career",
+      "money",
+      "leadership"
+    ],
+    "source_check": {
+      "raw": "raw/sbe01.txt.gz",
+      "fragments": [
+        "ALL this, whatsoever moves on earth, is to be hidden in the Lord (the Self). When thou hast surrendered all this, then thou mayest enjoy. Do not covet the wealth of any man!",
+        "Though a man may wish to live a hundred years, performing works, it will be thus with him; but not in any other way: work will thus not cling to a man."
+      ]
+    }
+  },
+  {
+    "id": "katha-1-2-1-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Katha Upanishad",
+    "book": "Katha Upanishad",
+    "section_title": "The good and the pleasant",
+    "speaker": "Yama (Death)",
+    "citation_label": "Katha Upanishad 1.2.1–2",
+    "translation": "The good is one thing, the pleasant another; these two, having different objects, chain a man. It is well with him who clings to the good; he who chooses the pleasant, misses his end. The good and the pleasant approach man: the wise goes round about them and distinguishes them. Yea, the wise prefers the good to the pleasant, but the fool chooses the pleasant through greed and avarice.",
+    "commentary_summary": "Death tells Nachiketas that everyone meets the good and the pleasant; the wise look at both before choosing.",
+    "themes": [
+      "discernment",
+      "choice",
+      "wisdom"
+    ],
+    "life_topics": [
+      "decision-making",
+      "leadership"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "The good is one thing, the pleasant another; these two, having different objects, chain a man. It is well with him who clings to the good; he who chooses the pleasant, misses his end.",
+        "The good and the pleasant approach man: the wise goes round about them and distinguishes them. Yea, the wise prefers the good to the pleasant, but the fool chooses the pleasant through greed and avarice."
+      ]
+    }
+  },
+  {
+    "id": "brihadaranyaka-5-2-3-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Brihadaranyaka Upanishad",
+    "book": "Brihadaranyaka Upanishad",
+    "section_title": "Da Da Da: restraint, giving, mercy",
+    "speaker": "",
+    "citation_label": "Brihadaranyaka Upanishad 5.2.3",
+    "translation": "The divine voice of thunder repeats the same, Da Da Da, that is, Be subdued, Give, Be merciful. Therefore let that triad be taught, Subduing, Giving, and Mercy.",
+    "commentary_summary": "Prajapati's one syllable, Da, heard as three lessons: be restrained, give, be merciful.",
+    "themes": [
+      "self-control",
+      "generosity",
+      "compassion"
+    ],
+    "life_topics": [
+      "relationships"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "The divine voice of thunder repeats the same, Da Da Da, that is, Be subdued, Give, Be merciful. Therefore let that triad be taught, Subduing, Giving, and Mercy."
+      ]
+    }
+  },
+  {
+    "id": "isha-6-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Isha Upanishad",
+    "book": "Isha Upanishad",
+    "section_title": "Seeing the Self in all beings",
+    "speaker": "",
+    "citation_label": "Isha Upanishad 6",
+    "translation": "And he who beholds all beings in the Self, and the Self in all beings, he never turns away from it.",
+    "commentary_summary": "Whoever sees all beings in the Self, and the Self in all beings, never turns away.",
+    "themes": [
+      "oneness",
+      "compassion"
+    ],
+    "life_topics": [
+      "relationships"
+    ],
+    "source_check": {
+      "raw": "raw/sbe01.txt.gz",
+      "fragments": [
+        "And he who beholds all beings in the Self, and the Self in all beings, he never turns away from it"
+      ]
+    }
+  },
+  {
+    "id": "taittiriya-1-11-3-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Taittiriya Upanishad",
+    "book": "Taittiriya Upanishad",
+    "section_title": "How to give",
+    "speaker": "",
+    "citation_label": "Taittiriya Upanishad 1.11.2–3",
+    "translation": "Let thy guest be to thee like unto a god! … Whatever is given should be given with faith, not without faith,--with joy, with modesty, with fear, with kindness.",
+    "commentary_summary": "A teacher's parting advice to a student: honour the guest, and give with faith, joy, modesty and kindness.",
+    "themes": [
+      "giving",
+      "generosity",
+      "humility"
+    ],
+    "life_topics": [
+      "money",
+      "relationships"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "Let thy guest be to thee like unto a god!",
+        "Whatever is given should be given with faith, not without faith,--with joy, with modesty, with fear, with kindness."
+      ]
+    }
+  },
+  {
+    "id": "katha-1-1-26-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Katha Upanishad",
+    "book": "Katha Upanishad",
+    "section_title": "No one is made happy by wealth",
+    "speaker": "Nachiketas",
+    "citation_label": "Katha Upanishad 1.1.26–27",
+    "translation": "These things last till tomorrow, O Death, for they wear out this vigour of all the senses. Even the whole of life is short. Keep thou thy horses, keep dance and song for thyself. No man can be made happy by wealth.",
+    "commentary_summary": "Offered wealth, long life and every pleasure, young Nachiketas turns them down: they don't last, and wealth can't make anyone happy.",
+    "themes": [
+      "wealth",
+      "contentment",
+      "desire"
+    ],
+    "life_topics": [
+      "money",
+      "desire"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "These things last till tomorrow, O Death, for they wear out this vigour of all the senses. Even the whole of life is short. Keep thou thy horses, keep dance and song for thyself.",
+        "No man can be made happy by wealth."
+      ]
+    }
+  },
+  {
+    "id": "taittiriya-3-2-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Taittiriya Upanishad",
+    "book": "Taittiriya Upanishad",
+    "section_title": "Food is the ground of life",
+    "speaker": "Bhrigu",
+    "citation_label": "Taittiriya Upanishad 3.2",
+    "translation": "He perceived that food is Brahman, for from food these beings are produced; by food, when born, they live; and into food they enter at their death.",
+    "commentary_summary": "Bhrigu, taught by his father Varuna, first sees that all beings are born from food, live by food and return to it.",
+    "themes": [
+      "food",
+      "life",
+      "reverence"
+    ],
+    "life_topics": [
+      "food",
+      "health",
+      "gratitude"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "He perceived that food is Brahman, for from food these beings are produced; by food, when born, they live; and into food they enter at their death."
+      ]
+    }
+  },
+  {
+    "id": "taittiriya-3-10-1-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Taittiriya Upanishad",
+    "book": "Taittiriya Upanishad",
+    "section_title": "Never turn the guest away",
+    "speaker": "",
+    "citation_label": "Taittiriya Upanishad 3.10.1",
+    "translation": "Let him never turn away (a stranger) from his house, that is the rule. Therefore a man should by all means acquire much food, for (good) people say (to the stranger): 'There is food ready for him.' If he gives food amply, food is given to him amply. If he gives food fairly, food is given to him fairly. If he gives food meanly, food is given to him meanly.",
+    "commentary_summary": "Never turn away anyone who comes to your house; keep food ready to share, for as you give food, so it is given back to you.",
+    "themes": [
+      "hospitality",
+      "generosity",
+      "food"
+    ],
+    "life_topics": [
+      "food",
+      "family",
+      "relationships",
+      "generosity"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "Let him never turn away (a stranger) from his house, that is the rule. Therefore a man should by all means acquire much food, for (good) people say (to the stranger): 'There is food ready for him.' If he gives food amply, food is given to him amply. If he gives food fairly, food is given to him fairly. If he gives food meanly, food is given to him meanly."
+      ]
+    }
+  },
+  {
+    "id": "chandogya-6-6-1-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Chandogya Upanishad",
+    "book": "Chandogya Upanishad",
+    "section_title": "Food becomes mind",
+    "speaker": "Uddalaka Aruni",
+    "citation_label": "Chandogya Upanishad 6.6.1–2",
+    "translation": "That which is the subtile portion of curds, when churned, rises upwards, and becomes butter. In the same manner, my child, the subtile portion of earth (food), when eaten, rises upwards, and becomes mind.",
+    "commentary_summary": "Uddalaka teaches his son Svetaketu that the finest part of what we eat rises up and becomes mind, as butter rises from churned curds.",
+    "themes": [
+      "food",
+      "mind",
+      "attention"
+    ],
+    "life_topics": [
+      "food",
+      "health",
+      "mind"
+    ],
+    "source_check": {
+      "raw": "raw/sbe01.txt.gz",
+      "fragments": [
+        "That which is the subtile portion of curds, when churned, rises upwards, and becomes butter.",
+        "In the same manner, my child, the subtile portion of earth (food), when eaten, rises upwards, and becomes mind."
+      ]
+    }
+  },
+  {
+    "id": "chandogya-5-19-1-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Chandogya Upanishad",
+    "book": "Chandogya Upanishad",
+    "section_title": "The meal as the daily offering",
+    "speaker": "Asvapati Kaikeya",
+    "citation_label": "Chandogya Upanishad 5.19.1, 5.24.5",
+    "translation": "The first food which a man may take, is in the place of Homa. And he who offers that first oblation, should offer it to Prana (up-breathing), saying Svaha. … As hungry children here on earth sit (expectantly) round their mother, so do all beings sit round the Agnihotra, yea, round the Agnihotra.",
+    "commentary_summary": "King Asvapati teaches that the first mouthful of a meal takes the place of the fire offering, given to the breath of life, and that all beings gather round this offering like hungry children round their mother.",
+    "themes": [
+      "offering",
+      "gratitude",
+      "food"
+    ],
+    "life_topics": [
+      "food",
+      "gratitude",
+      "spirituality"
+    ],
+    "source_check": {
+      "raw": "raw/sbe01.txt.gz",
+      "fragments": [
+        "the first food which a man may take, is in the place of Homa. And he who offers that first oblation, should offer it to Prana (up-breathing), saying Svaha.",
+        "As hungry children here on earth sit (expectantly) round their mother, so do all beings sit round the Agnihotra, yea, round the Agnihotra."
+      ]
+    }
+  },
+  {
+    "id": "katha-1-3-3-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Katha Upanishad",
+    "book": "Katha Upanishad",
+    "section_title": "The chariot and the reins",
+    "speaker": "Yama (Death)",
+    "citation_label": "Katha Upanishad 1.3.3–6",
+    "translation": "Know the Self to be sitting in the chariot, the body to be the chariot, the intellect (buddhi) the charioteer, and the mind the reins. The senses they call the horses, the objects of the senses their roads. … But he who has understanding and whose mind is always firmly held, his senses are under control, like good horses of a charioteer.",
+    "commentary_summary": "Death teaches Nachiketas that the body is a chariot, the senses its horses and the mind the reins; with understanding at the reins, the horses go where they should.",
+    "themes": [
+      "self-control",
+      "senses",
+      "mind"
+    ],
+    "life_topics": [
+      "discipline",
+      "focus",
+      "habits"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "Know the Self to be sitting in the chariot, the body to be the chariot, the intellect (buddhi) the charioteer, and the mind the reins",
+        "The senses they call the horses, the objects of the senses their roads.",
+        "But he who has understanding and whose mind is always firmly held, his senses are under control, like good horses of a charioteer."
+      ]
+    }
+  },
+  {
+    "id": "mundaka-3-1-1-muller",
+    "source_edition": "The Upanishads, translated by F. Max Müller, Sacred Books of the East vols. 1 and 15 (1879–1884), public domain",
+    "translation_by": "F. Max Müller (1879–1884)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "tradition": "Shruti",
+    "scripture_name": "Mundaka Upanishad",
+    "book": "Mundaka Upanishad",
+    "section_title": "Two birds on one tree",
+    "speaker": "",
+    "citation_label": "Mundaka Upanishad 3.1.1–2",
+    "translation": "Two birds, inseparable friends, cling to the same tree. One of them eats the sweet fruit, the other looks on without eating. On the same tree man sits grieving, immersed, bewildered by his own impotence (an-isa). But when he sees the other lord (isa) contented and knows his glory, then his grief passes away.",
+    "commentary_summary": "Two birds share one tree: one eats and grieves, the other watches in peace; when the first sees the second, its grief passes.",
+    "themes": [
+      "sorrow",
+      "self",
+      "peace"
+    ],
+    "life_topics": [
+      "grief",
+      "wellbeing"
+    ],
+    "source_check": {
+      "raw": "raw/sbe15.txt.gz",
+      "fragments": [
+        "Two birds, inseparable friends, cling to the same tree. One of them eats the sweet fruit, the other looks on without eating",
+        "On the same tree man sits grieving, immersed, bewildered by his own impotence (an-isa). But when he sees the other lord (isa) contented and knows his glory, then his grief passes away"
+      ]
+    }
+  }
+]

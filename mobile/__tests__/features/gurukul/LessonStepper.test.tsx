@@ -25,8 +25,10 @@ jest.mock('@/lib/analytics', () => ({
 jest.mock('@/lib/apiFetch', () => ({ apiFetch: jest.fn() }));
 
 const mockFetch = apiFetch as jest.MockedFunction<typeof apiFetch>;
-const lesson = getLesson('relationships-1')!;
-const passage = getPassage(lesson.passage_id)!;
+// Every bundled lesson is written now; the three-card flow is the fallback for a lesson without
+// written content, so this one is a Gita lesson with its content taken away.
+const lesson = { ...getLesson('relationships-1')!, passage_id: 'gita-17-15', content: undefined };
+const passage = getPassage('gita-17-15')!;
 const EXPLANATION = { summary: 'Speak what is true, kind and helpful.', explanation: 'First thought.\n\nSecond thought.' };
 
 function renderStepper(onFinish = jest.fn(), signedIn = false) {
@@ -136,5 +138,102 @@ describe('LessonStepper (passage, explanation, reflection)', () => {
     await waitFor(() => expect(screen.getByTestId('step-explanation')).toBeTruthy());
     fireEvent.press(screen.getByTestId('lesson-back'));
     expect(screen.getByTestId('step-passage')).toBeTruthy();
+  });
+});
+
+describe('LessonStepper (written lesson: six cards)', () => {
+  const written = getLesson('leadership-1')!;
+  const anchor = getPassage(written.passage_id)!;
+  const content = written.content!;
+
+  function renderWritten(onFinish = jest.fn(), onPracticeChoice = jest.fn()) {
+    const screen = render(
+      <ThemeProvider>
+        <LessonStepper
+          lesson={written}
+          passage={anchor}
+          signedIn={false}
+          onFinish={onFinish}
+          onPracticeChoice={onPracticeChoice}
+          onClose={jest.fn()}
+          completion={<Text testID="completion">Done</Text>}
+        />
+      </ThemeProvider>
+    );
+    return { screen, onFinish, onPracticeChoice };
+  }
+  const nextBtn = (screen: ReturnType<typeof render>) =>
+    fireEvent.press(screen.getByText(/^(Next|Write a few words first)$/));
+
+  beforeEach(async () => {
+    await AsyncStorage.clear();
+    mockFetch.mockReset();
+  });
+
+  it('walks passage, meaning, across the texts, practice, reflection and carry it, without a server call', async () => {
+    const { screen, onFinish, onPracticeChoice } = renderWritten();
+    expect(screen.getByTestId('step-counter')).toHaveTextContent('1/6');
+    expect(screen.getByText('Bhagavad Gita 3.21')).toBeTruthy();
+
+    nextBtn(screen);
+    expect(screen.getByTestId('step-meaning')).toBeTruthy();
+    expect(screen.getByText(content.meaning.summary)).toBeTruthy();
+
+    nextBtn(screen);
+    expect(screen.getByTestId('step-across')).toBeTruthy();
+    expect(screen.getByText('Mahabharata · Shanti Parva, section 69')).toBeTruthy();
+    expect(screen.getByTestId('attribution-mbh-12-69-king-makes-the-age')).toHaveTextContent(/Kisari Mohan Ganguli/);
+
+    nextBtn(screen);
+    expect(screen.getByText(content.practice.action)).toBeTruthy();
+    expect(screen.getByText(content.practice.misreading)).toBeTruthy();
+
+    nextBtn(screen);
+    expect(screen.getByText(written.reflection_prompt)).toBeTruthy();
+    nextBtn(screen); // needs a few words first
+    expect(screen.getByTestId('step-reflect')).toBeTruthy();
+    fireEvent.changeText(screen.getByTestId('reflection-input'), 'Being on time for meetings.');
+    nextBtn(screen);
+
+    expect(screen.getByTestId('step-carry')).toBeTruthy();
+    expect(screen.getByText(content.practice.carry)).toBeTruthy();
+    expect(onFinish).not.toHaveBeenCalled();
+    fireEvent.press(screen.getByText('I’ll try this'));
+    expect(screen.getByTestId('completion')).toBeTruthy();
+    expect(onPracticeChoice).toHaveBeenCalledWith(true);
+    expect(onFinish).toHaveBeenCalledWith('Being on time for meetings.');
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it('"Not this time" finishes the lesson without choosing the practice', () => {
+    const { screen, onFinish, onPracticeChoice } = renderWritten();
+    for (let i = 0; i < 4; i += 1) nextBtn(screen);
+    fireEvent.changeText(screen.getByTestId('reflection-input'), 'Owning my mistakes first.');
+    nextBtn(screen);
+    fireEvent.press(screen.getByTestId('practice-skip'));
+    expect(onPracticeChoice).toHaveBeenCalledWith(false);
+    expect(onFinish).toHaveBeenCalledTimes(1);
+  });
+
+  it('a lesson led by an Upanishad shows it word for word with its translator, and the Gita in "Across the texts"', () => {
+    const isha = getLesson('leadership-3')!;
+    const screen = render(
+      <ThemeProvider>
+        <LessonStepper
+          lesson={isha}
+          passage={getPassage(isha.passage_id)!}
+          signedIn={false}
+          onFinish={jest.fn()}
+          onClose={jest.fn()}
+          completion={<Text testID="completion">Done</Text>}
+        />
+      </ThemeProvider>
+    );
+    expect(screen.getByText('Isha Upanishad 1–2')).toBeTruthy();
+    expect(screen.getByTestId('attribution-isha-1-2-muller')).toHaveTextContent(/Max Müller/);
+    expect(screen.queryByTestId('review-note')).toBeNull();
+    nextBtn(screen);
+    nextBtn(screen);
+    expect(screen.getByText('Bhagavad Gita 3.25')).toBeTruthy();
   });
 });

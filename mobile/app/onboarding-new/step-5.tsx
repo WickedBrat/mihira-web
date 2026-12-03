@@ -77,11 +77,11 @@ export default function OnboardingNewS5() {
         <ScrollView contentContainerClassName="gap-4 px-7 pt-9 pb-6" keyboardShouldPersistTaps="handled">
           <View className="gap-1.5">
             <ScreenLabel>Ask Saarthi</ScreenLabel>
-            <Text className="font-serif-medium text-[30px] leading-[36px] text-obn-text">Ask it out loud, once.</Text>
+            <Text className="font-serif-medium text-[33px] leading-[40px] text-obn-text">Ask it out loud, once.</Text>
           </View>
 
           <View style={{ maxWidth: '88%' }} className="self-end rounded-[20px] rounded-tr-md border border-obn-card-border bg-obn-card px-[18px] py-3.5">
-            <Text className="font-manrope text-[15px] leading-[22px] text-obn-text-soft">
+            <Text className="font-manrope text-[17px] leading-[24px] text-obn-text-soft">
               {question || "I keep doing everything right and feeling nothing. What am I missing?"}
             </Text>
           </View>
@@ -102,7 +102,7 @@ export default function OnboardingNewS5() {
                         active ? 'border-obn-gold-border bg-obn-gold-dim' : 'border-obn-card-border bg-obn-card'
                       }`}
                     >
-                      <Text className={`font-manrope-semibold text-[13px] ${active ? 'text-obn-text' : 'text-obn-muted'}`}>
+                      <Text className={`font-manrope-semibold text-[14px] ${active ? 'text-obn-text' : 'text-obn-muted'}`}>
                         {prompt}
                       </Text>
                     </Pressable>
@@ -118,7 +118,7 @@ export default function OnboardingNewS5() {
                   multiline
                   maxLength={280}
                   textAlignVertical="top"
-                  className="min-h-[82px] font-manrope text-[15px] leading-[22px] text-obn-text"
+                  className="min-h-[82px] font-manrope text-[17px] leading-[24px] text-obn-text"
                 />
               </View>
             </Animated.View>
@@ -138,17 +138,17 @@ export default function OnboardingNewS5() {
           {answered && guidance ? (
             <Animated.View entering={FadeIn.duration(500)} className="gap-0 rounded-[22px] border border-obn-gold-border-soft bg-obn-gold-dim px-[22px] py-5">
               <View className="gap-1.5 border-b border-obn-gold-border-soft pb-4">
-                <Text className="font-manrope-bold text-[10px] uppercase tracking-[2.5px] text-obn-gold">What I'm hearing</Text>
-                <Text className="font-manrope text-[14px] leading-[22px] text-obn-text-soft">{guidance.hearing}</Text>
+                <Text className="font-manrope-bold text-[11px] uppercase tracking-[2.5px] text-obn-gold">What I'm hearing</Text>
+                <Text className="font-manrope text-[15px] leading-[24px] text-obn-text-soft">{guidance.hearing}</Text>
               </View>
               <View className="gap-1.5 border-b border-obn-gold-border-soft py-4">
-                <Text className="font-manrope-bold text-[10px] uppercase tracking-[2.5px] text-obn-gold">Scriptural anchor</Text>
-                <Text className="font-serif-regular-italic text-[17px] leading-[24px] text-obn-text">{guidance.anchor}</Text>
+                <Text className="font-manrope-bold text-[11px] uppercase tracking-[2.5px] text-obn-gold">Scriptural anchor</Text>
+                <Text className="font-serif-regular-italic text-[19px] leading-[26px] text-obn-text">{guidance.anchor}</Text>
                 <Text className="font-manrope text-xs text-obn-muted">{guidance.reference}</Text>
               </View>
               <View className="gap-1.5 pt-4">
-                <Text className="font-manrope-bold text-[10px] uppercase tracking-[2.5px] text-obn-gold">For today</Text>
-                <Text className="font-manrope text-[14px] leading-[22px] text-obn-text-soft">{guidance.action}</Text>
+                <Text className="font-manrope-bold text-[11px] uppercase tracking-[2.5px] text-obn-gold">For today</Text>
+                <Text className="font-manrope text-[15px] leading-[24px] text-obn-text-soft">{guidance.action}</Text>
               </View>
             </Animated.View>
           ) : null}
@@ -156,7 +156,7 @@ export default function OnboardingNewS5() {
 
         <View className="gap-3.5 px-7 pb-11 pt-3">
           {answered ? (
-            <Text className="text-center font-manrope text-[12px] leading-[18px] text-obn-muted-dim">
+            <Text className="text-center font-manrope text-[13px] leading-[20px] text-obn-muted-dim">
               This used only your words. Give it your birth rhythm, and the same question gets a sharper answer.
             </Text>
           ) : null}

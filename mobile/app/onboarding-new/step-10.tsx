@@ -29,7 +29,7 @@ export default function OnboardingNewS10() {
       <View className="flex-1 items-center gap-8 px-8 pt-11">
         <Animated.View entering={FadeInDown.duration(500)} className="max-w-[320px] items-center gap-2">
           <ScreenLabel>Time of birth</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[30px] leading-[36px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[33px] leading-[40px] text-obn-text">
             The minute sharpens the map.
           </Text>
         </Animated.View>
@@ -41,7 +41,7 @@ export default function OnboardingNewS10() {
               showPicker ? 'border-obn-gold-border bg-obn-gold-dim' : 'border-obn-card-border bg-obn-card'
             } ${unknownTime ? 'opacity-40' : ''}`}
           >
-            <Text className="text-center font-serif-medium text-[21px] text-obn-text">{fmtTime(birthTime)}</Text>
+            <Text className="text-center font-serif-medium text-[23px] text-obn-text">{fmtTime(birthTime)}</Text>
           </Pressable>
 
           {showPicker && !unknownTime ? (
@@ -61,7 +61,7 @@ export default function OnboardingNewS10() {
           ) : null}
 
           <View className="w-full flex-row items-center justify-between gap-4 rounded-2xl border border-obn-card-border bg-obn-card px-5 py-4">
-            <Text className="flex-1 font-manrope-semibold text-[14px] text-obn-text-soft">
+            <Text className="flex-1 font-manrope-semibold text-[15px] text-obn-text-soft">
               I don't know my exact birth time
             </Text>
             <Switch
@@ -78,7 +78,7 @@ export default function OnboardingNewS10() {
 
           {unknownTime ? (
             <Animated.View entering={FadeInDown.duration(400)} className="w-full rounded-[18px] border border-obn-gold-border bg-obn-gold-dim px-5 py-4">
-              <Text className="font-manrope text-[14px] leading-[21px] text-obn-text-soft">
+              <Text className="font-manrope text-[15px] leading-[23px] text-obn-text-soft">
                 Even the sun without the minute still tells us plenty. We'll read a reliable solar chart instead.
               </Text>
             </Animated.View>

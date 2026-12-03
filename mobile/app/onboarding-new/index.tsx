@@ -59,21 +59,21 @@ export default function OnboardingNewS1() {
         </View>
 
         <Animated.View entering={FadeIn.delay(300).duration(700)}>
-          <Text className="font-manrope-bold text-[12px] uppercase tracking-[6px] text-obn-gold">
+          <Text className="font-manrope-bold text-[13px] uppercase tracking-[6px] text-obn-gold">
             Mihira
           </Text>
         </Animated.View>
 
         <Animated.View entering={FadeIn.delay(450).duration(700)}>
-          <Text className="text-center font-serif-medium-italic text-[18px] leading-[26px] text-obn-gold">
+          <Text className="text-center font-serif-medium-italic text-[20px] leading-[29px] text-obn-gold">
             The universe is in motion, are you in sync?
           </Text>
         </Animated.View>
 
         <Animated.View entering={FadeIn.delay(600).duration(800)}>
-          <Text className="text-center font-serif-medium text-[34px] leading-[42px] text-obn-text">
-            You already know something is out of rhythm.{' '}
-            <Text className="font-serif-medium-italic text-obn-gold">You wouldn't be here otherwise.</Text>
+          <Text className="text-center font-serif-medium text-[37px] leading-[46px] text-obn-text">
+            Vedic guidance on the right time to act.{' '}
+            <Text className="font-serif-medium-italic text-obn-gold">And exactly what to do with it.</Text>
           </Text>
         </Animated.View>
       </View>
@@ -81,15 +81,12 @@ export default function OnboardingNewS1() {
       <Animated.View entering={FadeIn.delay(1400).duration(700)} className="items-center gap-3.5 p-8 pb-11">
         <View className="w-full max-w-[360px] gap-3.5">
           <PrimaryButton
-            label="Show me →"
+            label="Begin →"
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               void proceed();
             }}
           />
-          <Text className="px-4 text-center font-manrope text-xs leading-[18px] text-obn-muted-dim">
-            You can save your account after Mihira shows your first guidance.
-          </Text>
         </View>
       </Animated.View>
     </OnboardingNewScreen>

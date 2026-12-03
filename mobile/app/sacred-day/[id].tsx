@@ -1,5 +1,5 @@
 // app/sacred-day/[id].tsx
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   View,
   Image,
@@ -16,6 +16,7 @@ import Animated, { FadeInDown, FadeIn } from 'react-native-reanimated';
 import { ChevronLeft, Sparkles } from 'lucide-react-native';
 import { ConstellationLoader } from '@/components/ui/ConstellationLoader';
 import { hapticLight } from '@/lib/haptics';
+import { analytics } from '@/lib/analytics';
 import { layout } from '@/lib/theme';
 import { useCalendarEventById } from '@/features/daily/useCalendarEvents';
 import { getCalendarImageUri } from '@/features/daily/calendarImageUrl';
@@ -30,6 +31,10 @@ export default function SacredDayDetailScreen() {
   // Hand-entered rows have numeric ids; festival-engine days have ids like "diwali-2026-11-08".
   const eventId = !id ? null : /^\d+$/.test(id) ? parseInt(id, 10) : id;
   const { event: day, isLoading, error } = useCalendarEventById(eventId);
+  const loadedDayId = day && !error ? String(day.id) : null;
+  useEffect(() => {
+    if (loadedDayId) analytics.sacredDayViewed({ sacred_day_id: loadedDayId });
+  }, [loadedDayId]);
 
   if (isLoading) {
     return (
@@ -127,7 +132,7 @@ export default function SacredDayDetailScreen() {
               </Text>
             </Animated.View>
 
-            <Animated.Text entering={FadeInDown.delay(160).duration(500)} className="mb-2 font-headline-extra text-[34px] leading-10 tracking-[-0.8px] text-white">
+            <Animated.Text entering={FadeInDown.delay(160).duration(500)} className="mb-2 font-headline-extra text-[37px] leading-10 tracking-[-0.8px] text-white">
               {day.title}
             </Animated.Text>
             {day.short_description ? (
@@ -154,7 +159,7 @@ export default function SacredDayDetailScreen() {
             {/* Significance */}
             {day.significance ? (
               <Animated.View entering={FadeInDown.delay(320).duration(500)} className="mb-7 gap-3">
-                <Text className="font-label text-[11px] uppercase tracking-[2.5px] text-secondary-fixed">Significance</Text>
+                <Text className="font-label text-[12px] uppercase tracking-[2.5px] text-secondary-fixed">Significance</Text>
                 <Text className="font-body text-lg leading-6 text-white/80">{day.significance}</Text>
               </Animated.View>
             ) : null}
@@ -162,12 +167,12 @@ export default function SacredDayDetailScreen() {
             {/* Rituals */}
             {rituals.length > 0 ? (
               <Animated.View entering={FadeInDown.delay(380).duration(500)} className="mb-7 gap-3">
-                <Text className="font-label text-[11px] uppercase tracking-[2.5px] text-secondary-fixed">How to Observe</Text>
+                <Text className="font-label text-[12px] uppercase tracking-[2.5px] text-secondary-fixed">How to Observe</Text>
                 <View className="gap-3">
                   {rituals.map((step, i) => (
                     <View key={i} className="flex-row items-start gap-3">
                       <View className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: ACCENT_COLOR }} />
-                      <Text className="flex-1 font-body text-base leading-[22px] text-white/80">{step}</Text>
+                      <Text className="flex-1 font-body text-base leading-[24px] text-white/80">{step}</Text>
                     </View>
                   ))}
                 </View>

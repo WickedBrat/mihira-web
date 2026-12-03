@@ -26,7 +26,7 @@ interface ResponseModeSwitcherProps {
 export function ResponseModeSwitcher({ mode, onChange }: ResponseModeSwitcherProps) {
   return (
     <View className="gap-2 px-1">
-      <Text className="px-3 font-label text-[11px] uppercase tracking-[1.4px] text-secondary-dim">
+      <Text className="px-3 font-label text-[12px] uppercase tracking-[1.4px] text-secondary-dim">
         Response Mode
       </Text>
       <View className="flex-row flex-wrap gap-2">
@@ -45,7 +45,7 @@ export function ResponseModeSwitcher({ mode, onChange }: ResponseModeSwitcherPro
               }`}
             >
               <Text
-                className={`font-label text-[11px] uppercase tracking-[1.1px] ${
+                className={`font-label text-[12px] uppercase tracking-[1.1px] ${
                   active ? 'text-[rgba(150,110,10,0.95)]' : 'text-on-surface-variant'
                 }`}
               >

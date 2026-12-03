@@ -13,6 +13,7 @@ import { Text } from '@/components/ui/Text';
 import { getDailyArthReflection } from '@/lib/dailyArthReflectionClient';
 import { isReflectionDoneOn, markReflectionDone } from '@/lib/reflectionDone';
 import { recordVowPart } from '@/lib/vow';
+import { analytics } from '@/lib/analytics';
 import { SacredButton } from '@/components/ui/SacredButton';
 import { hapticLight } from '@/lib/haptics';
 import { layout } from '@/lib/theme';
@@ -92,7 +93,9 @@ export default function DailyArthReflectScreen() {
   useEffect(() => {
     let isCancelled = false;
     void isReflectionDoneOn(new Date()).then((done) => {
-      if (!isCancelled && done) setIsDoneToday(true);
+      if (isCancelled) return;
+      analytics.dailyArthReflectionOpened({ quote_id: quoteId, already_done_today: done });
+      if (done) setIsDoneToday(true);
     });
     return () => {
       isCancelled = true;
@@ -104,6 +107,7 @@ export default function DailyArthReflectScreen() {
     setIsDoneToday(true);
     try {
       await markReflectionDone(quoteId);
+      analytics.dailyArthReflectionDone({ quote_id: quoteId });
       // A reflection marked done is part of the Growth and Mastery vows.
       void recordVowPart('reflection').catch(() => {});
     } catch (err) {
@@ -177,7 +181,7 @@ export default function DailyArthReflectScreen() {
 
         <View className="flex-row items-center gap-2 rounded-full px-3 py-1.5" style={{ backgroundColor: `${colors.primary}14` }}>
           <Sparkles size={12} color={colors.primary} />
-          <Text className="font-label text-[11px] uppercase tracking-[1.8px] text-primary">Daily Arth</Text>
+          <Text className="font-label text-[12px] uppercase tracking-[1.8px] text-primary">Daily Arth</Text>
         </View>
       </View>
 
@@ -188,7 +192,7 @@ export default function DailyArthReflectScreen() {
       >
         <View className="pb-8 pt-7">
           <Text className="mb-3 font-label text-xs uppercase tracking-[3px] text-secondary-fixed">Reflect</Text>
-          <Text className="font-headline-extra text-[40px] leading-[44px] text-on-surface">
+          <Text className="font-headline-extra text-[44px] leading-[48px] text-on-surface">
             Carry this into today
           </Text>
         </View>
@@ -201,10 +205,10 @@ export default function DailyArthReflectScreen() {
           }}
         >
           <Feather size={24} color={colors.primary} style={{ marginBottom: 18 }} />
-          <Text className="font-headline text-[28px] leading-[34px] text-on-surface">
+          <Text className="font-headline text-[31px] leading-[37px] text-on-surface">
             "{quote}"
           </Text>
-          <Text className="mt-5 font-label text-[11px] uppercase tracking-[2.4px] text-on-surface-variant">
+          <Text className="mt-5 font-label text-[12px] uppercase tracking-[2.4px] text-on-surface-variant">
             The {source}
           </Text>
         </View>
@@ -243,7 +247,7 @@ export default function DailyArthReflectScreen() {
                   {reflection.dailyPractice.map((item, index) => (
                     <View key={item} className="flex-row gap-3">
                       <Text className="mt-0.5 font-label text-sm text-secondary-fixed">{index + 1}</Text>
-                      <Text className="flex-1 font-body text-[15px] leading-6 text-on-surface-variant">{item}</Text>
+                      <Text className="flex-1 font-body text-[17px] leading-6 text-on-surface-variant">{item}</Text>
                     </View>
                   ))}
                 </View>
@@ -256,7 +260,7 @@ export default function DailyArthReflectScreen() {
                 <View className="gap-3">
                   {reflection.reflectionPrompts.map((prompt) => (
                     <View key={prompt} className="rounded-2xl px-4 py-3" style={{ backgroundColor: `${colors.surfaceContainerHighest}88` }}>
-                      <Text className="font-body-medium text-[15px] leading-6 text-on-surface">{prompt}</Text>
+                      <Text className="font-body-medium text-[17px] leading-6 text-on-surface">{prompt}</Text>
                     </View>
                   ))}
                 </View>
@@ -266,7 +270,7 @@ export default function DailyArthReflectScreen() {
                 icon={<Feather size={17} color={colors.secondaryFixed} />}
                 title="Carry it"
               >
-                <Text className="font-headline text-[26px] leading-8 text-on-surface">
+                <Text className="font-headline text-[29px] leading-8 text-on-surface">
                   {reflection.mantra}
                 </Text>
               </ReflectionSection>

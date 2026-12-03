@@ -67,7 +67,7 @@ export function MuhuratCard({
   if (!hasRequested) {
     return (
       <View className="gap-3.5 rounded-[20px] border border-black/[0.06] bg-surface-container-low p-5 dark:border-white/[0.06]">
-        <Text className="text-center font-body text-sm leading-[22px] text-on-surface-variant">
+        <Text className="text-center font-body text-sm leading-[24px] text-on-surface-variant">
           Describe your situation and select a date range to see the strongest auspicious windows.
         </Text>
       </View>
@@ -85,12 +85,12 @@ export function MuhuratCard({
           <Text className="font-label text-sm tracking-[0.5px]" style={{ color: recColor }}>{recommendation}</Text>
         </View>
         {confidence && (
-          <Text className="font-label text-[11px] uppercase tracking-[1.2px] text-on-surface-variant">Confidence: {confidence}</Text>
+          <Text className="font-label text-[12px] uppercase tracking-[1.2px] text-on-surface-variant">Confidence: {confidence}</Text>
         )}
       </View>
 
       {locationLabel ? (
-        <Text className="font-label text-[10px] tracking-[1px] text-on-surface-variant">
+        <Text className="font-label text-[11px] tracking-[1px] text-on-surface-variant">
           COMPUTED FOR {locationLabel.toUpperCase()} · LOCAL SUNRISE & SUNSET
         </Text>
       ) : null}
@@ -112,7 +112,7 @@ export function MuhuratCard({
 
       {rankedWindows.length > 0 && (
         <>
-          <Text className="font-label text-[9px] uppercase tracking-[2px] text-secondary-fixed">
+          <Text className="font-label text-[10px] uppercase tracking-[2px] text-secondary-fixed">
             Top Auspicious Windows · Highest Score First
           </Text>
           {rankedWindows.map((w, i) => {
@@ -129,7 +129,7 @@ export function MuhuratCard({
               }}
             >
               <View className="flex-1 gap-1">
-                <Text className="font-label text-[9px] uppercase tracking-[1.1px] text-secondary-fixed">
+                <Text className="font-label text-[10px] uppercase tracking-[1.1px] text-secondary-fixed">
                   {new Date(w.start).toLocaleDateString([], {
                     day: '2-digit',
                     month: 'short',
@@ -141,7 +141,7 @@ export function MuhuratCard({
                   {' – '}
                   {new Date(w.end).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </Text>
-                <Text className="font-label text-[9px] tracking-[1px] text-on-surface-variant">{w.quality}</Text>
+                <Text className="font-label text-[10px] tracking-[1px] text-on-surface-variant">{w.quality}</Text>
               </View>
               {w.score != null && (
                 <View
@@ -152,7 +152,7 @@ export function MuhuratCard({
                   }}
                 >
                   <Text className="font-headline-extra text-base" style={{ color: colors.secondaryFixed, opacity: scoreAlpha }}>{w.score}</Text>
-                  <Text className="font-label text-[9px] tracking-[0.5px] text-on-surface-variant">/10</Text>
+                  <Text className="font-label text-[10px] tracking-[0.5px] text-on-surface-variant">/10</Text>
                 </View>
               )}
             </View>

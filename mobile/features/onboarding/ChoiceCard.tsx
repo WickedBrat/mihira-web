@@ -59,9 +59,9 @@ export function ChoiceCard({
               : 'border-black/[0.08] bg-[rgba(232,225,212,0.6)] dark:border-outline-variant/[0.15] dark:bg-surface-container-highest/60'
           }`}
         >
-          <Text className="mb-3 text-[28px]">{icon}</Text>
+          <Text className="mb-3 text-[31px]">{icon}</Text>
           <Text className="mb-1.5 font-headline text-lg text-on-surface">{title}</Text>
-          <Text className="font-body text-xs leading-[18px] text-on-surface-variant">{subtitle}</Text>
+          <Text className="font-body text-xs leading-[20px] text-on-surface-variant">{subtitle}</Text>
         </Pressable>
       </Animated.View>
     </Animated.View>

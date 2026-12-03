@@ -1,0 +1,5 @@
+No photos used: backgrounds are drawn (gradient glow, chariot-wheel and diya line art). Slide 08 uses the real app screen web/public/product-screenshots/scripture-guidance.png.
+Logo: official mark web/app/logo.svg + "Mihira" wordmark in Charmonman 700 (as in web/components/site-nav.tsx). Re-rendered Dec 2 after the first upload, which used a placeholder wheel mark.
+Verse translations quoted: Swami Swarupananda, Srimad-Bhagavad-Gita (1909), public domain (from core/scriptures/corpus/gita.json).
+Verses: 2.7, 4.34, 3.35, 18.63. Sanskrit from the same corpus; verse numbers cross-checked on vedabase.io and holy-bhagavad-gita.org.
+Render source: HTML + Playwright (build.py in Claude's cloud workspace).

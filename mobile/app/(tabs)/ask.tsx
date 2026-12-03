@@ -25,6 +25,7 @@ import { useSubscription } from '@/lib/subscription';
 import { layout } from '@/lib/theme';
 import { useTheme } from '@/lib/theme-context';
 import { useUsage } from '@/lib/usage';
+import { scaleFont } from '@/lib/typography';
 
 function TypingIndicator() {
   return (
@@ -33,7 +34,7 @@ function TypingIndicator() {
         <View className="h-[5px] w-[5px] rounded-full bg-secondary-dim opacity-60" />
         <View className="h-[5px] w-[5px] rounded-full bg-secondary-dim opacity-40" />
         <View className="h-[5px] w-[5px] rounded-full bg-secondary-dim opacity-20" />
-        <Text className="ml-1 font-body text-[11px] italic text-on-surface-variant">
+        <Text className="ml-1 font-body text-[12px] italic text-on-surface-variant">
           Tracing the texts…
         </Text>
       </View>
@@ -205,7 +206,7 @@ export default function AskScreen() {
                 <>
                   <View className="mb-4 flex-row items-start justify-between gap-4">
                     <View className="flex-1">
-                      <Text className="font-label text-[11px] uppercase tracking-[1.5px] text-secondary-dim">
+                      <Text className="font-label text-[12px] uppercase tracking-[1.5px] text-secondary-dim">
                         Grounded in Scripture
                       </Text>
                       <Text className="mt-1 font-headline text-4xl leading-9 text-on-surface">
@@ -231,7 +232,7 @@ export default function AskScreen() {
                     title="Guidance"
                     subtitle="Bring a real-life question. Receive guidance rooted in sacred texts and made usable today."
                     style={{ paddingBottom: 8 }}
-                    titleStyle={{ fontSize: 38, lineHeight: 44 }}
+                    titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(44) }}
                     subtitleStyle={{ maxWidth: 340 }}
                   />
 
@@ -278,7 +279,7 @@ export default function AskScreen() {
         onUpgrade={() => {
           analytics.paywallUpgradeTapped({ feature: 'ask' });
           setPaywallMode(null);
-          openCheckout();
+          openCheckout('ask');
         }}
       />
     </View>
@@ -288,7 +289,7 @@ export default function AskScreen() {
 function TrustChip({ label }: { label: string }) {
   return (
     <View className="rounded-full border border-black/[0.06] bg-black/[0.03] px-3 py-2 dark:border-white/[0.06] dark:bg-white/[0.04]">
-      <Text className="font-label text-[11px] uppercase tracking-[1px] text-secondary-dim">
+      <Text className="font-label text-[12px] uppercase tracking-[1px] text-secondary-dim">
         {label}
       </Text>
     </View>

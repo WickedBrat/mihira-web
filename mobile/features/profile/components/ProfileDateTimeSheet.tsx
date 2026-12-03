@@ -51,6 +51,7 @@ export function ProfileDateTimeSheet({
           display="spinner"
           value={value}
           minimumDate={MIN_BIRTH_DATE}
+          maximumDate={new Date()}
           onChange={(_, nextValue) => {
             if (nextValue) onChangeDate(nextValue);
           }}

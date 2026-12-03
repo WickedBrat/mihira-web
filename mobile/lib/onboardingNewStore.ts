@@ -7,6 +7,7 @@ import { getSupabaseClient } from '@/lib/supabase';
 import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
 import { NAKSHATRA_INSIGHTS } from '@/lib/onboardingShared';
 import type { SignName } from '@core/vedic/types';
+import { Flower2, Leaf, Sprout, type LucideIcon } from 'lucide-react-native';
 
 export const RASHI_SANSKRIT: Record<SignName, string> = {
   Aries: 'Mesha',
@@ -86,7 +87,7 @@ export const CONTEXTS: Context[] = [
 
 export interface Vow {
   id: 'seed' | 'growth' | 'mastery';
-  emoji: string;
+  icon: LucideIcon;
   name: string;
   short: string;
   min: number;
@@ -95,9 +96,9 @@ export interface Vow {
 }
 
 export const VOWS: Vow[] = [
-  { id: 'seed', emoji: '🌱', name: 'The Seed', short: 'Seed', min: 3, line: 'A single alignment, read with attention.' },
-  { id: 'growth', emoji: '🌿', name: 'The Growth', short: 'Growth', min: 10, line: 'Alignment, one reflection, one timing check.', recommended: true },
-  { id: 'mastery', emoji: '🪷', name: 'The Mastery', short: 'Mastery', min: 20, line: 'The full practice — alignment, Saarthi, study.' },
+  { id: 'seed', icon: Sprout, name: 'The Seed', short: 'Seed', min: 3, line: 'A single alignment, read with attention.' },
+  { id: 'growth', icon: Leaf, name: 'The Growth', short: 'Growth', min: 10, line: 'Alignment, one reflection, one timing check.', recommended: true },
+  { id: 'mastery', icon: Flower2, name: 'The Mastery', short: 'Mastery', min: 20, line: 'The full practice — alignment, Saarthi, study.' },
 ];
 
 export const MAPPING_CRUMBS = [

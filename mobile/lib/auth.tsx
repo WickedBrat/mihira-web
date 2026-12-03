@@ -11,6 +11,7 @@ import type { Session, User } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 import { getSupabaseClient } from '@/lib/supabase';
 import { deleteAccountAndLocalData } from '@/lib/accountDeletion';
+import { clearDeviceStateAfterSignOut } from '@/lib/signOutCleanup';
 
 type EmailAddress = {
   emailAddress: string;
@@ -94,6 +95,17 @@ function mapSupabaseUser(user: User | null): AppAuthUser | null {
   };
 }
 
+/**
+ * The server no longer knows the account behind this saved session (deleted from the dashboard or
+ * another device). Only these answers count: a network error or an outage must not sign anyone out.
+ */
+function isAccountGoneError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const { code, status } = error as { code?: unknown; status?: unknown };
+  if (code === 'user_not_found' || code === 'session_not_found') return true;
+  return status === 403 && /does not exist/i.test(String((error as { message?: unknown }).message ?? ''));
+}
+
 // Same parsing as expo-auth-session's getQueryParams, which SDK 58 no longer exports.
 function getQueryParams(input: string): { errorCode: string | null; params: Record<string, string> } {
   const url = new URL(input, 'https://phony.example');
@@ -148,11 +160,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const { data, error } = await client.auth.getSession();
         if (error) throw error;
         if (isActive) setSession(data.session ?? null);
+        if (data.session) void dropSessionIfAccountGone(data.session);
       } catch (error) {
         console.error('[auth] load session error', error);
         if (isActive) setSession(null);
       } finally {
         if (isActive) setIsLoaded(true);
+      }
+    }
+
+    // getSession() only reads the phone, so a deleted account would stay "signed in" until its token
+    // expires. Ask the server once at launch; if the account is gone, clear this phone like a sign-out
+    // so the app starts onboarding again instead of showing a home screen with no birth details.
+    async function dropSessionIfAccountGone(savedSession: Session) {
+      try {
+        const client = getSupabaseClient();
+        const { error } = await client.auth.getUser();
+        if (!isAccountGoneError(error)) return;
+        console.warn('[auth] saved session belongs to an account that no longer exists; signing out');
+        await clearDeviceStateAfterSignOut(savedSession.user.id);
+        await client.auth.signOut({ scope: 'local' }).catch(() => {});
+        if (isActive) setSession(null);
+      } catch (error) {
+        console.error('[auth] session check error', error);
       }
     }
 

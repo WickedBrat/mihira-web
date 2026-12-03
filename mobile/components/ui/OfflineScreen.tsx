@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import { WifiOff } from 'lucide-react-native';
 import { Text } from '@/components/ui/Text';
 import { useConnectivity } from '@/lib/connectivity';
+import { scaleFont } from '@/lib/typography';
 
 /**
  * Covers the whole app while the phone is offline. Rendered last in the root layout so it sits
@@ -49,8 +50,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 32,
     gap: 14,
   },
-  title: { color: '#F2EAD9', fontSize: 24, fontFamily: 'CormorantGaramond_600SemiBold', textAlign: 'center' },
-  body: { color: 'rgba(242,234,217,0.7)', fontSize: 15, lineHeight: 22, fontFamily: 'Manrope_400Regular', textAlign: 'center' },
+  title: { color: '#F2EAD9', fontSize: scaleFont(24), fontFamily: 'Fraunces_500Medium', textAlign: 'center' },
+  body: { color: 'rgba(242,234,217,0.7)', fontSize: scaleFont(15), lineHeight: scaleFont(22), fontFamily: 'Manrope_400Regular', textAlign: 'center' },
   button: {
     marginTop: 12,
     minWidth: 160,
@@ -61,5 +62,5 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   buttonBusy: { opacity: 0.7 },
-  buttonLabel: { color: '#14110D', fontSize: 15, fontFamily: 'Manrope_700Bold' },
+  buttonLabel: { color: '#14110D', fontSize: scaleFont(15), fontFamily: 'Manrope_700Bold' },
 });

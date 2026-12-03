@@ -10,6 +10,7 @@ import { Text } from '@/components/ui/Text';
 import { LinearGradient } from 'expo-linear-gradient';
 import { hapticMedium } from '@/lib/haptics';
 import { useTheme } from '@/lib/theme-context';
+import { scaleFont } from '@/lib/typography';
 
 interface SacredButtonProps {
   label: string;
@@ -93,7 +94,7 @@ const styles = StyleSheet.create({
   },
   label: {
     fontFamily: 'GoogleSans_600SemiBold',
-    fontSize: 16,
+    fontSize: scaleFont(16),
     letterSpacing: 0.3,
   },
 });

@@ -35,8 +35,8 @@ export function sanskritForDisplay(originalText?: string, transliteration?: stri
 
 const SANSKRIT_SIZE = {
   answer: 'text-3xl leading-normal',
-  lesson: 'text-2xl leading-[40px]',
-  reader: 'text-xl leading-[34px]',
+  lesson: 'text-2xl leading-[44px]',
+  reader: 'text-xl leading-[37px]',
 } as const;
 
 export function PassageText({ id, originalText, transliteration, translation, reference, size = 'answer' }: Props) {
@@ -68,14 +68,14 @@ export function PassageText({ id, originalText, transliteration, translation, re
             onPress={() => setShowReference((s) => !s)}
             className="self-start rounded-full border border-outline-variant/30 px-3 py-1.5 active:opacity-70"
           >
-            <Text className="font-label text-[11px] tracking-[0.6px] text-on-surface-variant">
+            <Text className="font-label text-[12px] tracking-[0.6px] text-on-surface-variant">
               {showReference ? `Hide ${reference.year} translation` : `${reference.year} translation`}
             </Text>
           </Pressable>
           {showReference ? (
             <View className="mt-3 gap-1.5 border-l-2 border-[rgba(212,175,55,0.3)] pl-3">
               <Text className="font-body text-sm leading-6 text-on-surface-variant">{reference.text.replace(/^[-–—\s]+/, '')}</Text>
-              <Text className="font-body text-[11px] text-on-surface-variant opacity-70">
+              <Text className="font-body text-[12px] text-on-surface-variant opacity-70">
                 {reference.translator}, {reference.year} · public domain
               </Text>
             </View>

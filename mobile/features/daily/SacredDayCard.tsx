@@ -67,10 +67,10 @@ export function SacredDayCard({ event }: SacredDayCardProps) {
           <Star size={16} color={ACCENT_COLOR} fill={ACCENT_COLOR} style={{ flexShrink: 0 }} />
 
           <View className="flex-1 gap-0.5">
-            <Text className="font-label text-[9px] tracking-[2px] text-on-surface-variant opacity-70">
+            <Text className="font-label text-[10px] tracking-[2px] text-on-surface-variant opacity-70">
               {event.tag ? event.tag.toUpperCase() : 'FESTIVAL'}
             </Text>
-            <Text className="font-headline text-[24px] tracking-[-0.2px] text-on-surface" numberOfLines={1}>{event.title}</Text>
+            <Text className="font-headline text-[26px] tracking-[-0.2px] text-on-surface" numberOfLines={1}>{event.title}</Text>
           </View>
 
           <View className="h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `${ACCENT_COLOR}45` }}>

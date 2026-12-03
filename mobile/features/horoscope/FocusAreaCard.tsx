@@ -102,15 +102,15 @@ export function FocusAreaCard({ focusArea, gender, isLast = false }: Props) {
           style={styles.imageOverlay}
         >
           <View style={styles.imageTextBlock}>
-            <Text className="text-right font-headline-extra text-[31px] leading-[34px] tracking-[-0.2px] text-white">{focusArea.area}</Text>
-            <Text className="mt-1 text-right font-body-medium text-[13px] leading-[17px] text-white/75">{focusArea.timeRange}</Text>
+            <Text className="text-right font-headline-extra text-[34px] leading-[37px] tracking-[-0.2px] text-white">{focusArea.area}</Text>
+            <Text className="mt-1 text-right font-body-medium text-[14px] leading-[19px] text-white/75">{focusArea.timeRange}</Text>
           </View>
         </LinearGradient>
       </ImageBackground>
 
       <View className="mt-3 gap-3 self-stretch rounded-[22px] border border-black/[0.08] bg-[rgba(250,247,242,0.86)] p-5 dark:border-white/[0.10] dark:bg-[rgba(31,32,32,0.86)]" style={styles.cardShadow}>
         <View className="flex-row items-start gap-3.5">
-          <Text className="flex-1 font-body text-[19px] leading-[28px] tracking-[-0.2px] text-on-surface">{focusArea.action}</Text>
+          <Text className="flex-1 font-body text-[21px] leading-[31px] tracking-[-0.2px] text-on-surface">{focusArea.action}</Text>
           <Pressable
             onPress={() => {
               void handleSetReminder();
@@ -128,7 +128,7 @@ export function FocusAreaCard({ focusArea, gender, isLast = false }: Props) {
             )}
           </Pressable>
         </View>
-        <Text className="font-body text-[15px] leading-[24px] text-on-surface-variant dark:text-white/72">{focusArea.suggestion}</Text>
+        <Text className="font-body text-[17px] leading-[26px] text-on-surface-variant dark:text-white/72">{focusArea.suggestion}</Text>
         <VedicReasoningAccordion reasoning={focusArea.reasoning} />
       </View>
 

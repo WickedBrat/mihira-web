@@ -42,12 +42,12 @@ export default function GurukulCourseScreen() {
   return (
     <GurukulScreenShell showBack compact testID="gurukul-course" overlay={<GurukulAccessSheet {...accessSheet} />}>
       <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl" style={{ backgroundColor: `${courseAccent(course.id)}1F` }}>
-        <CourseIcon courseId={course.id} size={22} />
+        <CourseIcon courseId={course.id} size={44} />
       </View>
-      <Text className="mb-1 font-label text-[11px] uppercase tracking-[2px]" style={{ color: badge }}>
+      <Text className="mb-1 font-label text-[12px] uppercase tracking-[2px]" style={{ color: badge }}>
         Course · {done}/{total} done{course.unlock === 'vow' ? ' · Vow' : ''}
       </Text>
-      <Text className="font-headline-extra text-[34px] leading-[40px] tracking-[-0.6px] text-on-surface">{course.title}</Text>
+      <Text className="font-headline-extra text-[37px] leading-[44px] tracking-[-0.6px] text-on-surface">{course.title}</Text>
       <Text className="mt-1 font-body text-sm text-on-surface-variant">{course.subtitle}</Text>
 
       <View className="mt-6">

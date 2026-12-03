@@ -8,6 +8,8 @@ const LEGACY_ONBOARDING_COMPLETED_KEY = '@mihira/onboarding-completed';
 const ONBOARDING_COMPLETED_V1_KEY = '@mihira/onboarding-completed:v1';
 const ONBOARDING_COMPLETED_V2_KEY = '@mihira/onboarding-completed:v2';
 const ONBOARDING_STEP_KEY = '@mihira/onboarding-step:v1';
+// The account the phone's completion belongs to. Missing on completions saved before it existed.
+const ONBOARDING_COMPLETED_USER_KEY = '@mihira/onboarding-completed-user:v1';
 
 type OnboardingStatusOptions = {
   userId?: string | null;
@@ -31,16 +33,29 @@ function serializeOnboardingData(data: OnboardingData) {
   };
 }
 
-async function getLocalOnboardingState(): Promise<OnboardingFlowState> {
-  const [completedValue, step] = await Promise.all([
+async function getLocalOnboardingState(): Promise<OnboardingFlowState & { ownerUserId: string | null }> {
+  const [completedValue, step, ownerUserId] = await Promise.all([
     AsyncStorage.getItem(ONBOARDING_COMPLETED_KEY),
     AsyncStorage.getItem(ONBOARDING_STEP_KEY),
+    AsyncStorage.getItem(ONBOARDING_COMPLETED_USER_KEY),
   ]);
 
   return {
     completed: completedValue === 'true',
     step,
+    ownerUserId,
   };
+}
+
+async function clearLocalCompletion(): Promise<void> {
+  await AsyncStorage.multiRemove([
+    ONBOARDING_COMPLETED_KEY,
+    ONBOARDING_STEP_KEY,
+    ONBOARDING_COMPLETED_USER_KEY,
+    LEGACY_ONBOARDING_COMPLETED_KEY,
+    ONBOARDING_COMPLETED_V1_KEY,
+    ONBOARDING_COMPLETED_V2_KEY,
+  ]);
 }
 
 async function upsertRemoteOnboardingState(
@@ -66,22 +81,31 @@ async function upsertRemoteOnboardingState(
   if (error) throw error;
 }
 
-async function saveLocalCompletion(step: string | null): Promise<void> {
+async function saveLocalCompletion(step: string | null, userId?: string | null): Promise<void> {
   await Promise.all([
     AsyncStorage.setItem(ONBOARDING_COMPLETED_KEY, 'true'),
     AsyncStorage.setItem(ONBOARDING_STEP_KEY, step ?? 'completed'),
+    userId
+      ? AsyncStorage.setItem(ONBOARDING_COMPLETED_USER_KEY, userId)
+      : AsyncStorage.removeItem(ONBOARDING_COMPLETED_USER_KEY),
   ]);
 }
 
 /**
- * Completion stored on the phone wins: when the phone says onboarding is complete, the server is not
- * asked, so an offline launch never sends a finished user back into onboarding. Only when the phone
- * has no completion is the server read (signed-in users); a server "completed" is then saved to the
- * phone (new phone, or completed before completion was stored locally).
+ * Completion stored on the phone wins for the account it belongs to: the server is not asked, so an
+ * offline launch never sends a finished user back into onboarding. Signed out, the phone's value is
+ * used as is.
+ *
+ * The server is read (signed-in users) when the phone has no completion, or its completion belongs to
+ * another account or to no recorded account (saved before the owner was stored). A server "completed"
+ * is saved to the phone for this account. A server "not completed" (or no row) clears a completion
+ * the phone kept for someone else, so a different or recreated account (for example after the account
+ * was deleted on the server) goes through onboarding and gives its birth details. If the server cannot
+ * be read, the phone's value is used.
  */
 export async function getOnboardingState(options: OnboardingStatusOptions = {}): Promise<OnboardingFlowState> {
-  const localState = await getLocalOnboardingState();
-  if (localState.completed) return localState;
+  const { ownerUserId, ...localState } = await getLocalOnboardingState();
+  if (localState.completed && (!options.userId || ownerUserId === options.userId)) return localState;
 
   if (options.userId) {
     try {
@@ -93,18 +117,24 @@ export async function getOnboardingState(options: OnboardingStatusOptions = {}):
         .maybeSingle();
 
       if (error) throw error;
-      if (data) {
-        const remoteState = {
-          completed: Boolean(data.onboarding_completed),
-          step: typeof data.onboarding_step === 'string' ? data.onboarding_step : null,
-        };
-        if (remoteState.completed) {
-          await saveLocalCompletion(remoteState.step).catch((saveError) => {
-            console.error('[onboardingStatus] local completion save error', saveError);
-          });
-        }
+      const remoteState = {
+        completed: Boolean(data?.onboarding_completed),
+        step: typeof data?.onboarding_step === 'string' ? data.onboarding_step : null,
+      };
+      if (remoteState.completed) {
+        await saveLocalCompletion(remoteState.step, options.userId).catch((saveError) => {
+          console.error('[onboardingStatus] local completion save error', saveError);
+        });
         return remoteState;
       }
+      if (localState.completed) {
+        // The phone's completion belongs to another (or a deleted) account: this one starts onboarding.
+        await clearLocalCompletion().catch((clearError) => {
+          console.error('[onboardingStatus] local completion clear error', clearError);
+        });
+        return remoteState;
+      }
+      if (data) return remoteState;
     } catch (error) {
       console.error('[onboardingStatus] remote read error', error);
     }
@@ -141,8 +171,7 @@ export async function setOnboardingCompleted(
 ): Promise<void> {
   if (completed) {
     await Promise.all([
-      AsyncStorage.setItem(ONBOARDING_COMPLETED_KEY, 'true'),
-      AsyncStorage.setItem(ONBOARDING_STEP_KEY, options.onboardingStep ?? 'completed'),
+      saveLocalCompletion(options.onboardingStep ?? 'completed', options.userId),
       AsyncStorage.removeItem(LEGACY_ONBOARDING_COMPLETED_KEY),
       AsyncStorage.removeItem(ONBOARDING_COMPLETED_V1_KEY),
       AsyncStorage.removeItem(ONBOARDING_COMPLETED_V2_KEY),
@@ -165,13 +194,7 @@ export async function setOnboardingCompleted(
     return;
   }
 
-  await Promise.all([
-    AsyncStorage.removeItem(ONBOARDING_COMPLETED_KEY),
-    AsyncStorage.removeItem(ONBOARDING_STEP_KEY),
-    AsyncStorage.removeItem(LEGACY_ONBOARDING_COMPLETED_KEY),
-    AsyncStorage.removeItem(ONBOARDING_COMPLETED_V1_KEY),
-    AsyncStorage.removeItem(ONBOARDING_COMPLETED_V2_KEY),
-  ]);
+  await clearLocalCompletion();
 
   if (options.userId) {
     try {

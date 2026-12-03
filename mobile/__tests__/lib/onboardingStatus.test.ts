@@ -7,6 +7,12 @@ import {
   setOnboardingStep,
 } from '@/lib/onboardingStatus';
 
+jest.mock('@/lib/supabase', () => ({
+  getSupabaseClient: () => {
+    throw new Error('no Supabase client in this test');
+  },
+}));
+
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
@@ -28,6 +34,16 @@ describe('onboardingStatus', () => {
     await expect(AsyncStorage.getItem('@mihira/onboarding-completed:v3')).resolves.toBe('true');
     await expect(AsyncStorage.getItem('@mihira/onboarding-step:v1')).resolves.toBe('completed');
     await expect(getOnboardingCompleted()).resolves.toBe(true);
+  });
+
+  it('records which account completed onboarding, and clears it with the completion', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    await setOnboardingCompleted(true, { userId: 'user-a' });
+    await expect(AsyncStorage.getItem('@mihira/onboarding-completed-user:v1')).resolves.toBe('user-a');
+
+    await clearOnboardingCompleted();
+    await expect(AsyncStorage.getItem('@mihira/onboarding-completed-user:v1')).resolves.toBeNull();
+    (console.error as jest.Mock).mockRestore();
   });
 
   it('stores and reads the current onboarding step', async () => {

@@ -47,7 +47,7 @@ export function TimeOfDayCard({ entry, isLast = false }: Props) {
             ) : null}
           </View>
           <Text className="font-headline text-2xl leading-7 tracking-[-0.4px] text-white">{entry.label}</Text>
-          <Text className="mt-1 font-body text-sm italic leading-[22px] text-white/80">{entry.quote}</Text>
+          <Text className="mt-1 font-body text-sm italic leading-[24px] text-white/80">{entry.quote}</Text>
         </LinearGradient>
       </ImageBackground>
 

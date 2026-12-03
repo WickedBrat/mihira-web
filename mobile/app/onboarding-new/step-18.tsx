@@ -41,7 +41,7 @@ export default function OnboardingNewS18() {
                 vowId === v.id ? 'border-obn-gold-border bg-obn-gold-dim' : 'border-obn-card-border bg-obn-card'
               }`}
             >
-              <Text className={`font-manrope-semibold text-[13px] ${vowId === v.id ? 'text-obn-text' : 'text-obn-muted'}`}>
+              <Text className={`font-manrope-semibold text-[14px] ${vowId === v.id ? 'text-obn-text' : 'text-obn-muted'}`}>
                 {v.short} · {v.min} min
               </Text>
             </Pressable>
@@ -50,14 +50,14 @@ export default function OnboardingNewS18() {
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(300).duration(500)}>
-          <Text className="text-center font-serif-medium text-[32px] leading-[46px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[35px] leading-[51px] text-obn-text">
             I, <Text className="font-serif-medium-italic text-obn-gold">{name}</Text>, will keep{' '}
             <Text className="font-serif-medium-italic text-obn-gold">{vow.name}</Text> — {vow.min} minutes a day — for my
             first <Text className="font-serif-medium-italic text-obn-gold">21 days</Text>.
           </Text>
         </Animated.View>
 
-        <Text className="max-w-[300px] text-center font-manrope text-[13px] leading-[20px] text-obn-muted-dim">
+        <Text className="max-w-[300px] text-center font-manrope text-[14px] leading-[22px] text-obn-muted-dim">
           In the old practice, a vow was bounded — a season, not forever. This one ends in 21 days, unless you renew it.
         </Text>
       </View>

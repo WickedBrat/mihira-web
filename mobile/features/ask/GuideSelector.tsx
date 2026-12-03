@@ -84,8 +84,8 @@ function CarouselCard({
           style={glowStyle}
         />
 
-        <Text className="text-center font-headline text-[28px] text-white">{guide.name}</Text>
-        <Text className="text-center font-body text-sm leading-[21px] text-white/75">{guide.essence}</Text>
+        <Text className="text-center font-headline text-[31px] text-white">{guide.name}</Text>
+        <Text className="text-center font-body text-sm leading-[23px] text-white/75">{guide.essence}</Text>
       </Animated.View>
     </Pressable>
   );
@@ -161,7 +161,7 @@ export function GuideSelector({ onCommit }: GuideSelectorProps) {
         <Animated.View className="items-center px-8 pb-7 pt-5" style={headerStyle}>
           <Animated.Text
             entering={FadeInDown.duration(600)}
-            className="mb-3 text-center font-headline-extra text-[36px] leading-[44px] tracking-[-0.8px] text-on-surface"
+            className="mb-3 text-center font-headline-extra text-[40px] leading-[48px] tracking-[-0.8px] text-on-surface"
           >
             Who calls to your soul?
           </Animated.Text>
@@ -201,7 +201,7 @@ export function GuideSelector({ onCommit }: GuideSelectorProps) {
             </Text>
             <Text className="font-body text-sm text-on-surface-variant">— hold to commit</Text>
           </View>
-          <Text className="mb-2 mt-2 text-center font-body text-[11px] text-outline">You cannot change this later</Text>
+          <Text className="mb-2 mt-2 text-center font-body text-[12px] text-outline">You cannot change this later</Text>
         </Animated.View>
       </SafeAreaView>
     </View>

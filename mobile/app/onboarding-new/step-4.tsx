@@ -31,10 +31,10 @@ export default function OnboardingNewS4() {
         <View className="flex-1 items-center justify-center gap-9 px-8">
           <Animated.View entering={FadeInDown.duration(500)} className="max-w-[340px] items-center gap-3">
             <ScreenLabel>Your name</ScreenLabel>
-            <Text className="text-center font-serif-medium text-[32px] leading-[39px] text-obn-text">
+            <Text className="text-center font-serif-medium text-[35px] leading-[43px] text-obn-text">
               What should we call you — for now?
             </Text>
-            <Text className="text-center font-manrope text-[14px] leading-[22px] text-obn-muted">
+            <Text className="text-center font-manrope text-[15px] leading-[24px] text-obn-muted">
               Sages rarely used a person's given name — they used the name of what the person was becoming. We'll start with what you're called now.
             </Text>
           </Animated.View>
@@ -51,7 +51,7 @@ export default function OnboardingNewS4() {
               returnKeyType="done"
               onSubmitEditing={proceed}
               maxLength={40}
-              className="rounded-[18px] border border-obn-gold-border bg-obn-card px-5 py-5 text-center font-serif-medium text-[22px] text-obn-text"
+              className="rounded-[18px] border border-obn-gold-border bg-obn-card px-5 py-5 text-center font-serif-medium text-[24px] text-obn-text"
             />
           </Animated.View>
         </View>

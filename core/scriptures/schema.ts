@@ -41,4 +41,12 @@ export interface ScripturePassage {
   source_edition: string;
   source_url?: string;
   editorial_confidence: EditorialConfidence;
+  /** Overrides the built citation, e.g. "Mahabharata · Shanti Parva, section 69". */
+  citation_label?: string;
+  /**
+   * For public-domain text shown as-is (review_status 'source'): the raw file under scriptures/ and
+   * the exact excerpts the translation is made of. build_gurukul.py fails if an excerpt is not in the
+   * raw text, or (Ganguli) not in the named section.
+   */
+  source_check?: { raw: string; fragments: string[]; ganguli_section?: string };
 }

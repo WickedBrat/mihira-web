@@ -46,11 +46,11 @@ describe('Gurukul lesson screen', () => {
   it('completing a lesson stores the reflection, records Mastery\'s "study" part, and shows the badge to keep', async () => {
     const screen = renderScreen();
     await waitFor(() => expect(screen.getByTestId('step-passage')).toBeTruthy());
-    fireEvent.press(screen.getByText('Next'));
-    await waitFor(() => expect(screen.getByText('Say what helps.')).toBeTruthy());
-    fireEvent.press(screen.getByText('Next'));
+    // Passage, meaning, across the texts, in your life, reflect, carry it.
+    for (let i = 0; i < 4; i += 1) fireEvent.press(screen.getByText(/^(Next|Write a few words first)$/));
     fireEvent.changeText(screen.getByTestId('reflection-input'), 'I will pause before I reply.');
-    fireEvent.press(screen.getByText('Finish lesson'));
+    fireEvent.press(screen.getByText('Next'));
+    fireEvent.press(screen.getByText('I’ll try this'));
 
     await waitFor(() => expect(screen.getByTestId('step-complete')).toBeTruthy());
     await waitFor(() => expect(recordVowPart).toHaveBeenCalledWith('study'));

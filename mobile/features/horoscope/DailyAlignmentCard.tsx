@@ -38,7 +38,7 @@ export function DailyAlignmentCard({ chart, focusAreas, gender, isLoading, error
 
   if (focusAreas.length === 0) {
     return (
-      <Text className="text-center font-body text-sm leading-[22px] text-on-surface-variant">
+      <Text className="text-center font-body text-sm leading-[24px] text-on-surface-variant">
         Add your birth details in Profile to unlock your daily alignment.
       </Text>
     );

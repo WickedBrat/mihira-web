@@ -64,8 +64,8 @@ export function ProfileSettingsSheet({
     >
       <View className="mb-[18px] flex-row items-start justify-between gap-3">
         <View>
-          <Text className="mb-1 font-headline text-[23px] tracking-[-0.2px] text-on-surface">Settings</Text>
-          <Text className="max-w-[220px] font-body text-sm leading-[19px] text-on-surface-variant">
+          <Text className="mb-1 font-headline text-[25px] tracking-[-0.2px] text-on-surface">Settings</Text>
+          <Text className="max-w-[220px] font-body text-sm leading-[21px] text-on-surface-variant">
             Account, preferences, and reading settings.
           </Text>
         </View>
@@ -136,7 +136,7 @@ export function ProfileSettingsSheet({
         )}
 
         <View className="mb-[18px]">
-          <Text className="mb-2.5 pt-4 font-label text-[11px] uppercase tracking-[1.5px] text-on-surface-variant">
+          <Text className="mb-2.5 pt-4 font-label text-[12px] uppercase tracking-[1.5px] text-on-surface-variant">
             Content Language
           </Text>
           <Pressable
@@ -184,7 +184,7 @@ export function ProfileSettingsSheet({
         </View>
 
         <View className="mb-[18px]">
-          <Text className="mb-2.5 font-label text-[11px] uppercase tracking-[1.5px] text-on-surface-variant">Appearance</Text>
+          <Text className="mb-2.5 font-label text-[12px] uppercase tracking-[1.5px] text-on-surface-variant">Appearance</Text>
           <View className="flex-row gap-1 rounded-2xl border border-black/[0.05] bg-surface-container-low p-1 dark:border-white/[0.05]">
             {(['system', 'light', 'dark'] as ThemePreference[]).map((option) => (
               <Pressable
@@ -211,7 +211,7 @@ export function ProfileSettingsSheet({
         </View>
 
         <View className="mb-[18px]">
-          <Text className="mb-2.5 font-label text-[11px] uppercase tracking-[1.5px] text-on-surface-variant">Region</Text>
+          <Text className="mb-2.5 font-label text-[12px] uppercase tracking-[1.5px] text-on-surface-variant">Region</Text>
           <View className="rounded-2xl border border-black/[0.05] bg-surface-container-low px-4 py-3.5 dark:border-white/[0.05]">
             <Text className="font-body-medium text-base text-on-surface">{region}</Text>
           </View>

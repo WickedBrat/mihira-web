@@ -58,16 +58,16 @@ export default function OnboardingNewS16() {
 
         <Animated.View entering={FadeInDown.delay(200).duration(500)} className="max-w-[300px] items-center gap-3.5">
           <ScreenLabel>Daily quote</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[36px] leading-[43px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[40px] leading-[47px] text-obn-text">
             One verse, every morning.
           </Text>
-          <Text className="text-center font-manrope text-[14px] leading-[22px] text-obn-muted">
+          <Text className="text-center font-manrope text-[15px] leading-[24px] text-obn-muted">
             A single line of scripture, timed to your window — tap Reflect to see what it means and how to carry it into today. Not a feed. One verse.
           </Text>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(400).duration(500)}>
-          <Text className="font-serif-regular-italic text-[18px] text-obn-gold">
+          <Text className="font-serif-regular-italic text-[20px] text-obn-gold">
             Yours for today is already written, {name}.
           </Text>
         </Animated.View>

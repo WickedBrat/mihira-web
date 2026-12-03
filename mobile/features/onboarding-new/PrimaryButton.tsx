@@ -28,7 +28,7 @@ export function PrimaryButton({ label, onPress, disabled = false, fullWidth = tr
 export function SecondaryLink({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable onPress={onPress}>
-      <Text className="text-center font-manrope text-[13px] leading-[20px] text-obn-muted underline">
+      <Text className="text-center font-manrope text-[14px] leading-[22px] text-obn-muted underline">
         {label}
       </Text>
     </Pressable>
@@ -37,7 +37,7 @@ export function SecondaryLink({ label, onPress }: { label: string; onPress: () =
 
 export function ScreenLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Text className="text-center font-manrope-bold text-[11px] uppercase tracking-[3px] text-obn-gold">
+    <Text className="text-center font-manrope-bold text-[12px] uppercase tracking-[3px] text-obn-gold">
       {children}
     </Text>
   );

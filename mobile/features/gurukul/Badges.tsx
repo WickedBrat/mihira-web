@@ -39,7 +39,7 @@ export function BadgeMedal({ badge, size = 'small' }: { badge: BadgeView; size?:
       }}
     >
       {badge.kind === 'vow' ? <Sparkles size={big ? 24 : 18} color={accent} /> : null}
-      {badge.kind === 'course' && courseId ? <CourseIcon courseId={courseId} size={24} /> : null}
+      {badge.kind === 'course' && courseId ? <CourseIcon courseId={courseId} size={big ? 44 : 30} /> : null}
       {badge.kind === 'lesson' ? <Award size={big ? 24 : 18} color={accent} /> : null}
     </View>
   );

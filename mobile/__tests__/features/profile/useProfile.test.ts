@@ -23,8 +23,10 @@ jest.mock('@/lib/supabase', () => ({
   getSupabaseClient: jest.fn(() => mockClient),
 }));
 
+// Stable like the real provider's: a new function each render would reload the profile every render.
+const mockShowToast = jest.fn();
 jest.mock('@/components/ui/ToastProvider', () => ({
-  useToast: () => ({ showToast: jest.fn() }),
+  useToast: () => ({ showToast: mockShowToast }),
 }));
 
 const { useAuth } = require('@/lib/auth') as {
@@ -88,5 +90,22 @@ describe('useProfile (signed in)', () => {
       result.current.updateField('name', 'Krishna');
     });
     expect(result.current.profile.name).toBe('Krishna');
+  });
+
+  it('a saved field reaches other screens using the profile, without saving it again', async () => {
+    const editor = renderHook(() => useProfile());
+    const home = renderHook(() => useProfile());
+    await waitFor(() => expect(editor.result.current.profile.name).toBe('Arjun'));
+    await waitFor(() => expect(home.result.current.profile.name).toBe('Arjun'));
+    mockUpsert.mockClear();
+
+    await act(async () => {
+      await editor.result.current.saveField('birth_place', 'Varanasi, Uttar Pradesh, India');
+    });
+
+    expect(home.result.current.profile.birth_place).toBe('Varanasi, Uttar Pradesh, India');
+    // Only the editor's save went to the server.
+    await new Promise((resolve) => setTimeout(resolve, 900));
+    expect(mockUpsert).toHaveBeenCalledTimes(1);
   });
 });

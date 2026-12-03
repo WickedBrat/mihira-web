@@ -242,12 +242,60 @@ async function clearReflectionDraft(lessonId: string): Promise<void> {
   await AsyncStorage.setItem(GURUKUL_DRAFTS_KEY, JSON.stringify(all)).catch(() => undefined);
 }
 
+// Practice: the action a reader chose to try on a lesson's "Carry it" card. The next lesson they open
+// (a different one) asks how it went. Phone only; the answer is never sent anywhere.
+
+export const GURUKUL_PRACTICE_KEY = 'gurukul_practice_v1';
+
+export type PracticeOutcome = 'did' | 'partly' | 'not_yet';
+
+export interface PracticeCommitment {
+  lessonId: string;
+  /** The practice in one line, as the lesson showed it. */
+  carry: string;
+  committedAt: string;
+  outcome?: PracticeOutcome;
+  answeredAt?: string;
+}
+
+export async function loadPractice(): Promise<PracticeCommitment | null> {
+  try {
+    const raw = await AsyncStorage.getItem(GURUKUL_PRACTICE_KEY);
+    const parsed = raw ? (JSON.parse(raw) as PracticeCommitment) : null;
+    return parsed?.lessonId && parsed.carry && parsed.committedAt ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Replaces any earlier practice: only the latest one is asked about. */
+export async function commitPractice(lessonId: string, carry: string, now: Date = new Date()): Promise<void> {
+  const commitment: PracticeCommitment = { lessonId, carry, committedAt: now.toISOString() };
+  await AsyncStorage.setItem(GURUKUL_PRACTICE_KEY, JSON.stringify(commitment)).catch(() => undefined);
+}
+
+/** The practice to ask about when `openingLessonId` opens: unanswered, and from another lesson. */
+export async function pendingCheckIn(openingLessonId: string): Promise<PracticeCommitment | null> {
+  const practice = await loadPractice();
+  return practice && !practice.outcome && practice.lessonId !== openingLessonId ? practice : null;
+}
+
+export async function answerCheckIn(outcome: PracticeOutcome, now: Date = new Date()): Promise<void> {
+  const practice = await loadPractice();
+  if (!practice) return;
+  await AsyncStorage.setItem(
+    GURUKUL_PRACTICE_KEY,
+    JSON.stringify({ ...practice, outcome, answeredAt: now.toISOString() }),
+  ).catch(() => undefined);
+}
+
 /** Clears the person's Gurukul data from the phone (sign-out; unsent completions are kept apart first). */
 export async function clearGurukulState(): Promise<void> {
   const keys = await AsyncStorage.getAllKeys().catch(() => [] as readonly string[]);
   await AsyncStorage.multiRemove([
     GURUKUL_PROGRESS_KEY,
     GURUKUL_DRAFTS_KEY,
+    GURUKUL_PRACTICE_KEY,
     ...LEGACY_KEYS,
     ...keys.filter((k) => k.startsWith(GURUKUL_CHAPTER_CACHE_PREFIX)),
   ]);

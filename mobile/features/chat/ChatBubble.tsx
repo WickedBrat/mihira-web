@@ -111,7 +111,7 @@ export function ChatBubble({ message, senderName = 'Narad' }: ChatBubbleProps) {
     return (
       <View className="max-w-[85%] items-start gap-1.5 self-start">
         <View className="mb-0.5 px-1.5">
-          <Text className="font-label text-[10px] uppercase tracking-[2px] text-secondary-dim">{senderName}</Text>
+          <Text className="font-label text-[11px] uppercase tracking-[2px] text-secondary-dim">{senderName}</Text>
         </View>
         <View className="rounded-[28px] rounded-tl-lg border border-[rgba(200,150,100,0.12)] bg-[rgba(242,206,173,0.18)] px-[22px] py-3.5 dark:border-[rgba(242,206,173,0.05)] dark:bg-[rgba(242,206,173,0.1)]">
           <Text className="font-body text-lg italic leading-8 text-on-surface">{message.text}</Text>
@@ -125,7 +125,7 @@ export function ChatBubble({ message, senderName = 'Narad' }: ChatBubbleProps) {
     <View className={`max-w-[85%] gap-1.5 ${isAI ? 'items-start self-start' : 'items-end self-end'}`}>
       {isAI && (
         <View className="mb-0.5 px-1.5">
-          <Text className="font-label text-[10px] uppercase tracking-[2px] text-secondary-dim">{senderName}</Text>
+          <Text className="font-label text-[11px] uppercase tracking-[2px] text-secondary-dim">{senderName}</Text>
         </View>
       )}
       <View
@@ -138,7 +138,7 @@ export function ChatBubble({ message, senderName = 'Narad' }: ChatBubbleProps) {
         <Text className="font-body text-lg leading-8 text-on-surface">{message.text}</Text>
       </View>
       {!isAI && (
-        <Text className="px-2.5 font-label text-[10px] uppercase tracking-[1px] text-outline">
+        <Text className="px-2.5 font-label text-[11px] uppercase tracking-[1px] text-outline">
           Sent ·{' '}
           {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
         </Text>

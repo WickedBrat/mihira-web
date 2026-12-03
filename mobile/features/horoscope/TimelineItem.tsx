@@ -37,7 +37,7 @@ export function TimelineItem({ entry, index, isLast = false }: TimelineItemProps
         <View className="mb-3 flex-row items-start justify-between">
           <View className="flex-1 pr-3">
             <Text className="font-headline text-base tracking-[-0.2px] text-on-surface">{entry.label}</Text>
-            <Text className="mt-[3px] font-label text-[9px] uppercase tracking-[2px] text-primary-dim">{entry.subtitle}</Text>
+            <Text className="mt-[3px] font-label text-[10px] uppercase tracking-[2px] text-primary-dim">{entry.subtitle}</Text>
           </View>
           <Text className="text-right font-body text-xs text-on-surface/30">{entry.timeRange}</Text>
         </View>

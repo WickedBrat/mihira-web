@@ -16,14 +16,18 @@ or reflection prompt. Prints the bundle size.
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
+import re
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 CORPUS_DIR = ROOT / "core" / "scriptures" / "corpus"
+SCRIPTURES_DIR = ROOT / "scriptures"
 MIN_LESSONS, MAX_LESSONS = 5, 7
+MAX_ECHOES = 2
 
 
 def load_corpus() -> dict[str, dict]:
@@ -35,6 +39,8 @@ def load_corpus() -> dict[str, dict]:
 
 
 def citation_label(p: dict) -> str:
+    if p.get("citation_label"):
+        return p["citation_label"]
     location = ".".join(x for x in (p.get("chapter"), p.get("verse")) if x)
     if location:
         return f"{p['scripture_name']} {location}"
@@ -71,6 +77,73 @@ def passage_fields(p: dict) -> dict:
     }
 
 
+_raw_cache: dict[str, str] = {}
+
+
+def _normalise(text: str) -> str:
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def _raw_text(rel: str) -> str | None:
+    if rel not in _raw_cache:
+        path = SCRIPTURES_DIR / rel
+        if not path.exists():
+            return None
+        raw = gzip.open(path, "rt", errors="ignore").read() if path.suffix == ".gz" else path.read_text(errors="ignore")
+        _raw_cache[rel] = _normalise(raw)
+    return _raw_cache[rel]
+
+
+def check_source(p: dict) -> list[str]:
+    """Public-domain text shown as-is must be word for word in its source (and its Ganguli section)."""
+    check = p.get("source_check")
+    if p.get("review_status") != "source":
+        return []
+    if not check or not check.get("fragments"):
+        return [f"{p['id']}: review_status 'source' needs source_check.fragments"]
+    text = _raw_text(check["raw"])
+    if text is None:
+        return [f"{p['id']}: raw source {check['raw']} not found"]
+    errors = []
+    lower_translation = _normalise(p["translation"]).lower()
+    for frag in check["fragments"]:
+        at = text.lower().find(_normalise(frag).lower())
+        if at < 0:
+            errors.append(f"{p['id']}: excerpt not found in {check['raw']}: {frag[:60]}...")
+            continue
+        if _normalise(frag).lower() not in lower_translation:
+            errors.append(f"{p['id']}: translation does not contain the excerpt: {frag[:60]}...")
+        if check.get("ganguli_section"):
+            sections = re.findall(r"SECTION ([IVXLCDM]+)\b", text[:at])
+            if not sections or sections[-1] != check["ganguli_section"]:
+                errors.append(f"{p['id']}: excerpt is in section {sections[-1] if sections else '?'}, not {check['ganguli_section']}")
+    return errors
+
+
+def check_content(lid: str, content: dict, corpus: dict[str, dict]) -> list[str]:
+    errors = []
+    if content.get("status") not in ("draft", "approved"):
+        errors.append(f"{lid}: content.status must be 'draft' or 'approved'")
+    meaning = content.get("meaning") or {}
+    if not str(meaning.get("summary", "")).strip() or not str(meaning.get("explanation", "")).strip():
+        errors.append(f"{lid}: content.meaning needs a summary and an explanation")
+    echoes = content.get("echoes") or []
+    if not 1 <= len(echoes) <= MAX_ECHOES:
+        errors.append(f"{lid}: content.echoes needs 1-{MAX_ECHOES} passages")
+    for echo in echoes:
+        if echo.get("passage_id") not in corpus:
+            errors.append(f"{lid}: unknown echo passage {echo.get('passage_id')}")
+        if not str(echo.get("note", "")).strip():
+            errors.append(f"{lid}: echo {echo.get('passage_id')} needs a note")
+    practice = content.get("practice") or {}
+    for key in ("action", "misreading", "carry"):
+        if not str(practice.get(key, "")).strip():
+            errors.append(f"{lid}: content.practice needs {key}")
+    if not practice.get("where"):
+        errors.append(f"{lid}: content.practice needs at least one 'where'")
+    return errors
+
+
 def chapter_summaries(corpus: dict[str, dict]) -> list[dict]:
     out: dict[int, dict] = {}
     for p in corpus.values():
@@ -105,12 +178,23 @@ def build(courses_file: Path, out_file: Path) -> int:
             if not p:
                 errors.append(f"{lid}: unknown passage {lesson['passage_id']}")
                 continue
-            if not p.get("source_edition"):
-                errors.append(f"{lid}: passage {p['id']} has no source_edition")
-            passages[p["id"]] = passage_fields(p)
+            used = [p]
+            content = lesson.get("content")
+            if content:
+                errors.extend(check_content(lid, content, corpus))
+                used += [corpus[e["passage_id"]] for e in content.get("echoes", []) if e.get("passage_id") in corpus]
+                if any(e.get("passage_id") == p["id"] for e in content.get("echoes", [])):
+                    errors.append(f"{lid}: an echo repeats the lesson's own passage")
+            for q in used:
+                if not q.get("source_edition"):
+                    errors.append(f"{lid}: passage {q['id']} has no source_edition")
+                if q["id"] not in passages:
+                    errors.extend(check_source(q))
+                passages[q["id"]] = passage_fields(q)
             lessons[lid] = {
                 "id": lid, "course_id": cid, "index": i, "title": lesson["title"].strip(),
                 "passage_id": p["id"], "reflection_prompt": lesson["reflection_prompt"].strip(),
+                **({"content": content} if content else {}),
             }
         courses.append({
             "id": cid, "title": course["title"], "subtitle": course["subtitle"], "unlock": course["unlock"],
@@ -121,7 +205,7 @@ def build(courses_file: Path, out_file: Path) -> int:
         print("Gurukul build failed:", *errors, sep="\n  ", file=sys.stderr)
         return 1
 
-    bundle = {"version": 2, "courses": courses, "lessons": lessons, "passages": passages,
+    bundle = {"version": 3, "courses": courses, "lessons": lessons, "passages": passages,
               "chapters": chapter_summaries(corpus)}
     text = json.dumps(bundle, ensure_ascii=False, indent=1) + "\n"
     out_file.write_text(text)

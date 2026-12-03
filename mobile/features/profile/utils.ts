@@ -10,6 +10,17 @@ export function formatBirthDateTime(value: Date) {
   return `${day}/${month}/${year}, ${hours}:${minutes} ${meridiem}`;
 }
 
+/** Reads a birth_dt string formatted as `DD/MM/YYYY, HH:MM AM/PM` (see formatBirthDateTime). */
+export function parseBirthDateTime(value: string): Date | null {
+  const match = value.trim().match(/^(\d{2})\/(\d{2})\/(\d{4}),\s*(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return null;
+  const [, day, month, year, rawHours, minutes, meridiem] = match;
+  const hours12 = Number(rawHours) % 12;
+  const hours = meridiem.toUpperCase() === 'PM' ? hours12 + 12 : hours12;
+  const date = new Date(Number(year), Number(month) - 1, Number(day), hours, Number(minutes));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
 export function mergeDateAndTime(datePart: Date, timePart: Date) {
   return new Date(
     datePart.getFullYear(),

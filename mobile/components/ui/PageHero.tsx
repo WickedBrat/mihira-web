@@ -24,14 +24,14 @@ export function PageHero({
     <View className="self-stretch items-center pt-7 pb-10" style={style}>
       {meta ? (
         <Text
-          className="font-label text-xs uppercase tracking-[3px] text-secondary-fixed mb-3 text-center"
+          className="font-label text-xs uppercase tracking-[3px] text-secondary-fixed mb-3 text-left"
           style={metaStyle}
         >
           {meta}
         </Text>
       ) : null}
       <Text
-        className="font-headline-extra text-[42px] text-on-surface tracking-[-1px] leading-[46px] mb-2 text-center"
+        className="font-headline-extra text-[46px] text-on-surface tracking-[-1px] leading-[51px] mb-2 text-center"
         style={titleStyle}
       >
         {title}

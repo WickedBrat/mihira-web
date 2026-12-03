@@ -167,7 +167,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 <View className="flex-1 gap-[3px]">
                   <Text className="font-label text-sm text-on-surface">{toast.title}</Text>
                   {toast.message ? (
-                    <Text className="font-body text-xs leading-[18px] text-on-surface-variant">
+                    <Text className="font-body text-xs leading-[20px] text-on-surface-variant">
                       {toast.message}
                     </Text>
                   ) : null}

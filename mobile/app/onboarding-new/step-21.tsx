@@ -28,7 +28,7 @@ export default function OnboardingNewS21() {
       <View className="flex-1 items-center gap-6 px-7 pt-10">
         <Animated.View entering={FadeInDown.duration(500)} className="items-center gap-2">
           <ScreenLabel>The Book of You</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[30px] leading-[37px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[33px] leading-[41px] text-obn-text">
             Chapter one is already written.
           </Text>
         </Animated.View>
@@ -36,41 +36,41 @@ export default function OnboardingNewS21() {
         <Animated.View entering={FadeInDown.delay(200).duration(500)} style={{ width: '100%', maxWidth: 340 }}>
           <View className="flex-row gap-0.5">
           <View className="flex-1 gap-3.5 rounded-l-2xl rounded-r border border-obn-gold-border-soft bg-obn-gold-dim px-4 py-5">
-            <Text className="font-manrope-bold text-[9px] uppercase tracking-[2px] text-obn-gold">Chapter one</Text>
+            <Text className="font-manrope-bold text-[10px] uppercase tracking-[2px] text-obn-gold">Chapter one</Text>
             <View className="gap-2.5">
               <View>
-                <Text className="font-manrope-bold text-[10px] tracking-[1.5px] text-obn-muted-dim">NAME</Text>
-                <Text className="font-serif-medium text-[17px] text-obn-text">{name}</Text>
+                <Text className="font-manrope-bold text-[11px] tracking-[1.5px] text-obn-muted-dim">NAME</Text>
+                <Text className="font-serif-medium text-[19px] text-obn-text">{name}</Text>
               </View>
               <View>
-                <Text className="font-manrope-bold text-[10px] tracking-[1.5px] text-obn-muted-dim">CARRYING</Text>
-                <Text className="font-serif-medium text-[17px] text-obn-text">{ache.title}</Text>
+                <Text className="font-manrope-bold text-[11px] tracking-[1.5px] text-obn-muted-dim">CARRYING</Text>
+                <Text className="font-serif-medium text-[19px] text-obn-text">{ache.title}</Text>
               </View>
               <View>
-                <Text className="font-manrope-bold text-[10px] tracking-[1.5px] text-obn-muted-dim">BORN UNDER</Text>
-                <Text className="font-serif-medium text-[17px] text-obn-text">{chart.nakshatra}</Text>
+                <Text className="font-manrope-bold text-[11px] tracking-[1.5px] text-obn-muted-dim">BORN UNDER</Text>
+                <Text className="font-serif-medium text-[19px] text-obn-text">{chart.nakshatra}</Text>
               </View>
               <View>
-                <Text className="font-manrope-bold text-[10px] tracking-[1.5px] text-obn-muted-dim">VOW</Text>
-                <Text className="font-serif-medium text-[17px] text-obn-text">{vow.name} · {vow.min} days</Text>
+                <Text className="font-manrope-bold text-[11px] tracking-[1.5px] text-obn-muted-dim">VOW</Text>
+                <Text className="font-serif-medium text-[19px] text-obn-text">{vow.name} · {vow.min} days</Text>
               </View>
             </View>
           </View>
 
           <View className="flex-1 gap-3.5 rounded-r-2xl rounded-l border border-obn-card-border bg-obn-card px-4 py-5">
-            <Text className="font-manrope-bold text-[9px] uppercase tracking-[2px] text-obn-muted-dim">Chapter two — reserved</Text>
+            <Text className="font-manrope-bold text-[10px] uppercase tracking-[2px] text-obn-muted-dim">Chapter two — reserved</Text>
             <View className="gap-3">
               {Array.from({ length: 7 }).map((_, i) => (
                 <View key={i} className="h-px bg-white/10" />
               ))}
             </View>
-            <Text className="mt-auto font-serif-regular-italic text-[13px] text-obn-muted-dim">tomorrow, after your window</Text>
+            <Text className="mt-auto font-serif-regular-italic text-[14px] text-obn-muted-dim">tomorrow, after your window</Text>
           </View>
           </View>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(350).duration(500)}>
-          <Text className="text-center font-manrope text-[14px] leading-[21px] text-obn-muted">
+          <Text className="text-center font-manrope text-[15px] leading-[23px] text-obn-muted">
             This is chapter one. <Text className="font-manrope-bold text-obn-gold">Many more chapters</Text> are already reserved for the rhythm you just chose.
           </Text>
         </Animated.View>

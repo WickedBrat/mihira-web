@@ -7,7 +7,9 @@ jest.mock('@/lib/supabase', () => ({ getSupabaseClient: jest.fn() }));
 
 const COMPLETED_KEY = '@mihira/onboarding-completed:v3';
 const STEP_KEY = '@mihira/onboarding-step:v1';
+const OWNER_KEY = '@mihira/onboarding-completed-user:v1';
 const USER_ID = 'user-a-1111';
+const OTHER_USER_ID = 'user-b-2222';
 
 function mockRemoteRead(result: { data?: unknown; error?: unknown } | Error) {
   const maybeSingle =
@@ -34,6 +36,7 @@ describe('onboarding completion: the phone wins', () => {
     await AsyncStorage.multiSet([
       [COMPLETED_KEY, 'true'],
       [STEP_KEY, 'completed'],
+      [OWNER_KEY, USER_ID],
     ]);
     const { from } = mockRemoteRead(new Error('Network request failed'));
 
@@ -45,8 +48,11 @@ describe('onboarding completion: the phone wins', () => {
     expect(getOnboardingNavigation(state, '/')).toEqual({ type: 'none' });
   });
 
-  it('the phone saying complete wins over a server that says not complete', async () => {
-    await AsyncStorage.setItem(COMPLETED_KEY, 'true');
+  it('the phone saying complete for this account wins over a server that says not complete', async () => {
+    await AsyncStorage.multiSet([
+      [COMPLETED_KEY, 'true'],
+      [OWNER_KEY, USER_ID],
+    ]);
     mockRemoteRead({ data: { onboarding_completed: false, onboarding_step: '/onboarding-new/step-4' }, error: null });
 
     await expect(getOnboardingState({ userId: USER_ID })).resolves.toMatchObject({ completed: true });
@@ -60,6 +66,7 @@ describe('onboarding completion: the phone wins', () => {
     expect(state).toEqual({ completed: true, step: 'completed' });
     expect(getOnboardingNavigation(state, '/onboarding-new')).toEqual({ type: 'replace', href: '/(tabs)' });
     await expect(AsyncStorage.getItem(COMPLETED_KEY)).resolves.toBe('true');
+    await expect(AsyncStorage.getItem(OWNER_KEY)).resolves.toBe(USER_ID);
 
     // Next launch offline: the phone now answers on its own.
     mockRemoteRead(new Error('offline'));
@@ -74,6 +81,66 @@ describe('onboarding completion: the phone wins', () => {
     expect(state).toEqual({ completed: false, step: '/onboarding-new/step-9' });
     expect(getOnboardingNavigation(state, '/')).toEqual({ type: 'replace', href: '/onboarding-new/step-9' });
     await expect(AsyncStorage.getItem(COMPLETED_KEY)).resolves.toBeNull();
+  });
+
+  it('completion kept for another account: a server with no row sends this account into onboarding', async () => {
+    await AsyncStorage.multiSet([
+      [COMPLETED_KEY, 'true'],
+      [STEP_KEY, 'completed'],
+      [OWNER_KEY, OTHER_USER_ID],
+    ]);
+    mockRemoteRead({ data: null, error: null });
+
+    const state = await getOnboardingState({ userId: USER_ID });
+
+    expect(state).toEqual({ completed: false, step: null });
+    expect(getOnboardingNavigation(state, '/')).toEqual({ type: 'replace', href: '/onboarding-new' });
+    await expect(AsyncStorage.getItem(COMPLETED_KEY)).resolves.toBeNull();
+    await expect(AsyncStorage.getItem(OWNER_KEY)).resolves.toBeNull();
+  });
+
+  it('completion with no recorded account (saved before owners were stored) and a server not complete: onboarding', async () => {
+    // A deleted and recreated account: the old completion is still on the phone, the new row is empty.
+    await AsyncStorage.multiSet([
+      [COMPLETED_KEY, 'true'],
+      [STEP_KEY, 'completed'],
+    ]);
+    mockRemoteRead({ data: { onboarding_completed: false, onboarding_step: null }, error: null });
+
+    const state = await getOnboardingState({ userId: USER_ID });
+
+    expect(state).toEqual({ completed: false, step: null });
+    await expect(AsyncStorage.getItem(COMPLETED_KEY)).resolves.toBeNull();
+  });
+
+  it('completion with no recorded account and a server that says complete: adopts it for this account', async () => {
+    await AsyncStorage.setItem(COMPLETED_KEY, 'true');
+    mockRemoteRead({ data: { onboarding_completed: true, onboarding_step: 'completed' }, error: null });
+
+    await expect(getOnboardingState({ userId: USER_ID })).resolves.toEqual({ completed: true, step: 'completed' });
+    await expect(AsyncStorage.getItem(OWNER_KEY)).resolves.toBe(USER_ID);
+  });
+
+  it('completion kept for another account and the server unreachable: the phone value is used', async () => {
+    await AsyncStorage.multiSet([
+      [COMPLETED_KEY, 'true'],
+      [OWNER_KEY, OTHER_USER_ID],
+    ]);
+    mockRemoteRead(new Error('offline'));
+
+    await expect(getOnboardingState({ userId: USER_ID })).resolves.toMatchObject({ completed: true });
+    await expect(AsyncStorage.getItem(COMPLETED_KEY)).resolves.toBe('true');
+  });
+
+  it('signed out: completion on the phone is used without asking the server', async () => {
+    await AsyncStorage.multiSet([
+      [COMPLETED_KEY, 'true'],
+      [OWNER_KEY, OTHER_USER_ID],
+    ]);
+    const { from } = mockRemoteRead(new Error('should not be called'));
+
+    await expect(getOnboardingState()).resolves.toMatchObject({ completed: true });
+    expect(from).not.toHaveBeenCalled();
   });
 
   it('nothing on the phone and the server unreachable: stays in onboarding at the phone step', async () => {

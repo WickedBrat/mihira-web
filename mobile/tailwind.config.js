@@ -1,6 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 const themeColor = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 
+// Global text-size multiplier. Keep in sync with FONT_SCALE in lib/typography.ts.
+// NativeWind resolves 1rem to 14px on native, so Tailwind's rem-based type scale
+// is restated here in px and scaled.
+const FONT_SCALE = 1.1;
+const REM = 14;
+const px = (rem) => `${Math.round(rem * REM * FONT_SCALE * 10) / 10}px`;
+const scaledFontSize = {
+  xs: [px(0.75), { lineHeight: px(1) }],
+  sm: [px(0.875), { lineHeight: px(1.25) }],
+  base: [px(1), { lineHeight: px(1.5) }],
+  lg: [px(1.125), { lineHeight: px(1.75) }],
+  xl: [px(1.25), { lineHeight: px(1.75) }],
+  '2xl': [px(1.5), { lineHeight: px(2) }],
+  '3xl': [px(1.875), { lineHeight: px(2.25) }],
+  '4xl': [px(2.25), { lineHeight: px(2.5) }],
+  '5xl': [px(3), { lineHeight: '1' }],
+};
+const scaledLineHeight = Object.fromEntries(
+  [3, 4, 5, 6, 7, 8, 9, 10].map((n) => [String(n), px(n * 0.25)]),
+);
+
 module.exports = {
   darkMode: 'class',
   content: [
@@ -12,6 +33,8 @@ module.exports = {
   presets: [require('nativewind/preset')],
   theme: {
     extend: {
+      fontSize: scaledFontSize,
+      lineHeight: scaledLineHeight,
       colors: {
         surface: themeColor('surface'),
         'surface-dim': themeColor('surface-dim'),
@@ -74,19 +97,19 @@ module.exports = {
         'obn-ink': '#1A130A',
       },
       fontFamily: {
-        headline: ['CormorantGaramond_600SemiBold'],
-        'headline-extra': ['CormorantGaramond_700Bold'],
+        headline: ['Fraunces_500Medium'],
+        'headline-extra': ['Fraunces_600SemiBold'],
         body: ['GoogleSans_400Regular'],
         'body-medium': ['GoogleSans_500Medium'],
         label: ['GoogleSans_600SemiBold'],
         'label-light': ['GoogleSans_400Regular'],
-        // ── Onboarding-new fonts — Cormorant Garamond (incl. italic) + Manrope, matching the HTML mock exactly ──
-        'serif-regular': ['CormorantGaramond_400Regular'],
-        'serif-medium': ['CormorantGaramond_500Medium'],
-        'serif-semibold': ['CormorantGaramond_600SemiBold'],
-        'serif-regular-italic': ['CormorantGaramond_400Regular_Italic'],
-        'serif-medium-italic': ['CormorantGaramond_500Medium_Italic'],
-        'serif-semibold-italic': ['CormorantGaramond_600SemiBold_Italic'],
+        // ── Onboarding-new fonts — Fraunces (incl. italic) + Manrope ──
+        'serif-regular': ['Fraunces_300Light'],
+        'serif-medium': ['Fraunces_400Regular'],
+        'serif-semibold': ['Fraunces_500Medium'],
+        'serif-regular-italic': ['Fraunces_300Light_Italic'],
+        'serif-medium-italic': ['Fraunces_400Regular_Italic'],
+        'serif-semibold-italic': ['Fraunces_500Medium_Italic'],
         manrope: ['Manrope_400Regular'],
         'manrope-medium': ['Manrope_500Medium'],
         'manrope-semibold': ['Manrope_600SemiBold'],

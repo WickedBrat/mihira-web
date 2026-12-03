@@ -20,7 +20,7 @@ export default {
   expo: {
     name: 'Mihira',
     slug: 'mihira',
-    version: '1.0.2',
+    version: '1.1.0',
     scheme: 'mihira',
     userInterfaceStyle: 'dark',
     icon: './assets/icon.png',
@@ -40,6 +40,10 @@ export default {
       appleTeamId: readConfigValue(process.env.APPLE_TEAM_ID),
       buildNumber: '1',
       supportsTablet: false,
+      infoPlist: {
+        // Only standard HTTPS / OS encryption (exempt), so App Store Connect skips the export question.
+        ITSAppUsesNonExemptEncryption: false,
+      },
     },
     android: {
       package: 'com.mihiralabs.app',

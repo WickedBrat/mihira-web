@@ -39,14 +39,14 @@ export function ProfileHero({
           {isSignedIn && hasAvatar ? (
             <Image source={{ uri: avatarUrl ?? undefined }} className="h-full w-full" />
           ) : isSignedIn ? (
-            <Text className="font-headline text-[30px] tracking-[-0.5px] text-on-surface">{initials}</Text>
+            <Text className="font-headline text-[33px] tracking-[-0.5px] text-on-surface">{initials}</Text>
           ) : (
             <UserRound size={36} color={colors.onSurface} strokeWidth={1.7} />
           )}
         </View>
       </View>
 
-      <Text className="mb-1.5 font-headline text-[28px] tracking-[-0.2px] text-on-surface">{displayName}</Text>
+      <Text className="mb-1.5 font-headline text-[31px] tracking-[-0.2px] text-on-surface">{displayName}</Text>
 
       {planLabel ? (
         <View
@@ -54,7 +54,7 @@ export function ProfileHero({
           style={{ backgroundColor: `${colors.primary}12` }}
         >
           <Sparkles size={13} color={colors.primary} strokeWidth={2} />
-          <Text className="font-label text-[11px] uppercase tracking-[1px] text-primary-fixed">{planLabel}</Text>
+          <Text className="font-label text-[12px] uppercase tracking-[1px] text-primary-fixed">{planLabel}</Text>
         </View>
       ) : null}
 

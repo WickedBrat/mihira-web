@@ -7,12 +7,16 @@ import { useAuth } from '@/lib/auth';
 import { analytics } from '@/lib/analytics';
 import { hapticSuccess } from '@/lib/haptics';
 import { recordVowPart } from '@/lib/vow';
-import { loadGurukulProgress, markLessonComplete, setCurrentStep, streakOf } from '@/lib/gurukulProgress';
+import {
+  answerCheckIn, commitPractice, loadGurukulProgress, markLessonComplete, pendingCheckIn, setCurrentStep, streakOf,
+  type PracticeCommitment,
+} from '@/lib/gurukulProgress';
 import { getCourse, getLesson, getPassage, nextLessonInCourse } from '@/features/gurukul/content';
 import { openAskWithPrompt } from '@/features/gurukul/askHandoff';
 import { GurukulAccessSheet } from '@/features/gurukul/GurukulAccessSheet';
 import { CompletionCard } from '@/features/gurukul/lesson/CompletionCard';
 import { LessonStepper } from '@/features/gurukul/lesson/LessonStepper';
+import { CheckInCard } from '@/features/gurukul/lesson/LessonSteps';
 import type { BadgeView } from '@/features/gurukul/useGurukulProgress';
 import { useLessonAccess } from '@/features/gurukul/useLessonAccess';
 
@@ -40,6 +44,15 @@ function LessonScreen({ id }: { id: string | undefined }) {
   useEffect(() => {
     if (ready && lock === undefined && lesson) setLock(lockOf(lesson.id));
   }, [ready, lock, lesson, lockOf]);
+
+  // The practice chosen in an earlier lesson, asked about once at the top of this one.
+  const [checkIn, setCheckIn] = useState<PracticeCommitment | null>(null);
+  useEffect(() => {
+    if (!lesson) return;
+    let active = true;
+    void pendingCheckIn(lesson.id).then((practice) => { if (active) setCheckIn(practice); });
+    return () => { active = false; };
+  }, [lesson]);
 
   useEffect(() => {
     if (!lesson) return;
@@ -103,6 +116,19 @@ function LessonScreen({ id }: { id: string | undefined }) {
           if (step !== 'complete') void setCurrentStep(lesson.id, index);
         }}
         onFinish={(reflection) => void onFinish(reflection)}
+        onPracticeChoice={(committed) => {
+          analytics.gurukulPracticeChosen({ lesson_id: lesson.id, committed });
+          if (committed && lesson.content) void commitPractice(lesson.id, lesson.content.practice.carry);
+        }}
+        checkIn={checkIn ? (
+          <CheckInCard
+            carry={checkIn.carry}
+            onAnswer={(outcome) => {
+              analytics.gurukulCheckInAnswered({ practice_lesson_id: checkIn.lessonId, opened_lesson_id: lesson.id, outcome });
+              void answerCheckIn(outcome);
+            }}
+          />
+        ) : undefined}
         onClose={() => (router.canGoBack() ? router.back() : router.replace('/gurukul'))}
         completion={(
           <CompletionCard
@@ -114,7 +140,9 @@ function LessonScreen({ id }: { id: string | undefined }) {
             nextLessonTitle={nextLesson?.title}
             nextLocked={nextLocked}
             onAsk={() => openAskWithPrompt(
-              `Help me live ${passage.citation_label} ("${lesson.title}") this week. ${lesson.reflection_prompt}`,
+              lesson.content
+                ? `Help me live ${passage.citation_label} ("${lesson.title}") this week. My practice: ${lesson.content.practice.carry}`
+                : `Help me live ${passage.citation_label} ("${lesson.title}") this week. ${lesson.reflection_prompt}`,
               { source: 'lesson', lesson_id: lesson.id },
             )}
             onNext={nextLesson ? () => openLesson(nextLesson.id, { replace: true }) : undefined}

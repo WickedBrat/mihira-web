@@ -56,7 +56,7 @@ export function DailyReminderCard({
 
   return (
     <View className="gap-2.5">
-      <Text className="mb-0.5 px-1 font-label text-[11px] uppercase tracking-[1.5px] text-on-surface-variant">
+      <Text className="mb-0.5 px-1 font-label text-[12px] uppercase tracking-[1.5px] text-on-surface-variant">
         Reminders
       </Text>
       <View className="gap-3 rounded-[18px] border border-black/[0.06] bg-[rgba(232,225,212,0.62)] p-3.5 dark:border-white/[0.05] dark:bg-[rgba(37,38,38,0.62)]">
@@ -68,7 +68,7 @@ export function DailyReminderCard({
             <Bell size={17} color={colors.primaryFixed} />
           </View>
           <View className="flex-1 gap-[3px]">
-            <Text className="font-label text-[9px] uppercase tracking-wide text-on-surface-variant">Daily reminder</Text>
+            <Text className="font-label text-[10px] uppercase tracking-wide text-on-surface-variant">Daily reminder</Text>
             <Text className="font-body-medium text-base tracking-wide text-on-surface">
               {setting.enabled ? 'On' : 'Off'}
             </Text>
@@ -90,7 +90,7 @@ export function DailyReminderCard({
             onPress={openTimePicker}
             className="flex-row items-center justify-between rounded-2xl bg-black/[0.04] px-3 py-3 dark:bg-white/[0.04]"
           >
-            <Text className="font-label text-[9px] uppercase tracking-wide text-on-surface-variant">Time</Text>
+            <Text className="font-label text-[10px] uppercase tracking-wide text-on-surface-variant">Time</Text>
             <Text className="font-body-medium tracking-wide text-on-surface">{formatMinutesAsClock(setting.minutes)}</Text>
           </Pressable>
         ) : null}
@@ -104,8 +104,8 @@ export function DailyReminderCard({
               <CalendarHeart size={17} color={colors.primaryFixed} />
             </View>
             <View className="flex-1 gap-[3px]">
-              <Text className="font-label text-[9px] uppercase tracking-wide text-on-surface-variant">Sacred days</Text>
-              <Text className="font-body text-[13px] leading-[18px] text-on-surface-variant">
+              <Text className="font-label text-[10px] uppercase tracking-wide text-on-surface-variant">Sacred days</Text>
+              <Text className="font-body text-[14px] leading-[20px] text-on-surface-variant">
                 The evening before, at 7:00 PM
               </Text>
             </View>

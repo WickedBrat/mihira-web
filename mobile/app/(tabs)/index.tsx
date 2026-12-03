@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   View,
   ScrollView,
@@ -15,6 +15,7 @@ import { useCalendarEvents } from '@/features/daily/useCalendarEvents';
 import { layout } from '@/lib/theme';
 import { useUser } from '@/lib/auth';
 import { recordVowPart } from '@/lib/vow';
+import { analytics } from '@/lib/analytics';
 import { useVow } from '@/features/vow/useVow';
 import { VowProgressCard } from '@/features/vow/VowProgressCard';
 
@@ -29,6 +30,23 @@ export default function HomeScreen() {
   useEffect(() => {
     if (alignmentLoaded) void recordVowPart('alignment').catch(() => {});
   }, [alignmentLoaded]);
+
+  // One view or failure per mount of the tab, not one per re-render.
+  const reportedAlignment = useRef(false);
+  useEffect(() => {
+    if (reportedAlignment.current || isLoading) return;
+    if (alignmentLoaded) {
+      reportedAlignment.current = true;
+      analytics.dailyAlignmentViewed({
+        focus_area_count: focusAreas.length,
+        sacred_day_count: todayEvents.length,
+        has_vow: Boolean(vowStatus),
+      });
+    } else if (error) {
+      reportedAlignment.current = true;
+      analytics.dailyAlignmentFailed();
+    }
+  }, [alignmentLoaded, error, focusAreas.length, isLoading, todayEvents.length, vowStatus]);
 
   return (
     <View className="flex-1">
@@ -72,8 +90,8 @@ export default function HomeScreen() {
         {/* Celestial Alignment */}
         <View className="mb-10 mt-16 max-w-[480px] self-stretch" style={{ paddingHorizontal: layout.screenPaddingX }}>
           <View className="mb-7 gap-2.5">
-            <Text className="font-label text-[11px] uppercase leading-4 tracking-[2.6px] text-secondary-fixed">Based on your horoscope</Text>
-            <Text className="font-headline-extra text-[34px] leading-[40px] tracking-[-0.4px] text-on-surface">
+            <Text className="font-label text-[12px] uppercase leading-4 tracking-[2.6px] text-secondary-fixed">Based on your horoscope</Text>
+            <Text className="font-headline-extra text-[37px] leading-[44px] tracking-[-0.4px] text-on-surface">
               Where to place your energy
             </Text>
           </View>

@@ -30,20 +30,20 @@ export default function OnboardingNewS9() {
       <View className="flex-1 items-center gap-8 px-8 pt-11">
         <Animated.View entering={FadeInDown.duration(500)} className="max-w-[320px] items-center gap-2">
           <ScreenLabel>Date of birth</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[30px] leading-[36px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[33px] leading-[40px] text-obn-text">
             The day you arrived matters more than most calendars admit.
           </Text>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(200).duration(450)} className="w-full max-w-[340px] items-center gap-4">
-          <Text className="text-center font-manrope-bold text-[11px] uppercase tracking-[2.5px] text-obn-muted">
+          <Text className="text-center font-manrope-bold text-[12px] uppercase tracking-[2.5px] text-obn-muted">
             Date of birth
           </Text>
           <Pressable
             onPress={() => setShowPicker((c) => !c)}
             className={`w-full items-center rounded-2xl border px-6 py-5 ${showPicker ? 'border-obn-gold-border bg-obn-gold-dim' : 'border-obn-card-border bg-obn-card'}`}
           >
-            <Text className="text-center font-serif-medium text-[21px] text-obn-text">{fmt(birthDate)}</Text>
+            <Text className="text-center font-serif-medium text-[23px] text-obn-text">{fmt(birthDate)}</Text>
           </Pressable>
           {showPicker ? (
             <Animated.View entering={FadeInDown.duration(260)} exiting={FadeOutUp.duration(220)} className="w-full overflow-hidden rounded-[28px] border border-obn-card-border bg-obn-card px-2 py-2">

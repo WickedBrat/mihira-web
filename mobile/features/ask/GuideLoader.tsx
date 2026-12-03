@@ -168,7 +168,7 @@ export function GuideLoader({ guideName, onComplete }: GuideLoaderProps) {
 
       {showGuide && (
         <Animated.View entering={FadeIn.duration(900)} className="items-center gap-5">
-          <Text className="text-[80px]">{guide.emoji}</Text>
+          <Text className="text-[88px]">{guide.emoji}</Text>
           <Animated.Text
             entering={FadeIn.delay(400).duration(900)}
             className="text-center font-label-light text-xl tracking-[2px] text-on-surface-variant"

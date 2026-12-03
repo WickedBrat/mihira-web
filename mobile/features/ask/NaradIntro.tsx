@@ -86,11 +86,11 @@ export function NaradIntro({ onEnter }: NaradIntroProps) {
 
       <SafeAreaView edges={['top', 'bottom']} className="flex-1 justify-start px-7 pt-[86px]">
         <Animated.View className="w-full" style={contentStyle}>
-          <Text className="font-label text-center text-[11px] uppercase tracking-[1.3px] text-secondary-fixed">
+          <Text className="font-label text-center text-[12px] uppercase tracking-[1.3px] text-secondary-fixed">
               Scripture Grounded Guidance
             </Text>
 
-          <Text className="mt-6 text-center font-headline-extra text-[42px] leading-[48px] tracking-[-1px] text-on-surface">
+          <Text className="mt-6 text-center font-headline-extra text-[46px] leading-[53px] tracking-[-1px] text-on-surface">
             Bring a life question.
           </Text>
           <Text className="mt-3 text-center font-body text-base leading-7 text-on-surface-variant">

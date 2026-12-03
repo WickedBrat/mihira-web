@@ -30,12 +30,12 @@ export default function OnboardingNewS6() {
             <Text
               numberOfLines={2}
               style={{ maxWidth: '88%' }}
-              className="self-end rounded-[16px] rounded-br-sm border border-obn-card-border bg-obn-card px-3.5 py-2.5 font-manrope text-[12px] leading-[18px] text-obn-text-soft"
+              className="self-end rounded-[16px] rounded-br-sm border border-obn-card-border bg-obn-card px-3.5 py-2.5 font-manrope text-[13px] leading-[20px] text-obn-text-soft"
             >
               {truncate(question, 90)}
             </Text>
             <View className="gap-2">
-              <Text className="font-manrope-bold text-[9px] uppercase tracking-[2px] text-obn-gold">
+              <Text className="font-manrope-bold text-[10px] uppercase tracking-[2px] text-obn-gold">
                 What I'm hearing · Scriptural anchor · For today
               </Text>
               <View style={{ width: '92%' }} className="h-[6px] rounded-full bg-white/10" />
@@ -47,10 +47,10 @@ export default function OnboardingNewS6() {
 
         <Animated.View entering={FadeInDown.delay(300).duration(500)} className="max-w-[320px] items-center gap-3">
           <ScreenLabel>A home for this</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[34px] leading-[41px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[37px] leading-[45px] text-obn-text">
             This is called <Text className="font-serif-medium-italic text-obn-gold">Ask Mihira</Text>.
           </Text>
-          <Text className="text-center font-manrope text-[14px] leading-[21px] text-obn-muted">
+          <Text className="text-center font-manrope text-[15px] leading-[23px] text-obn-muted">
             It's where you just were. Any question, answered from scripture — waiting in the Guidance tab whenever you need it.
           </Text>
         </Animated.View>

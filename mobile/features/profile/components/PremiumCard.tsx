@@ -31,10 +31,10 @@ export function PremiumCard({ isPlus, onPress }: PremiumCardProps) {
           resizeMode="cover"
         >
           <View className="min-h-[88px] items-center justify-center rounded-[22px] bg-black/[0.10] px-8 py-9">
-            <Text className="mb-[5px] text-center font-headline text-[32px] leading-[36px] tracking-[-0.2px] text-on-surface">
+            <Text className="mb-[5px] text-center font-headline text-[35px] leading-[40px] tracking-[-0.2px] text-on-surface">
               {isPlus ? 'Mihira Plus Active' : 'Unlock Mihira Plus'}
             </Text>
-            <Text className="pt-2 text-center font-body leading-[20px] text-on-surface-variant">
+            <Text className="pt-2 text-center font-body leading-[22px] text-on-surface-variant">
               {isPlus
                 ? 'Your current plan is Plus. Review benefits or manage your subscription.'
                 : 'Unlimited Guidance, unlimited Sacred Timing, and deeper support across the app'}

@@ -27,6 +27,37 @@ export interface GurukulLesson {
   title: string;
   passage_id: string;
   reflection_prompt: string;
+  /**
+   * Written lesson content (six-card lesson). Lessons without it use the older three-card lesson,
+   * whose explanation comes from the server.
+   */
+  content?: LessonContent;
+}
+
+/** The same teaching in another scripture, shown on the "Across the texts" card. */
+export interface LessonEcho {
+  passage_id: string;
+  /** One line: what this passage adds to the lesson's teaching. */
+  note: string;
+}
+
+export interface LessonPractice {
+  /** Today's small, specific action. */
+  action: string;
+  /** One or two places it shows up (work, home). */
+  where: string[];
+  /** A common way the teaching is misread. */
+  misreading: string;
+  /** The action in one short line, for the "Carry it" card and the next check-in. */
+  carry: string;
+}
+
+export interface LessonContent {
+  /** 'draft' until the product owner has reviewed the text, quotes and practice. */
+  status: 'draft' | 'approved';
+  meaning: PassageExplanation;
+  echoes: LessonEcho[];
+  practice: LessonPractice;
 }
 
 export interface GurukulCourse {
@@ -92,7 +123,7 @@ export interface CourseSpec {
   subtitle: string;
   unlock: CourseUnlock;
   status: 'proposed' | 'approved';
-  lessons: { id: string; title: string; passage_id: string; reflection_prompt: string }[];
+  lessons: { id: string; title: string; passage_id: string; reflection_prompt: string; content?: LessonContent }[];
 }
 
 // ── Records and badges ───────────────────────────────────────────────────────────────────────

@@ -25,10 +25,10 @@ export default function OnboardingNewS7() {
       <View className="flex-1 items-center justify-center gap-8 px-8">
         <Animated.View entering={FadeInDown.duration(500)} className="max-w-[320px] items-center gap-3">
           <ScreenLabel>Personalization</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[34px] leading-[41px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[37px] leading-[45px] text-obn-text">
             Who is this guidance for?
           </Text>
-          <Text className="text-center font-manrope text-[14px] leading-[21px] text-obn-muted">
+          <Text className="text-center font-manrope text-[15px] leading-[23px] text-obn-muted">
             This shapes the voice and imagery of your daily guidance — not your guidance itself.
           </Text>
         </Animated.View>

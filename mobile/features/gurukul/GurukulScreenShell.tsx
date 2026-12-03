@@ -109,7 +109,7 @@ export function GurukulScreenShell({ children, showBack, compact, bottomInset = 
 export function SectionLabel({ children }: { children: string }) {
   const { badge } = useGurukulPalette();
   return (
-    <Text className="mb-3 mt-8 font-label text-[11px] uppercase tracking-[2px]" style={{ color: badge }}>
+    <Text className="mb-3 mt-8 font-label text-[12px] uppercase tracking-[2px]" style={{ color: badge }}>
       {children}
     </Text>
   );

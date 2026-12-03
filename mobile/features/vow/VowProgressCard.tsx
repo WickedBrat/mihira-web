@@ -17,11 +17,12 @@ export function VowProgressCard({ status }: { status: VowStatus }) {
       testID="vow-progress-card"
       className="gap-3 rounded-[22px] border border-black/[0.06] bg-[rgba(232,225,212,0.62)] p-4 dark:border-white/[0.05] dark:bg-[rgba(37,38,38,0.62)]"
     >
-      <View className="flex-row items-baseline justify-between">
-        <Text className="font-label text-[11px] uppercase tracking-[2px] text-secondary-fixed">
-          {vow.emoji} {vow.name} vow
-        </Text>
-        <Text className="font-body-medium text-[15px] text-on-surface">
+      <View className="flex-row items-center justify-between">
+        <View className="flex-row items-center gap-1.5">
+          <vow.icon size={14} color={colors.secondaryFixed} strokeWidth={1.75} />
+          <Text className="font-label text-[12px] uppercase tracking-[2px] text-secondary-fixed">{vow.name} vow</Text>
+        </View>
+        <Text className="font-body-medium text-[17px] text-on-surface">
           {status.kept ? 'Kept' : `${status.count} of ${status.length}`}
         </Text>
       </View>
@@ -31,14 +32,14 @@ export function VowProgressCard({ status }: { status: VowStatus }) {
       </View>
 
       {status.kept ? (
-        <Text className="font-body text-[14px] leading-5 text-on-surface-variant">
+        <Text className="font-body text-[15px] leading-5 text-on-surface-variant">
           You kept your vow. It stays kept.
         </Text>
       ) : status.todayRemaining.length === 0 ? (
-        <Text className="font-body text-[14px] leading-5 text-on-surface-variant">Today's practice is complete.</Text>
+        <Text className="font-body text-[15px] leading-5 text-on-surface-variant">Today's practice is complete.</Text>
       ) : (
         <View className="gap-2">
-          <Text className="font-body text-[13px] text-on-surface-variant">Today</Text>
+          <Text className="font-body text-[14px] text-on-surface-variant">Today</Text>
           <View className="flex-row flex-wrap gap-2">
             {VOW_PARTS[status.vow].map((part) => {
               const done = status.todayDone.includes(part);
@@ -49,7 +50,7 @@ export function VowProgressCard({ status }: { status: VowStatus }) {
                   style={{ backgroundColor: done ? `${colors.primary}22` : `${colors.outlineVariant}33` }}
                 >
                   {done ? <Check size={13} color={colors.primary} /> : null}
-                  <Text className={`font-label text-[12px] ${done ? 'text-primary' : 'text-on-surface-variant'}`}>
+                  <Text className={`font-label text-[13px] ${done ? 'text-primary' : 'text-on-surface-variant'}`}>
                     {VOW_PART_LABEL[part]}
                   </Text>
                 </View>

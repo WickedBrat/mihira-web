@@ -12,7 +12,7 @@ export function GoldCard({ label, children }: GoldCardProps) {
   return (
     <View className="w-full gap-2 rounded-[20px] border border-obn-gold-border-soft bg-obn-gold-dim p-5">
       {label ? (
-        <Text className="font-manrope-bold text-[10px] uppercase tracking-[2.5px] text-obn-gold">{label}</Text>
+        <Text className="font-manrope-bold text-[11px] uppercase tracking-[2.5px] text-obn-gold">{label}</Text>
       ) : null}
       {children}
     </View>

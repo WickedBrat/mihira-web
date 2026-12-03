@@ -62,7 +62,7 @@ export default function PaymentSuccessPage() {
               <Image source={{ uri: avatarUrl }} className="h-20 w-20 rounded-full border-[3px]" style={{ borderColor: ACCENT_BORDER }} />
             ) : (
               <View className="h-20 w-20 items-center justify-center rounded-full border-[3px]" style={{ backgroundColor: ACCENT_SOFT, borderColor: ACCENT_BORDER }}>
-                <Text className="font-headline text-[28px]" style={{ color: ACCENT }}>
+                <Text className="font-headline text-[31px]" style={{ color: ACCENT }}>
                   {name.charAt(0).toUpperCase()}
                 </Text>
               </View>
@@ -77,7 +77,7 @@ export default function PaymentSuccessPage() {
           {/* Mihira Plus badge */}
           <View className="flex-row items-center gap-[5px] rounded-[20px] border px-3 py-[5px]" style={{ backgroundColor: ACCENT_SOFT, borderColor: ACCENT_BORDER }}>
             <Sparkles size={12} color={ACCENT} strokeWidth={2} />
-            <Text className="font-label text-[11px] tracking-[0.5px]" style={{ color: ACCENT }}>Mihira Plus</Text>
+            <Text className="font-label text-[12px] tracking-[0.5px]" style={{ color: ACCENT }}>Mihira Plus</Text>
           </View>
         </View>
 
@@ -97,7 +97,7 @@ export default function PaymentSuccessPage() {
           <Text className="font-label text-base tracking-[0.3px] text-white">Open Mihira</Text>
         </TouchableOpacity>
 
-        <Text className="text-center font-body text-[11px] leading-[17px]" style={{ color: MUTED }}>
+        <Text className="text-center font-body text-[12px] leading-[19px]" style={{ color: MUTED }}>
           If the app doesn’t open automatically,{'\n'}make sure Mihira is installed on this device.
         </Text>
       </View>

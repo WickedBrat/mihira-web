@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/components/ui/ToastProvider';
-import { analytics } from '@/lib/analytics';
+import { analytics, type CheckoutSource } from '@/lib/analytics';
 import { fetchUsage } from '@/lib/usageClient';
 import {
   getRevenueCatUiUnavailableMessage,
@@ -33,7 +33,8 @@ interface UseSubscriptionReturn {
   plan: Plan;
   isLoaded: boolean;
   source: SubscriptionSource;
-  openCheckout: () => Promise<void>;
+  /** source says which screen opened checkout, for paywall-to-purchase conversion by entry point. */
+  openCheckout: (source?: CheckoutSource) => Promise<void>;
   openCustomerCenter: () => Promise<void>;
   refreshSubscription: () => Promise<void>;
 }
@@ -41,6 +42,8 @@ interface UseSubscriptionReturn {
 const BILLING_UNAVAILABLE_MESSAGE = 'Subscriptions are not configured yet for this build.';
 let revenueCatConfigured = false;
 let revenueCatConfiguredUserId: string | null = null;
+// Several screens use this hook at once; the plan is sent to PostHog once per user and plan.
+let lastReportedPlanKey: string | null = null;
 let revenueCatConfigurePromise: Promise<void> | null = null;
 let revenueCatCustomerInfoPromise: Promise<unknown> | null = null;
 let revenueCatIdentityPromise: Promise<void> | null = null;
@@ -287,7 +290,7 @@ export function useSubscription(): UseSubscriptionReturn {
     };
   }, [apiKey, applyRevenueCatCustomerInfo, modules.purchases, refreshSubscription]);
 
-  const openCheckout = useCallback(async () => {
+  const openCheckout = useCallback(async (source: CheckoutSource = 'unknown') => {
     if (!isSignedIn) {
       showToast({
         type: 'info',
@@ -328,17 +331,19 @@ export function useSubscription(): UseSubscriptionReturn {
     isOpeningPaywallRef.current = true;
 
     try {
+      analytics.checkoutOpened({ source });
       const response = await modules.ui.presentPaywallIfNeeded({
         requiredEntitlementIdentifier: entitlementId,
       });
 
       const result = getPaywallResult(response);
+      analytics.checkoutClosed({ source, result: result ?? 'UNKNOWN' });
       await refreshSubscription();
 
       if (isRevenueCatResultSuccessful(result)) {
         setIsPlus(true);
         setSource('revenuecat');
-        analytics.subscriptionUpgraded({ plan: 'plus' });
+        analytics.subscriptionUpgraded({ plan: 'plus', source, restored: result === 'RESTORED' });
         showToast({
           type: 'success',
           title: 'Welcome to Plus',
@@ -347,6 +352,7 @@ export function useSubscription(): UseSubscriptionReturn {
       }
     } catch (error) {
       console.error('[useSubscription] paywall error', error);
+      analytics.checkoutFailed({ source });
       showToast({
         type: 'error',
         title: 'Unable to open paywall',
@@ -386,6 +392,7 @@ export function useSubscription(): UseSubscriptionReturn {
     }
 
     try {
+      analytics.subscriptionManageOpened();
       await modules.ui.presentCustomerCenter();
       await refreshSubscription();
     } catch (error) {
@@ -397,6 +404,16 @@ export function useSubscription(): UseSubscriptionReturn {
       });
     }
   }, [apiKey, modules.ui, refreshSubscription, showToast]);
+
+  const isPlanResolved = isAuthLoaded && isLoaded && hasResolvedPlanState;
+  useEffect(() => {
+    if (!isPlanResolved || !isSignedIn || !userId) return;
+    const plan = isPlus ? 'plus' : 'free';
+    const key = `${userId}:${plan}`;
+    if (lastReportedPlanKey === key) return;
+    lastReportedPlanKey = key;
+    analytics.setPlan(plan);
+  }, [isPlanResolved, isSignedIn, isPlus, userId]);
 
   return {
     isPlus,

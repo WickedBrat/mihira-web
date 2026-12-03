@@ -57,7 +57,7 @@ export function GurukulAccessSheet({ reason, lessonTitle, onClose }: Props) {
       {copy ? (
         <>
           <Text className="mb-2.5 font-headline text-2xl tracking-[-0.3px] text-on-surface">{copy.title(lessonTitle)}</Text>
-          <Text className="mb-6 font-body text-sm leading-[21px] text-on-surface-variant">{copy.body}</Text>
+          <Text className="mb-6 font-body text-sm leading-[23px] text-on-surface-variant">{copy.body}</Text>
         </>
       ) : null}
       {reason === 'signin' ? (

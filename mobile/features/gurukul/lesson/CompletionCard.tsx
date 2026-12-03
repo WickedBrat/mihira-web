@@ -26,8 +26,8 @@ export function CompletionCard({ lessonTitle, streak, completedCount, earned, si
   const { badge, colors, goldTint } = useGurukulPalette();
   return (
     <View testID="step-complete" className="items-center pt-6">
-      <Text className="mb-2 font-label text-[11px] uppercase tracking-[2px]" style={{ color: badge }}>Lesson complete</Text>
-      <Text className="text-center font-headline-extra text-[34px] leading-[42px] tracking-[-0.6px] text-on-surface">{lessonTitle}</Text>
+      <Text className="mb-2 font-label text-[12px] uppercase tracking-[2px]" style={{ color: badge }}>Lesson complete</Text>
+      <Text className="text-center font-headline-extra text-[37px] leading-[46px] tracking-[-0.6px] text-on-surface">{lessonTitle}</Text>
 
       {earned.length ? (
         <View className="mt-6 items-center gap-3" testID="earned-badges">
@@ -51,16 +51,16 @@ export function CompletionCard({ lessonTitle, streak, completedCount, earned, si
             <Flame size={16} color={badge} />
             <Text className="font-label text-2xl text-on-surface">{streak}</Text>
           </View>
-          <Text className="font-body text-[11px] text-on-surface-variant">day streak</Text>
+          <Text className="font-body text-[12px] text-on-surface-variant">day streak</Text>
         </View>
         <View className="items-center rounded-2xl px-5 py-3" style={{ backgroundColor: goldTint }}>
           <Text className="font-label text-2xl text-on-surface">{completedCount}</Text>
-          <Text className="font-body text-[11px] text-on-surface-variant">lessons done</Text>
+          <Text className="font-body text-[12px] text-on-surface-variant">lessons done</Text>
         </View>
       </View>
 
       <View className="mt-8 w-full gap-3">
-        <SacredButton label="Ask Aksha about this" icon={<MessageCircle size={16} color={colors.onPrimary} />} onPress={onAsk} fullWidth />
+        <SacredButton label="Ask Mihira about this" icon={<MessageCircle size={16} color={colors.onPrimary} />} onPress={onAsk} fullWidth />
         {onNext && nextLessonTitle ? (
           <Pressable
             testID="next-lesson"

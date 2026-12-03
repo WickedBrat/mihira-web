@@ -70,7 +70,7 @@ export function PaywallSheet({
           <Text className="mb-2.5 font-headline text-2xl tracking-[-0.3px] text-on-surface">
             1 free {label} left this month
           </Text>
-          <Text className="mb-5 font-body text-sm leading-[21px] text-on-surface-variant">
+          <Text className="mb-5 font-body text-sm leading-[23px] text-on-surface-variant">
             Use your last free {label} now, or upgrade to Plus for unlimited access across Mihira.
           </Text>
 
@@ -89,7 +89,7 @@ export function PaywallSheet({
           <Text className="mb-2.5 font-headline text-2xl tracking-[-0.3px] text-on-surface">
             You’ve reached your monthly free limit
           </Text>
-          <Text className="mb-5 font-body text-sm leading-[21px] text-on-surface-variant">
+          <Text className="mb-5 font-body text-sm leading-[23px] text-on-surface-variant">
             Upgrade to Mihira Plus for unlimited {labelPlural} and deeper guidance across the app.
           </Text>
 
@@ -113,7 +113,7 @@ function PlanFeatureRow({ label, isFree }: { label: string; isFree: boolean }) {
   return (
     <View className="flex-row items-center gap-3 rounded-[14px] border border-black/[0.04] bg-surface-container-low p-3.5 dark:border-white/[0.04]">
       <View className={`rounded-md px-2 py-[3px] ${isFree ? 'bg-on-surface-variant/10' : 'bg-primary/15'}`}>
-        <Text className={`font-label text-[9px] tracking-[1.2px] ${isFree ? 'text-on-surface-variant' : 'text-primary-fixed'}`}>
+        <Text className={`font-label text-[10px] tracking-[1.2px] ${isFree ? 'text-on-surface-variant' : 'text-primary-fixed'}`}>
           {isFree ? 'FREE' : 'PLUS'}
         </Text>
       </View>

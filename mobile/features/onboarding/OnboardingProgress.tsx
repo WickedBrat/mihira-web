@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { Text } from '@/components/ui/Text';
 import { OB } from '@/lib/onboardingShared';
+import { scaleFont } from '@/lib/typography';
 
 // Three phases, each covering a range of actual screen steps.
 // Phase boundaries are intentionally vague to the user — they see the name, not the count.
@@ -63,7 +64,7 @@ export function OnboardingProgress({ phase }: { phase: OnboardingPhase }) {
                   <Text
                     style={{
                       fontFamily: 'body',
-                      fontSize: 10,
+                      fontSize: scaleFont(10),
                       color: OB.gold,
                       letterSpacing: 0.3,
                     }}

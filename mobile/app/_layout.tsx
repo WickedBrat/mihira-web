@@ -13,14 +13,14 @@ import {
   GoogleSans_700Bold,
 } from '@expo-google-fonts/google-sans';
 import {
-  CormorantGaramond_400Regular,
-  CormorantGaramond_500Medium,
-  CormorantGaramond_600SemiBold,
-  CormorantGaramond_700Bold,
-  CormorantGaramond_400Regular_Italic,
-  CormorantGaramond_500Medium_Italic,
-  CormorantGaramond_600SemiBold_Italic,
-} from '@expo-google-fonts/cormorant-garamond';
+  Fraunces_400Regular,
+  Fraunces_500Medium,
+  Fraunces_600SemiBold,
+  Fraunces_300Light,
+  Fraunces_400Regular_Italic,
+  Fraunces_500Medium_Italic,
+  Fraunces_300Light_Italic,
+} from '@expo-google-fonts/fraunces';
 import {
   Manrope_400Regular,
   Manrope_500Medium,
@@ -39,6 +39,7 @@ import { getOnboardingState, setOnboardingStep } from '@/lib/onboardingStatus';
 import { hydrateOnboardingNewData } from '@/lib/onboardingNewStore';
 import { getOnboardingNavigation } from '@/lib/onboardingRouting';
 import { getNotificationResponseRoute } from '@/lib/notifications';
+import { ONBOARDING_FLOW, isInOnboardingFlow } from '@/lib/onboardingFlow';
 import { syncDailyReminderAsync } from '@/lib/dailyReminder';
 import { syncGurukulProgress } from '@/lib/gurukulSync';
 import { onGurukulRecorded } from '@/lib/gurukulProgress';
@@ -68,6 +69,19 @@ function AnalyticsIdentity() {
   return null;
 }
 
+// Route params are sent with each screen event, but some routes carry whole texts
+// (daily-arth/reflect passes the quote and its reflection), so only short ids go through.
+const SCREEN_PARAM_ALLOWLIST = new Set(['id', 'chapter', 'quoteId', 'source']);
+
+function getScreenParams(params: Record<string, string | string[] | undefined>) {
+  const result: Record<string, string> = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (!SCREEN_PARAM_ALLOWLIST.has(key) || typeof value !== 'string' || value.length > 80) continue;
+    result[key] = value;
+  }
+  return result;
+}
+
 function ScreenTracker() {
   const pathname = usePathname();
   const params = useGlobalSearchParams();
@@ -77,8 +91,15 @@ function ScreenTracker() {
     if (previousPathname.current !== pathname) {
       posthog.screen(pathname, {
         previous_screen: previousPathname.current ?? null,
-        ...params,
+        ...getScreenParams(params),
       });
+      if (isInOnboardingFlow(pathname)) {
+        analytics.onboardingStepViewed({
+          step_path: pathname,
+          step_index: ONBOARDING_FLOW.indexOf(pathname) + 1,
+          total_steps: ONBOARDING_FLOW.length,
+        });
+      }
       previousPathname.current = pathname;
     }
   }, [pathname, params]);
@@ -249,6 +270,11 @@ function NotificationResponseRouter() {
     if (!route || responseId === handledResponseId.current) return;
 
     handledResponseId.current = responseId;
+    const notificationType = lastNotificationResponse?.notification.request.content.data?.notificationType;
+    analytics.notificationOpened({
+      notification_type: typeof notificationType === 'string' ? notificationType : null,
+      route,
+    });
     router.replace(route as Href);
     Notifications.clearLastNotificationResponse();
   }, [lastNotificationResponse]);
@@ -309,13 +335,13 @@ export default function RootLayout() {
     GoogleSans_500Medium,
     GoogleSans_600SemiBold,
     GoogleSans_700Bold,
-    CormorantGaramond_400Regular,
-    CormorantGaramond_500Medium,
-    CormorantGaramond_600SemiBold,
-    CormorantGaramond_700Bold,
-    CormorantGaramond_400Regular_Italic,
-    CormorantGaramond_500Medium_Italic,
-    CormorantGaramond_600SemiBold_Italic,
+    Fraunces_400Regular,
+    Fraunces_500Medium,
+    Fraunces_600SemiBold,
+    Fraunces_300Light,
+    Fraunces_400Regular_Italic,
+    Fraunces_500Medium_Italic,
+    Fraunces_300Light_Italic,
     Manrope_400Regular,
     Manrope_500Medium,
     Manrope_600SemiBold,

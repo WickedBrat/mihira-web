@@ -8,13 +8,202 @@
       "unlock": "open",
       "status": "approved",
       "lessons": [
-        { "id": "relationships-1", "title": "Words that do no harm", "passage_id": "gita-17-15", "reflection_prompt": "Think of one conversation coming up this week. What is one true, kind thing you could say in it?" },
-        { "id": "relationships-2", "title": "Ill will toward no one", "passage_id": "gita-12-13", "reflection_prompt": "Who do you find it hardest to wish well right now? What would wishing them well look like in one small act?" },
-        { "id": "relationships-3", "title": "Their sorrow as your own", "passage_id": "gita-6-32", "reflection_prompt": "Recall someone close to you who is struggling. What might they be feeling that you haven't asked about?" },
-        { "id": "relationships-4", "title": "How anger takes the wheel", "passage_id": "gita-2-63", "reflection_prompt": "Remember the last time anger made you forget what mattered. What did it make you forget?" },
-        { "id": "relationships-5", "title": "The gentle qualities", "passage_id": "gita-16-2", "reflection_prompt": "Which of these qualities comes easily to you, and which would the people around you most like to see more of?" },
-        { "id": "relationships-6", "title": "Friend, stranger, rival", "passage_id": "gita-6-9", "reflection_prompt": "Where do you treat people differently depending on whether they are on your side? Name one place." },
-        { "id": "relationships-7", "title": "Easy to be near", "passage_id": "gita-12-15", "reflection_prompt": "What is one way you could be a calmer presence for the people you live or work with?" }
+        {
+          "id": "relationships-1",
+          "title": "Words that do no harm",
+          "passage_id": "mbh-5-36-silence-then-truth",
+          "reflection_prompt": "Think of one conversation coming up this week. What is one true, kind thing you could say in it?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Silence first. If you must speak, say what is true, then what is kind, then what is right.",
+              "explanation": "Vidura is counselling King Dhritarashtra as war with the Pandavas draws near. To make his point he retells an old story: some gods, the Sadhyas, ask a wandering sage, the son of Atri, for wise words, and much of the sage's answer is about speech.\n\nHe gives a ladder. Silence comes first. If you must speak, say what is true. Of the true things, say what is pleasant to hear. And of the pleasant things, say what is right. Each step narrows down what is worth saying."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-17-15",
+                "note": "Krishna gives the same test in the Gita: speech that causes no distress, and is true, pleasant and beneficial. He counts careful speech as a discipline in its own right."
+              }
+            ],
+            "practice": {
+              "action": "Before one hard conversation today, climb the sage's ladder: Is it true? Is it kind to hear? Is it right to say? If what you meant to say fails a step, change it or leave it unsaid for now.",
+              "where": [
+                "At work: the reply to a colleague's mistake, especially in front of others.",
+                "At home: the remark about how someone did the dishes, or what they're wearing."
+              ],
+              "misreading": "This isn't a rule to say only nice things or to keep quiet about problems. Truth comes before pleasantness on the ladder. The point is to say the true thing in a way the other person can bear to hear, or to wait until you can.",
+              "carry": "True, kind, right, or not yet."
+            }
+          }
+        },
+        {
+          "id": "relationships-2",
+          "title": "Ill will toward no one",
+          "passage_id": "mbh-3-295-never-injure",
+          "reflection_prompt": "Who do you find it hardest to wish well right now? What would wishing them well look like in one small act?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "The good harm no one in thought, word or deed, and show mercy even to their enemies.",
+              "explanation": "Savitri's husband Satyavan has died in the forest, and Yama, the god of death, is carrying his life away. Savitri follows him and keeps speaking. Pleased with her words, Yama grants her wishes one by one, though not yet her husband's life. These lines are part of what she says to him.\n\nShe names the plain duty of a good person: don't harm any creature, not in what you do, not in what you say, not even in what you think. Bear them love and give them what they are due. And when even an enemy comes asking for help, show mercy."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-12-13",
+                "note": "Krishna describes the person dear to him in the same terms: no ill will toward any being, friendly, compassionate and forgiving. Savitri states it as a duty; Krishna shows it as the mark of a settled person."
+              }
+            ],
+            "practice": {
+              "action": "Think of one person you hold something against. Today, catch the first unkind thought about them and let it go before it turns into words. Then do one small fair thing for them: answer their message, give them credit, or pass on something useful.",
+              "where": [
+                "At work: the colleague who took credit for your idea.",
+                "At home: the relative whose old remark you still replay."
+              ],
+              "misreading": "This doesn't mean pretending you were never hurt, or letting someone keep hurting you. Savitri herself never gives way; she keeps pressing her case with Death. Wishing no harm is about what you send out, not about giving up your ground.",
+              "carry": "No harm in thought, word or deed, even to them."
+            }
+          }
+        },
+        {
+          "id": "relationships-3",
+          "title": "Their sorrow as your own",
+          "passage_id": "gita-6-32",
+          "reflection_prompt": "Recall someone close to you who is struggling. What might they be feeling that you haven't asked about?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "The highest mark of a steady mind is feeling another's joy and sorrow as your own.",
+              "explanation": "Krishna is teaching Arjuna about yoga, the practice of steadying the mind. You might expect him to describe its highest form as calm and withdrawn. Instead the mark he names is about other people.\n\nSuch a person feels another's joy or sorrow as if it were their own. They measure what happens to others by the same yardstick they use for themselves. Seeing everyone alike doesn't mean feeling less; it means no one's pain counts for less than yours."
+            },
+            "echoes": [
+              {
+                "passage_id": "isha-6-muller",
+                "note": "The Isha Upanishad gives the root of it: whoever sees all beings in the Self, and the Self in all beings, never turns away. Feeling with others starts with seeing yourself in them."
+              }
+            ],
+            "practice": {
+              "action": "Choose one person close to you who is going through something. Today, ask them one question about how it actually feels for them, and listen to the answer without fixing, comparing or changing the subject.",
+              "where": [
+                "At work: the colleague who has gone quiet lately.",
+                "At home: the parent, partner or child whose stress you've been treating as an inconvenience."
+              ],
+              "misreading": "Taking someone's sorrow as your own doesn't mean drowning in it, or making it about you. The person Krishna describes is steady. You feel it truly, and stay steady enough to be of use.",
+              "carry": "Ask how it feels for them, then just listen."
+            }
+          }
+        },
+        {
+          "id": "relationships-4",
+          "title": "How anger takes the wheel",
+          "passage_id": "mbh-3-29-physician-of-two",
+          "reflection_prompt": "Remember the last time anger made you forget what mattered. What did it make you forget?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Anger can't tell what should be said from what shouldn't. Whoever doesn't answer it in kind protects both people.",
+              "explanation": "The Pandavas have been cheated out of their kingdom and are living in exile in the forest. Draupadi, their wife, urges Yudhishthira to let his anger rise against Duryodhana, who wronged them. Yudhishthira answers her with this account of what anger does.\n\nAn angry person can't tell what should be said from what shouldn't; there's nothing they won't do or say. But anger grows when it is answered. If you don't act against someone whose anger is up, you save yourself and them from real harm. Yudhishthira calls that person the physician of the two."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-2-63",
+                "note": "Krishna traces the same slide from the inside: anger clouds the mind, memory slips, judgement goes, and the person is lost. Yudhishthira shows what that looks like between two people."
+              }
+            ],
+            "practice": {
+              "action": "The next time someone's anger rises at you today, don't answer it in the moment. Lower your voice, say \"Let me think about that,\" and come back to it once you've both cooled down.",
+              "where": [
+                "At work: the sharp email you want to answer within the minute.",
+                "At home: the argument that starts over something small at the end of a long day."
+              ],
+              "misreading": "This isn't telling you to swallow every wrong or never feel angry. Yudhishthira had been badly wronged and knew it. His point is that anger makes a poor driver: decide what to do once it has passed.",
+              "carry": "When their anger is up, don't add yours."
+            }
+          }
+        },
+        {
+          "id": "relationships-5",
+          "title": "The gentle qualities",
+          "passage_id": "brihadaranyaka-5-2-3-muller",
+          "reflection_prompt": "Which of these qualities comes easily to you, and which would the people around you most like to see more of?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "One syllable, Da, heard three ways: be restrained, give, be merciful.",
+              "explanation": "Gods, men and Asuras (demons) have finished their studies with Prajapati, their father and teacher, and each group asks him for a parting lesson. He gives each the same syllable, Da. The gods hear \"be subdued\", men hear \"give\", and the Asuras hear \"be merciful\", and he tells each of them they have understood.\n\nA common reading is that each group heard what it most needed. Then the thunder repeats the lesson for everyone: Da Da Da. Restraint, giving and mercy are taught together, and most of us need all three at different times."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-16-2",
+                "note": "Krishna's longer list of gentle qualities, from freedom from anger to kindness toward all beings, fills in what restraint, giving and mercy look like day to day."
+              }
+            ],
+            "practice": {
+              "action": "Ask yourself which of the three you most lack with the people around you: holding back, giving, or mercy. Practise that one today, once, on purpose: hold back one sharp remark, give your time without being asked, or let one mistake go without comment.",
+              "where": [
+                "At work: letting a teammate's small slip pass without pointing it out.",
+                "At home: offering help with something before you're asked."
+              ],
+              "misreading": "Restraint here isn't bottling everything up, and giving isn't letting people take whatever they want. The three work together: restraint keeps giving from turning into show, and mercy keeps restraint from turning cold.",
+              "carry": "Hold back, give, be merciful: practise the one you lack."
+            }
+          }
+        },
+        {
+          "id": "relationships-6",
+          "title": "Friend, stranger, rival",
+          "passage_id": "gita-6-9",
+          "reflection_prompt": "Where do you treat people differently depending on whether they are on your side? Name one place.",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Meet friends, strangers and enemies with the same steady mind.",
+              "explanation": "Krishna is describing to Arjuna the person who has mastered themselves. He lists everyone such a person meets: well-wishers and friends, enemies, the indifferent and the impartial, those who hate them, their own family, the good and even the wicked.\n\nWhat marks such a person out is that their mind stays even across that whole list. They don't become someone different depending on whose side a person is on. That doesn't mean everyone is the same to them; it means their fairness and goodwill don't switch off for a rival."
+            },
+            "echoes": [
+              {
+                "passage_id": "mbh-12-81-weapon-not-of-steel",
+                "note": "Bhishma recalls a time when Krishna himself was caught between quarrelling relatives. The sage Narada's advice was a weapon not made of steel: generosity, forgiveness, sincerity, gentleness and soft words. Evenness has a practical side."
+              }
+            ],
+            "practice": {
+              "action": "Think of someone you see as being on the other side: a rival at work, a difficult in-law, someone whose views you dislike. Today, hold them to the same standard you'd use for a friend in one small thing: reply as quickly, credit them as fairly, or speak of them as you would if they were in the room.",
+              "where": [
+                "At work: the colleague competing for the same promotion.",
+                "At home: the family member who always takes the other side."
+              ],
+              "misreading": "An even mind doesn't mean trusting everyone equally or pretending enemies are friends. It means your fairness doesn't depend on whose side they are on.",
+              "carry": "The same fairness for friend, stranger and rival."
+            }
+          }
+        },
+        {
+          "id": "relationships-7",
+          "title": "Easy to be near",
+          "passage_id": "gita-12-15",
+          "reflection_prompt": "What is one way you could be a calmer presence for the people you live or work with?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Be someone the world doesn't shrink from, and who doesn't shrink from the world.",
+              "explanation": "Krishna is describing to Arjuna the kind of devotee who is dear to him, one quality after another. This verse adds a simple one: such a person is easy to be near.\n\nPeople don't flinch around them, and they don't flinch from people. They aren't carried away by excitement, resentment, fear or agitation, so others don't have to brace themselves. This calm isn't coldness; it's what lets others feel safe close by."
+            },
+            "echoes": [
+              {
+                "passage_id": "mbh-3-295-goodness-of-heart",
+                "note": "Savitri, speaking to Death, says why people seek out the good: we trust them more than we trust ourselves, and it is goodness of heart alone that wins the confidence of every creature."
+              }
+            ],
+            "practice": {
+              "action": "Pick the moment of the day when you're hardest to be around: arriving home, the morning rush, the first meeting. Today, take three slow breaths before you walk into it, and make your first words a greeting, not a complaint or an instruction.",
+              "where": [
+                "At work: the first message you send the team in the morning.",
+                "At home: the first minute after you walk through the door."
+              ],
+              "misreading": "Being easy to be near doesn't mean agreeing with everything or never showing feelings. It means people don't have to manage your moods to be around you.",
+              "carry": "Let your first words be a greeting."
+            }
+          }
+        }
       ]
     },
     {
@@ -24,12 +213,174 @@
       "unlock": "open",
       "status": "approved",
       "lessons": [
-        { "id": "leadership-1", "title": "Others do what you do", "passage_id": "gita-3-21", "reflection_prompt": "Someone is watching how you work. What standard are you setting for them without saying a word?" },
-        { "id": "leadership-2", "title": "Holding the world together", "passage_id": "gita-3-20", "reflection_prompt": "Who benefits when you do your work well, beyond yourself? Name them." },
-        { "id": "leadership-3", "title": "Working without clinging", "passage_id": "gita-3-25", "reflection_prompt": "What part of your work would you do differently if you cared less about the credit?" },
-        { "id": "leadership-4", "title": "Don't unsettle, show the way", "passage_id": "gita-3-26", "reflection_prompt": "Is there someone you keep correcting? How could you show them by example instead?" },
-        { "id": "leadership-5", "title": "The leader's nature", "passage_id": "gita-18-43", "reflection_prompt": "Which of these qualities do you lean on, and which one do you avoid when things get hard?" },
-        { "id": "leadership-6", "title": "Reflect, then choose", "passage_id": "gita-18-63", "reflection_prompt": "Krishna gives Arjuna everything and then leaves the choice to him. Where could you give someone the same trust?" }
+        {
+          "id": "leadership-1",
+          "title": "Others do what you do",
+          "passage_id": "gita-3-21",
+          "reflection_prompt": "Which standard did you choose, and where is it hardest for you to keep it?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "People copy what a respected person does, not what they say.",
+              "explanation": "Krishna is speaking to Arjuna, a prince who wants to put down his bow and walk away from a battle he is bound to fight. Krishna reminds him that someone in his position never acts only for himself. Others are watching, and they take their cues from his conduct far more than from his words.\n\nWhatever Arjuna does will quietly become the measure of what is normal for everyone who looks up to him. That is why his choice matters beyond his own life."
+            },
+            "echoes": [
+              {
+                "passage_id": "mbh-12-69-king-makes-the-age",
+                "note": "Bhishma, teaching Yudhishthira how to rule, goes further: a leader doesn't only set an example, they set the tone of the whole era."
+              }
+            ],
+            "practice": {
+              "action": "Pick one standard you expect from others: being on time, owning mistakes, or not speaking badly of people who aren't in the room. Today, meet it yourself first, without mentioning it to anyone.",
+              "where": [
+                "At work, your team copies how you treat deadlines and how you talk about other teams.",
+                "At home, children learn more from how you handle a bad day than from what you tell them."
+              ],
+              "misreading": "This isn't about putting on a good show. It says your real habits teach people whether you mean them to or not. The point is to be the example, not to look like one.",
+              "carry": "Meet the standard you expect from others, before asking it of anyone."
+            }
+          }
+        },
+        {
+          "id": "leadership-2",
+          "title": "Their good before your own",
+          "passage_id": "mbh-12-56-as-a-mother",
+          "reflection_prompt": "Who depends on your work without seeing it, and what changes when you keep them in mind?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Lead the way a mother cares: their good first, your own wants second.",
+              "explanation": "The war is over and Yudhishthira has been made king. Bhishma, his dying elder, is teaching him how to rule, and here he gives one picture for all of it: a king should treat his people the way a mother treats the child she carries.\n\nA mother in that state sets aside even the things she most wants, because the child's good comes first. Bhishma says leading works the same way. It isn't a reward for the leader; it's a care that puts the people who depend on you ahead of your own comfort."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-3-20",
+                "note": "Krishna gives Arjuna the same reason to keep working: King Janaka reached the highest state through his work, not by leaving it, and Arjuna should act too, to hold the world together."
+              }
+            ],
+            "practice": {
+              "action": "Name one person who depends on your work but rarely sees it. Do one part of your work today with them in mind, and do it a little better than it needs to be.",
+              "where": [
+                "At work, it's the colleague who picks up your handover, or the customer you never meet.",
+                "At home, it's the steady things no one thanks you for: the meal on time, the bill paid, the call returned."
+              ],
+              "misreading": "Putting others first doesn't mean carrying everything yourself or never resting. It means doing your own part well, so the people who depend on you are looked after.",
+              "carry": "Do one part of your work with the people who depend on it in mind."
+            }
+          }
+        },
+        {
+          "id": "leadership-3",
+          "title": "Working without clinging",
+          "passage_id": "isha-1-2-muller",
+          "reflection_prompt": "Where do you most need credit for your work, and what would it cost you to let it go?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Hold what you have lightly, and your work won't cling to you.",
+              "explanation": "These are the opening lines of the Isha Upanishad. Everything that moves in the world belongs to the Lord, so hold it lightly: enjoy what you have by loosening your grip on it, and don't covet what belongs to someone else.\n\nThen it turns to work. You may wish to live a hundred years, working the whole time. Work held this way, without grasping, will not cling to you. It won't swell your ego when it goes well, or break you when it goes badly."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-3-25",
+                "note": "Krishna puts it as a comparison: the wise work as hard as those who are attached to their work, but without the attachment, and with the good of others in view."
+              }
+            ],
+            "practice": {
+              "action": "Do one useful thing today that no one will know was you: fix it, finish it, or pass the credit to someone else. Notice how it feels not to be thanked.",
+              "where": [
+                "At work: letting a colleague present the idea you helped shape.",
+                "At home: doing the chore no one will notice, and not mentioning it later."
+              ],
+              "misreading": "Working without clinging isn't working without caring. The Upanishad pictures a full life of work, a hundred years of it. You still care about doing it well; you just stop needing it to prove something about you.",
+              "carry": "Do one useful thing without needing credit for it."
+            }
+          }
+        },
+        {
+          "id": "leadership-4",
+          "title": "Don't unsettle, show the way",
+          "passage_id": "gita-3-26",
+          "reflection_prompt": "Who do you keep correcting, and what do you think they hear when you do?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Don't shake people's footing by lecturing them; show them a better way by how you work.",
+              "explanation": "Krishna is speaking about people who work for rewards. They aren't wrong to work; they just haven't seen another way yet. He tells the wise not to unsettle them by saying their whole approach is mistaken.\n\nInstead, the wise should do their own work steadily and well, so others can see what it looks like, and help others enjoy their work rather than doubt it."
+            },
+            "echoes": [
+              {
+                "passage_id": "mbh-5-34-wordy-arrows",
+                "note": "Vidura, counselling King Dhritarashtra, explains why correcting people with words so often fails: a harsh word goes in deeper than an arrow, and it doesn't come out."
+              }
+            ],
+            "practice": {
+              "action": "Think of someone you keep correcting. Today, say nothing about it. Do the thing well yourself where they can see it, and name one thing they do well, out loud.",
+              "where": [
+                "At work: the new teammate whose way of doing things irritates you.",
+                "At home: a partner, parent or child you've told the same thing many times."
+              ],
+              "misreading": "This isn't a rule to never give feedback, or to let real harm go. It's about the constant small corrections that make people defensive. Showing usually teaches more than telling.",
+              "carry": "Show, don't correct: do it well yourself and name one thing they do well."
+            }
+          }
+        },
+        {
+          "id": "leadership-5",
+          "title": "The leader's nature",
+          "passage_id": "mbh-12-70-virtues-of-a-king",
+          "reflection_prompt": "Which of your strengths sometimes overpowers people, and what would hold it in check?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "A good leader's strengths come in pairs: courage without boasting, power without cruelty.",
+              "explanation": "The great war is over and Yudhishthira must now rule. He asks Bhishma, his dying elder, how a king should conduct himself. Bhishma answers with a long list of virtues, and almost every one is a strength held in check by its opposite.\n\nBe brave, but don't brag. Have power, but no cruelty. Punish only after careful enquiry. Speak of others' merits, never your own. In Bhishma's list a leader isn't the one with the most force, but the one whose force is governed."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-18-43",
+                "note": "The Gita names the strengths traditionally expected of a warrior-ruler: courage, energy, steadiness, skill, generosity. Bhishma's list shows what those strengths need alongside them."
+              }
+            ],
+            "practice": {
+              "action": "Pick one pair from Bhishma's list that you find hard, such as \"brave without brag\" or \"speak of the merits of others but never his own\". Today, practise the second half in one conversation.",
+              "where": [
+                "At work: giving the credit in a meeting, or asking questions before deciding someone got it wrong.",
+                "At home: staying firm about something without raising your voice."
+              ],
+              "misreading": "This isn't a call to be soft or to avoid conflict. Bhishma wants a ruler who is brave and firm. The restraint is what makes that strength trustworthy.",
+              "carry": "Pair one strength with its restraint in one conversation today."
+            }
+          }
+        },
+        {
+          "id": "leadership-6",
+          "title": "Reflect, then choose",
+          "passage_id": "katha-1-2-1-muller",
+          "reflection_prompt": "Which decision are you putting off because the right choice is the less pleasant one?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Every choice offers the good and the pleasant. The wise look at both, then choose the good.",
+              "explanation": "Young Nachiketas has asked Death what happens after we die. Death tries to put him off with wealth, long life and every pleasure, and Nachiketas turns them all down. Death, pleased, tells him why that refusal matters.\n\nThe good and the pleasant come to everyone, often in the same moment. The pleasant is easy and wins quickly; the good serves you over time. The fool takes the pleasant without looking. The wise walk around both, see them clearly, and choose the good. For anyone who leads, this is most of the job: the right call is often not the popular one."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-18-63",
+                "note": "At the end of the Gita, Krishna gives Arjuna the same freedom: he has shared everything he knows, and now asks Arjuna to reflect on it fully and choose for himself. Choosing the good has to be your own choice."
+              }
+            ],
+            "practice": {
+              "action": "Before one decision today, say both options plainly to yourself: \"The pleasant choice is… The good choice is…\" Then take the good one, even if it costs you some comfort or popularity.",
+              "where": [
+                "At work: giving honest feedback instead of the easy praise, or saying no to a request you can't do well.",
+                "At home: having the conversation you've been avoiding instead of keeping the peace for one more day."
+              ],
+              "misreading": "The pleasant isn't bad, and this isn't a call to make life hard for yourself. Often the good and the pleasant are the same. The teaching is about the moments they split: look before you choose, instead of taking the easy one by habit.",
+              "carry": "Name the pleasant choice and the good one, then choose the good."
+            }
+          }
+        }
       ]
     },
     {
@@ -39,12 +390,174 @@
       "unlock": "open",
       "status": "approved",
       "lessons": [
-        { "id": "money-1", "title": "Receiving and giving back", "passage_id": "gita-3-12", "reflection_prompt": "What have you received this month that you haven't given anything back for?" },
-        { "id": "money-2", "title": "The next thing, and the next", "passage_id": "gita-16-13", "reflection_prompt": "What is the 'next thing' you are sure will finally be enough? What happened the last time you got one?" },
-        { "id": "money-3", "title": "When wanting bends the means", "passage_id": "gita-16-12", "reflection_prompt": "Is there anywhere you are tempted to cut a corner for money? What would it cost you that isn't money?" },
-        { "id": "money-4", "title": "Full like the ocean", "passage_id": "gita-2-70", "reflection_prompt": "Which desire keeps flowing in and stirring you up? What would it be like to let it come without chasing it?" },
-        { "id": "money-5", "title": "A gift given rightly", "passage_id": "gita-17-20", "reflection_prompt": "Think of the last thing you gave. Did you expect anything back? What would giving without expecting look like?" },
-        { "id": "money-6", "title": "Content with what comes", "passage_id": "gita-12-19", "reflection_prompt": "What do you already have that you would miss most if it were gone?" }
+        {
+          "id": "money-1",
+          "title": "Receiving and giving back",
+          "passage_id": "gita-3-12",
+          "reflection_prompt": "What have you received this month that you haven't given anything back for?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Everything you have came partly from others. Taking it all without giving back is a kind of theft.",
+              "explanation": "Krishna is explaining to Arjuna why work done as an offering matters. The world runs on exchange: people offer, the gods provide, and the good things of life come back to us. Whoever enjoys those gifts without offering anything in return, he says, is nothing but a thief.\n\nThe word is strong on purpose. Most of what keeps you going, from your food to your skills to your safety, came through other people's effort. Using it only for yourself quietly takes from the circle that gave it to you. Giving back keeps that circle whole."
+            },
+            "echoes": [
+              {
+                "passage_id": "mbh-12-293-debts-of-birth",
+                "note": "The sage Parasara, teaching King Janaka, puts it as a debt everyone is born with: to the gods, to guests, to those who serve us, to our ancestors (the Pitris), and to ourselves. The debt to other people is repaid simply by doing them good."
+              }
+            ],
+            "practice": {
+              "action": "Write down three things you received this month that you didn't pay for: help, a meal, a lesson, a favour. Pick one and give something back today, even if it's small and the person never asked.",
+              "where": [
+                "At work: thanking the person whose work made yours easier, by name, or doing them a favour in return.",
+                "At home: taking on a task someone usually does for you without being asked."
+              ],
+              "misreading": "This isn't about keeping score or paying back every favour exactly. It's about not getting used to taking. The point is that receiving should move you to give, not leave you feeling guilty.",
+              "carry": "For one thing you received, give one thing back today."
+            }
+          }
+        },
+        {
+          "id": "money-2",
+          "title": "The next thing, and the next",
+          "passage_id": "mbh-1-75-fire-and-butter",
+          "reflection_prompt": "What is the 'next thing' you are sure will finally be enough? What happened the last time you got one?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Getting what you want doesn't put wanting out. It feeds it, like butter poured on a fire.",
+              "explanation": "King Yayati took on his son Puru's youth so he could keep enjoying life, and he enjoyed it for a thousand years. Even after all that, he found his appetites were still not satisfied. He remembered an old teaching, and saw that it was true.\n\nWanting is not like hunger, which a meal ends. Each thing you get gives the wanting more fuel. Even the whole earth, with all its wealth, would not be enough. Yayati gave his son's youth back and set his mind at rest. The way out was to stop feeding the fire, not to find the one thing that would finally put it out."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-16-13",
+                "note": "Krishna gives the same loop in the words of a restless person: \"This I have gained today; this wish I will fulfil next.\" The next thing is always waiting behind the last."
+              }
+            ],
+            "practice": {
+              "action": "Think of the last thing you bought or got that you were sure you needed. Ask honestly: how long did the good feeling last, and what did you start wanting next? Then, for one thing you want today, wait a week before getting it.",
+              "where": [
+                "At work: the raise, title or gadget you were sure would settle things, and what you started wanting after it.",
+                "At home: the online cart, the upgrade, the thing you've been scrolling past every night."
+              ],
+              "misreading": "This isn't saying you should never want or buy anything. Yayati enjoyed his life. The teaching is about expecting more to bring an end to wanting. It won't, so stop waiting for the thing that will.",
+              "carry": "More feeds the fire; notice it before you add the next thing."
+            }
+          }
+        },
+        {
+          "id": "money-3",
+          "title": "When wanting bends the means",
+          "passage_id": "mbh-12-293-true-wealth",
+          "reflection_prompt": "Is there anywhere you are tempted to cut a corner for money? What would it cost you that isn't money?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Only money earned honestly is real wealth. Never trade your conduct for it.",
+              "explanation": "Bhishma is teaching Yudhishthira what does real good in life, and he retells advice the sage Parasara once gave to King Janaka. Parasara speaks plainly about money: don't earn it in ways that harm others.\n\nHe draws a line between two kinds of wealth. What you earn by right means is true wealth. What you earn by wrong means he simply curses: \"Fie on that wealth.\" Doing right lasts; money comes and goes. So right conduct should never be dropped because you want more."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-16-12",
+                "note": "Krishna shows how the bending happens: people tied by \"hundreds of cords of expectation\" end up piling up wealth by unjust means. The wanting comes first; the corner-cutting follows."
+              }
+            ],
+            "practice": {
+              "action": "Look at one place money touches your day: a bill, an expense claim, a sale, a deal. Ask, \"Is anyone harmed or misled by how I'm doing this?\" If the honest answer is yes, fix it today, even if it costs you something.",
+              "where": [
+                "At work: the expense you were going to round up, or the product flaw you were going to leave out of the pitch.",
+                "At home: the money you borrowed and haven't mentioned, or the extra change you were handed by mistake."
+              ],
+              "misreading": "This isn't saying money is dirty or that earning well is suspect. Parasara calls honestly earned money true wealth. The point is the means: how you earn it decides whether it is worth having.",
+              "carry": "Earn it in a way you wouldn't need to hide."
+            }
+          }
+        },
+        {
+          "id": "money-4",
+          "title": "Full like the ocean",
+          "passage_id": "gita-2-70",
+          "reflection_prompt": "Which desire keeps flowing in and stirring you up? What would it be like to let it come without chasing it?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Desires will keep flowing in. Peace comes from staying deep and still, not from chasing each one.",
+              "explanation": "Arjuna has asked Krishna what a person of steady mind is like. Krishna answers with a picture: the ocean. Rivers pour into it all the time, and it is always being filled, yet in its depths it doesn't move.\n\nA steady person is like that. Wants still arrive: a better phone, a bigger house, what a friend just bought. They come in, but they don't stir the depths. Peace belongs to the one who can let desires arrive, not to the one who runs after each of them."
+            },
+            "echoes": [
+              {
+                "passage_id": "katha-1-1-26-muller",
+                "note": "Young Nachiketas is offered horses, wealth, long life and every pleasure by Death himself, and turns them down. His reason is the ocean's calm put into words: these things don't last, and no one is made happy by wealth."
+              }
+            ],
+            "practice": {
+              "action": "The next time you feel the pull to buy something today, don't act on it and don't fight it. Name it to yourself (\"I want that\"), wait ten minutes, and notice that the wanting passes through you.",
+              "where": [
+                "At work: the urge to match a colleague's car, holiday or lifestyle after hearing about it.",
+                "At home: the late-night shopping app, the advert that lands just as you feel low."
+              ],
+              "misreading": "The ocean isn't empty of rivers. This isn't about killing every desire or pretending you don't want things. Wants will come. The teaching is about not being thrown around by each one.",
+              "carry": "Let the wanting come in; don't chase it out the door."
+            }
+          }
+        },
+        {
+          "id": "money-5",
+          "title": "A gift given rightly",
+          "passage_id": "taittiriya-1-11-3-muller",
+          "reflection_prompt": "Think of the last thing you gave. How did you give it? What would giving with joy, modesty and kindness look like?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "How you give matters as much as what you give: with faith, joy, modesty and kindness.",
+              "explanation": "These lines come from the teacher's instructions to his pupil after teaching him the Veda: say what is true, do your duty, honour your mother, father, teacher and guest as gods. Then he tells the pupil how to give.\n\nGive with faith, not without it. Give with joy, not grudgingly. Give with modesty, without making a show of it. Give with fear, meaning care: aware of what giving asks of you. And give with kindness. The same gift, handed over with contempt, is not the same gift."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-17-20",
+                "note": "Krishna adds the other half: the purest gift is given simply because giving is right, at the right time and place, to someone who can't pay you back."
+              }
+            ],
+            "practice": {
+              "action": "Give one thing today, money, time or help, to someone who can't return it. Give it quietly, with a kind word, and don't mention it afterwards to anyone.",
+              "where": [
+                "At work: helping the new or junior person with something that won't show up as yours.",
+                "At home: giving time to an older relative, or giving to someone in need without telling the family."
+              ],
+              "misreading": "\"With fear\" here doesn't mean giving out of anxiety or guilt. Read alongside modesty, it means giving with care and humility, not as a show. And the amount isn't the point; a small gift given this way counts.",
+              "carry": "Give one thing quietly, kindly, and let it go."
+            }
+          }
+        },
+        {
+          "id": "money-6",
+          "title": "Content with what comes",
+          "passage_id": "mbh-3-311-truly-happy",
+          "reflection_prompt": "What do you already have that you would miss most if it were gone?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "A plain meal at home, with no debts hanging over you, is real happiness.",
+              "explanation": "Yudhishthira and his brothers are in exile in the forest. At a lake, a Yaksha, a powerful spirit who claims the water, has struck down his brothers for drinking without answering its questions. Yudhishthira agrees to answer, and one question is: who is truly happy?\n\nHis answer is very simple. The happy person cooks a plain meal of vegetables in his own home, even late in the day, owes nothing to anyone, and doesn't have to leave home to chase a living. Happiness isn't in having a lot. It's in being free of debt and at peace with enough."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-12-19",
+                "note": "Krishna names the same quality as one of the marks of the person dear to him: \"content with whatever comes,\" steady whether praised or blamed."
+              }
+            ],
+            "practice": {
+              "action": "Tonight, at one ordinary meal, put your phone away and notice what is already enough: the food, the roof, the people at the table. Before you finish, name three things you have that you would miss if they were gone.",
+              "where": [
+                "At work: noticing the parts of your job you'd miss, before you start comparing it to someone else's.",
+                "At home: one simple meal eaten slowly, without wishing it were something else."
+              ],
+              "misreading": "This isn't saying you should stay poor or never try to improve your life. Notice what Yudhishthira names: no debt. Contentment isn't giving up; it's not letting wanting push you into owing more than you can bear.",
+              "carry": "Notice what is already enough before you reach for more."
+            }
+          }
+        }
       ]
     },
     {
@@ -54,13 +567,202 @@
       "unlock": "open",
       "status": "approved",
       "lessons": [
-        { "id": "food-1", "title": "Neither too much nor too little", "passage_id": "gita-6-16", "reflection_prompt": "Where are you out of balance right now: eating, sleep, or rest? Pick one." },
-        { "id": "food-2", "title": "Balance ends sorrow", "passage_id": "gita-6-17", "reflection_prompt": "What is one small change to your daily rhythm that would bring more balance this week?" },
-        { "id": "food-3", "title": "Food that brings life", "passage_id": "gita-17-8", "reflection_prompt": "Which meal of your day leaves you feeling light and clear? What is in it?" },
-        { "id": "food-4", "title": "Food that burns", "passage_id": "gita-17-9", "reflection_prompt": "What do you reach for when you are stressed? How do you feel an hour later?" },
-        { "id": "food-5", "title": "Food that dulls", "passage_id": "gita-17-10", "reflection_prompt": "When do you eat without noticing what or how much? What is going on at those times?" },
-        { "id": "food-6", "title": "Cooking for others", "passage_id": "gita-3-13", "reflection_prompt": "Who could you share a meal with, or cook for, this week?" },
-        { "id": "food-7", "title": "The meal as an offering", "passage_id": "gita-4-24", "reflection_prompt": "Before your next meal, pause for one breath. What would you like to offer thanks for?" }
+        {
+          "id": "food-1",
+          "title": "Neither too much nor too little",
+          "passage_id": "mbh-12-269-not-too-much",
+          "reflection_prompt": "Where are you out of balance right now: eating, sleep, or rest? Pick one.",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Don't go without food, and don't eat too much. Eat what is enough, and keep good company.",
+              "explanation": "In a long debate about how to live well, the sage Kapila names four \"doors\" a person has to look after: the hands and feet, speech, the stomach, and sexual desire. For the stomach his advice is short: don't go without food entirely, and don't eat too much.\n\nHe sets two more things beside it: let go of greed, and stay close to good people. This isn't a set of food rules. How you eat belongs with the rest of how you live: steady, not grasping, and in good company."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-6-16",
+                "note": "Krishna tells Arjuna the same about meditation: it doesn't come to someone who eats far too much or not at all, or who sleeps far too much or too little."
+              }
+            ],
+            "practice": {
+              "action": "Don't skip a meal today, and don't eat past full. At one meal, sit down, put the screen away, and notice the moment you've had enough.",
+              "where": [
+                "At work: taking a real lunch break instead of skipping lunch, or grazing at your desk all afternoon.",
+                "At home: serving yourself a normal plate and going back for more if you're still hungry, rather than eating straight from the packet."
+              ],
+              "misreading": "This isn't a call to eat less or to count anything. Kapila warns against going without just as plainly as against eating too much. Balance means enough: not punishing your body, and not overloading it.",
+              "carry": "Not too much, not too little: eat until you've had enough."
+            }
+          }
+        },
+        {
+          "id": "food-2",
+          "title": "Hardship isn't holiness",
+          "passage_id": "mbh-12-221-fasting-not-penance",
+          "reflection_prompt": "Where do you treat going without, whether food, sleep or rest, as proof that you're trying hard enough?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Going without isn't proof of goodness. Bhishma says the wise don't count fasting as the real discipline.",
+              "explanation": "Yudhishthira asks Bhishma, his dying elder, a direct question: people say fasting is a spiritual discipline, but is it really? Bhishma answers that people do treat fasts of days, fortnights or months as penance, but good people don't see it that way. Going without food, he says, actually gets in the way of knowing yourself.\n\nWhat he counts as the higher discipline is humility and consideration for all living beings. Real discipline isn't measured by how much you deny yourself. It shows in how you treat the life around you."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-6-17",
+                "note": "Krishna gives the other half: it's balance in eating and rest, in work, and in sleep and waking, not hardship, that brings an end to sorrow."
+              }
+            ],
+            "practice": {
+              "action": "Notice one way you treat going without as a sign of being good or busy: skipping lunch, working through tiredness, staying up too late. Today, choose the ordinary care instead: take the meal, take the break, go to bed on time.",
+              "where": [
+                "At work: eating lunch away from your desk on a busy day, instead of wearing the skipped meal as a badge.",
+                "At home: going to bed at a sensible hour instead of staying up to prove you got everything done."
+              ],
+              "misreading": "This isn't a judgement on fasts people keep with their family or tradition. Bhishma is correcting the idea that hardship by itself makes you good. The discipline that matters shows in how you treat others, not in how much you deny yourself.",
+              "carry": "Going without isn't goodness; balance and kindness are."
+            }
+          }
+        },
+        {
+          "id": "food-3",
+          "title": "Food that brings life",
+          "passage_id": "gita-17-8",
+          "reflection_prompt": "Which meal of your day leaves you feeling light and clear? What is in it?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Some food leaves you more alive: stronger, clearer, happier. The Gita calls it the food of a clear, balanced nature.",
+              "explanation": "Krishna is telling Arjuna that a person's nature comes in three kinds, clear, restless and dull (in Sanskrit sattvic, rajasic and tamasic), and that even the food each of us prefers falls into the same three. This verse describes the first: the food dear to a clear, balanced nature.\n\nNotice how he describes it: not by a list of ingredients, but by what it does. It adds to life, strength, health, happiness and contentment, and it is tasty and satisfying. Good food here isn't joyless food. It's food that leaves you better than it found you."
+            },
+            "echoes": [
+              {
+                "passage_id": "taittiriya-3-2-muller",
+                "note": "When young Bhrigu asks his father Varuna to teach him what is ultimate, his first insight is food: from food beings are born, and by food they live. Food isn't a side matter; it's what life is made of."
+              }
+            ],
+            "practice": {
+              "action": "After one meal today, take a minute and notice how you feel: your energy, your mood, how clear your head is. Don't judge the food. Just notice what it gave you.",
+              "where": [
+                "At work: noticing how you feel mid-afternoon after different kinds of lunch.",
+                "At home: asking the family which meals leave everyone in a good mood, and cooking one of them this week."
+              ],
+              "misreading": "This isn't a list of good and bad foods, or a reason to eat bland meals. Krishna says this food is tasty and pleasing to the heart. The test is how a meal leaves you, not how strict it is.",
+              "carry": "Notice what a meal gives you, not only how it tastes."
+            }
+          }
+        },
+        {
+          "id": "food-4",
+          "title": "Food that burns",
+          "passage_id": "gita-17-9",
+          "reflection_prompt": "What do you reach for when you are stressed? How do you feel an hour later?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Food at the extremes, too sharp, too hot, too much of everything, suits a restless mind and brings pain and unease.",
+              "explanation": "Krishna continues his three kinds of food. This verse describes the food liked by a restless, driven nature (rajasic): very bitter, sour, salty, hot, sharp, dry or burning. He says it brings pain, sorrow and disease.\n\nThe point isn't that spice is wrong. It's that a restless mind reaches for extremes, and extremes feed the restlessness. What we crave when we're wound up often keeps us wound up."
+            },
+            "echoes": [
+              {
+                "passage_id": "chandogya-6-6-1-muller",
+                "note": "Uddalaka teaches his son Svetaketu that the finest part of what we eat rises up and becomes mind, the way butter rises from churned curds. What you eat doesn't stay in the body; it shows up in how you think and feel."
+              }
+            ],
+            "practice": {
+              "action": "The next time you're stressed and reach for something to eat, stop for three slow breaths first. Then, if you still want it, eat it sitting down and taste it.",
+              "where": [
+                "At work: the snack or the extra coffee in a tense afternoon.",
+                "At home: what you eat standing at the fridge after a hard day."
+              ],
+              "misreading": "This isn't saying spicy or salty food is bad, or that you should cut anything out. Krishna is describing a pattern: when we're restless we reach for extremes, and they keep us restless. The practice is to notice the reach, not to forbid the food.",
+              "carry": "When you're wound up, breathe before you reach."
+            }
+          }
+        },
+        {
+          "id": "food-5",
+          "title": "Food that dulls",
+          "passage_id": "gita-17-10",
+          "reflection_prompt": "When do you eat without noticing what or how much? What is going on at those times?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Stale, careless food belongs to a dull, heavy nature. It's about how food is treated, not only what it is.",
+              "explanation": "The last of the three kinds: the food dear to a dull, heavy nature (tamasic). Krishna describes it as stale, tasteless, gone off, left overnight, left over from others, or impure.\n\nWhat ties the list together is neglect. This is food nobody cared about: not made with attention, not fresh, eaten without noticing. Food treated that carelessly tends to leave us heavy and dull."
+            },
+            "echoes": [
+              {
+                "passage_id": "mbh-5-91-food-given-in-love",
+                "note": "Krishna, sent as an envoy to the Kaurava court, refuses Duryodhana's feast and says he will eat only the food Vidura gives him. Food offered without love isn't worth eating: what makes a meal heavy can be the spirit it's served in."
+              }
+            ],
+            "practice": {
+              "action": "Eat one meal today with nothing else going on: no screen, no work, no scrolling. Notice the taste, the smell, and when you've had enough.",
+              "where": [
+                "At work: one lunch away from your inbox.",
+                "At home: one dinner with the TV off, talking or simply eating together."
+              ],
+              "misreading": "This isn't a rule against eating yesterday's dinner, or a judgement on anyone who can't always cook fresh. The verse points at carelessness: food no one paid attention to, eaten without noticing. Attention is what you can bring to any meal.",
+              "carry": "Eat one meal today with nothing else going on."
+            }
+          }
+        },
+        {
+          "id": "food-6",
+          "title": "Cooking for others",
+          "passage_id": "taittiriya-3-10-1-muller",
+          "reflection_prompt": "Who could you share a meal with, or cook for, this week?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Never turn away someone who comes to your door. Keep enough food to share, and give it generously.",
+              "explanation": "In the Taittiriya Upanishad, young Bhrigu learns step by step from his father what is ultimate, and his first insight is that all beings live by food. A few plain rules follow, and this one is about the guest: never turn away anyone who comes to your house. So keep food in the house, so that people can say, 'There is food ready for him.'\n\nThen comes a simple observation: as you give food, so it comes back to you. Give amply and it comes back amply; give meanly and it comes back meanly. Sharing food isn't a loss. It's how a household stays full."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-3-13",
+                "note": "Krishna puts it more sharply: those who eat what remains after offering are freed from wrong, but those who cook only for themselves eat sin itself."
+              }
+            ],
+            "practice": {
+              "action": "Make a little extra today and share it: with a colleague, a neighbour, or someone who would otherwise eat alone.",
+              "where": [
+                "At work: bringing something to share, or asking the new person to lunch.",
+                "At home: setting a place for whoever turns up, or taking a portion to a neighbour."
+              ],
+              "misreading": "This isn't about lavish hosting or spending beyond your means. The Upanishad's measure is simple: a meal ready for whoever comes. A shared bowl of rice counts as much as a feast.",
+              "carry": "Make a little extra, and share it."
+            }
+          }
+        },
+        {
+          "id": "food-7",
+          "title": "The meal as an offering",
+          "passage_id": "chandogya-5-19-1-muller",
+          "reflection_prompt": "Before your next meal, pause for one breath. What would you like to offer thanks for?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Every meal is an offering. The first mouthful feeds the life in you, and all beings gather round that offering.",
+              "explanation": "In the Chandogya Upanishad, King Asvapati Kaikeya is teaching five learned householders about the Self present in every being. Then he turns to the plainest thing they do every day: eating. The first food a person takes, he says, stands in the place of the fire offering, and is offered to the breath of life within.\n\nThe daily fire offering (the Agnihotra) was at the heart of a household's worship. Here the meal itself becomes that offering, and a verse he quotes pictures all beings sitting round it like hungry children round their mother. A meal isn't only fuel. Eaten with awareness, it's an act of worship that ties you to everything that lives."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-4-24",
+                "note": "Krishna takes it all the way: the offering, the one who offers and the fire are all one sacred reality. Seen this way, every act, eating included, is holy."
+              }
+            ],
+            "practice": {
+              "action": "Before your next meal, pause for one breath. Think of one person or thing that brought this food to you, the farmer, the cook, the rain, and give thanks, silently or aloud.",
+              "where": [
+                "At work: one breath of thanks before you open your lunch, even at your desk.",
+                "At home: a moment before the family eats, where each person names one thing they're grateful for."
+              ],
+              "misreading": "This doesn't need a ritual or special words, and it has nothing to do with eating more or less. The Upanishad makes the ordinary meal the offering. One moment of attention and thanks is enough.",
+              "carry": "Pause for one breath of thanks before you eat."
+            }
+          }
+        }
       ]
     },
     {
@@ -70,12 +772,174 @@
       "unlock": "vow",
       "status": "approved",
       "lessons": [
-        { "id": "the-steady-mind-1", "title": "Content in the self", "passage_id": "gita-2-55", "reflection_prompt": "When did you last feel content without needing anything to change? What was happening?" },
-        { "id": "the-steady-mind-2", "title": "Not shaken by sorrow", "passage_id": "gita-2-56", "reflection_prompt": "What shakes you most easily? What would 'not shaken' look like there, in practice?" },
-        { "id": "the-steady-mind-3", "title": "Good fortune, bad fortune", "passage_id": "gita-2-57", "reflection_prompt": "Recall one recent piece of good news and one bad. How long did each move you?" },
-        { "id": "the-steady-mind-4", "title": "Like a tortoise", "passage_id": "gita-2-58", "reflection_prompt": "Which sense pulls you away most often (a screen, a sound, a taste)? When could you draw it in today?" },
-        { "id": "the-steady-mind-5", "title": "Among things, yet free", "passage_id": "gita-2-64", "reflection_prompt": "What is one thing you like or dislike so strongly that it decides for you? How could you meet it more freely?" },
-        { "id": "the-steady-mind-6", "title": "Without 'mine'", "passage_id": "gita-2-71", "reflection_prompt": "What do you hold onto as 'mine' that would feel lighter held loosely?" }
+        {
+          "id": "the-steady-mind-1",
+          "title": "Content in the self",
+          "passage_id": "mbh-12-21-contentment",
+          "reflection_prompt": "When did you last feel content without needing anything to change? What was happening?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Nothing you can get is higher than being content with what is here.",
+              "explanation": "The great war is over, and Yudhishthira is so full of grief that he wants to turn away from the throne he has won. The sages around him try to steady him. One of them, Devasthana, recalls what Brihaspati, the teacher of the gods, once told Indra, their king.\n\nContentment, Brihaspati says, is the highest heaven; there is nothing above it. It isn't a prize at the end of getting what you want. It shows itself when you stop being pushed around by wanting and not-wanting, and when no one has reason to fear you, and you fear no one."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-2-55",
+                "note": "Krishna gives Arjuna the same mark of steady wisdom: when every desire that rises in the mind is let go, a person is content in the self, by the self alone."
+              }
+            ],
+            "practice": {
+              "action": "Today, when you catch yourself thinking \"I'll be happy once…\", stop and finish a different sentence instead: \"Right now, I already have…\" Name three plain things, and stay with them for one breath each.",
+              "where": [
+                "At work: before you reach for the next goal, take a moment to notice the task you just finished.",
+                "At home: at one meal, eat without your phone, and notice what is already on the table and who is around it."
+              ],
+              "misreading": "Contentment isn't giving up on improving your life, or pretending things are fine when they aren't. You can still work for change. It means your peace doesn't wait for the change to arrive.",
+              "carry": "Before \"I'll be happy once…\", name what you already have."
+            }
+          }
+        },
+        {
+          "id": "the-steady-mind-2",
+          "title": "Not shaken by sorrow",
+          "passage_id": "gita-2-56",
+          "reflection_prompt": "What shakes you most easily? What would 'not shaken' look like there, in practice?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "The steady person still meets sorrow, but sorrow doesn't knock them over.",
+              "explanation": "Arjuna has asked Krishna what a person of steady wisdom is like: how they speak, sit and move. Krishna answers with a series of portraits, and this is the second. Such a person's mind isn't shaken when sorrow comes, isn't hungry for pleasures, and is free of clinging, fear and anger.\n\nNotice what it doesn't say. It doesn't say sorrow never comes to them. It says their mind isn't overturned by it. Fear, anger and craving are what usually turn a hard moment into a lasting storm, and the steady person has let go of those."
+            },
+            "echoes": [
+              {
+                "passage_id": "mundaka-3-1-1-muller",
+                "note": "The Upanishad pictures two birds on one tree: one eats and grieves, the other watches in peace. Grief passes when the troubled one sees the calm one, as if you had a steadier self already sitting beside you."
+              }
+            ],
+            "practice": {
+              "action": "The next time something upsets you today, don't push it away. Say to yourself, plainly, what you feel (\"I'm hurt\", \"I'm afraid\"), then wait ten slow breaths before you reply or decide anything.",
+              "where": [
+                "At work: when a sharp email or bad news lands, name the feeling and wait before you answer.",
+                "At home: when an argument starts to rise, say \"give me a minute\" and take those ten breaths."
+              ],
+              "misreading": "Steadiness isn't numbness, and it isn't hiding your feelings. The steady person still feels sorrow. What changes is that fear and anger stop deciding for them in that moment.",
+              "carry": "Name the feeling, take ten breaths, then act."
+            }
+          }
+        },
+        {
+          "id": "the-steady-mind-3",
+          "title": "Good fortune, bad fortune",
+          "passage_id": "mbh-12-25-in-their-turn",
+          "reflection_prompt": "Recall one recent piece of good news and one bad. How long did each move you?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Joy and sorrow take turns with everyone. Don't let either carry you away.",
+              "explanation": "After the war, Yudhishthira tells the sage Vyasa that his kingdom gives him no joy and that grief is eating at his heart. Vyasa answers him partly with the words of an old king, Senajit, who had also known grief.\n\nHappiness follows sorrow and sorrow follows happiness; no one has only one of them for long. Gain and loss, good times and bad, come to everyone in turn. Since both will pass, the wise person neither gets carried away by the good days nor crushed by the bad ones."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-2-57",
+                "note": "Krishna says the same of the person of steady wisdom: they neither rejoice too much at good fortune nor resent misfortune, because they aren't clinging to either."
+              }
+            ],
+            "practice": {
+              "action": "Tonight, write down one good thing and one hard thing from today. Next to each, write: \"This too will turn.\" Read the two lines together before you sleep.",
+              "where": [
+                "At work: after a win or a setback, wait a day before you tell yourself what it means for your future.",
+                "At home: when a good week makes you feel invincible, or a bad one makes you feel lost, remember the other kind is coming too."
+              ],
+              "misreading": "This doesn't mean you shouldn't enjoy good news or mourn a loss. Feel both. The point is not to stake your whole sense of yourself on either one, because both will change.",
+              "carry": "Good or hard, this too will turn."
+            }
+          }
+        },
+        {
+          "id": "the-steady-mind-4",
+          "title": "Holding the reins",
+          "passage_id": "katha-1-3-3-muller",
+          "reflection_prompt": "Which sense pulls you away most often (a screen, a sound, a taste)? When could you hold the reins today?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Your senses are horses. Your mind is the reins. Understanding has to hold them.",
+              "explanation": "Young Nachiketas has asked Death what lies beyond dying, and Death is teaching him. Here he gives one of the most famous pictures in the Upanishads: you sit in the chariot of your body. Your understanding is the driver, your mind is the reins, your senses are the horses, and the things of the world are the roads they run along.\n\nWhen the reins are slack, the horses bolt wherever they like. When understanding holds the reins firmly, the same horses are a pleasure to drive. The senses aren't the enemy; they're strength that needs a steady hand."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-2-58",
+                "note": "Krishna gives a different animal for the same skill: a tortoise that can draw in its limbs. Steadiness means being able to pull the senses back when you choose."
+              }
+            ],
+            "practice": {
+              "action": "Pick the one pull that runs away with you most often, like checking your phone. Today, each time you feel it, pause and ask, \"Who's driving?\" Then decide on purpose whether to go.",
+              "where": [
+                "At work: the urge to open a new tab or check messages in the middle of a task.",
+                "At home: the snack, the show or the scroll you reach for without deciding to."
+              ],
+              "misreading": "Holding the reins isn't starving the horses. The Upanishad wants them strong and running well. You don't have to cut out every pleasure; you just need to be the one choosing where to go.",
+              "carry": "When the pull comes, ask: who's driving?"
+            }
+          }
+        },
+        {
+          "id": "the-steady-mind-5",
+          "title": "Among things, yet free",
+          "passage_id": "gita-2-64",
+          "reflection_prompt": "What is one thing you like or dislike so strongly that it decides for you? How could you meet it more freely?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "You don't have to run from the world to be free of it.",
+              "explanation": "Krishna has just told Arjuna how dwelling on things leads to craving, then anger, then confusion. Here he shows the way out. It isn't to flee. A person who governs themselves still moves among all the same things, but without being yanked toward what they like or away from what they dislike.\n\nThat person, Krishna says, comes to serenity. Freedom isn't the absence of things. It's meeting them without being ruled by them."
+            },
+            "echoes": [
+              {
+                "passage_id": "mbh-3-2-in-contact-with-the-world",
+                "note": "As Yudhishthira heads into exile, the sage Saunaka tells him the same: walking away from your possessions isn't true renunciation. Seeing clearly while you live among them is."
+              }
+            ],
+            "practice": {
+              "action": "Choose one thing you strongly like or strongly avoid. Meet it once today on purpose, and notice the pull without obeying it: have one bite instead of the plate, or have the conversation you'd normally dodge.",
+              "where": [
+                "At work: sit through the meeting you dislike and listen fully, without rehearsing complaints.",
+                "At home: enjoy the thing you love, but stop at a point you choose, not when it runs out."
+              ],
+              "misreading": "This isn't a call to like everything equally or stop having preferences. You'll still have tastes. The difference is that they inform you instead of deciding for you.",
+              "carry": "Feel the pull, then choose."
+            }
+          }
+        },
+        {
+          "id": "the-steady-mind-6",
+          "title": "Without 'mine'",
+          "passage_id": "mbh-12-276-nothing-of-mine",
+          "reflection_prompt": "What do you hold onto as 'mine' that would feel lighter held loosely?",
+          "content": {
+            "status": "draft",
+            "meaning": {
+              "summary": "Hold what you have lightly, and losing it can't burn you.",
+              "explanation": "Yudhishthira asks Bhishma how to get rid of the thirst for wealth, the thirst he blames for the killing of their own kin. Bhishma answers with the words of King Janaka of Mithila, who ruled a kingdom yet held none of it as his.\n\nJanaka says he has nothing, yet lives in great happiness: if his whole city burned, nothing of his would burn. Then he adds a warning. Like a cow's horns growing as the cow grows, the thirst for more grows with everything you get. It isn't owning things that binds you; it's the grip of \"mine\"."
+            },
+            "echoes": [
+              {
+                "passage_id": "gita-2-71",
+                "note": "Krishna ends his portrait of the steady person with the same freedom: they move through life without craving, without the sense of 'mine', without ego, and they find peace."
+              }
+            ],
+            "practice": {
+              "action": "Pick one thing you call \"mine\": a possession, a role, or even your way of doing something. Today, lend it, share it or let someone else do it their way, and notice what you feel.",
+              "where": [
+                "At work: let a colleague take over a task you've always guarded as yours.",
+                "At home: lend the thing you'd rather not lend, or let someone else arrange the room their way."
+              ],
+              "misreading": "Janaka still ruled his kingdom and looked after it. Letting go of \"mine\" doesn't mean giving everything away or being careless with what you have. It means you take care of it without your peace depending on it.",
+              "carry": "Look after it well, and hold it loosely."
+            }
+          }
+        }
       ]
     }
   ]

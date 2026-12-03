@@ -31,7 +31,7 @@ describe('Gurukul explanation route (generated once, cached on the server)', () 
 
   it('returns the cached explanation without calling Claude', async () => {
     const generate = jest.fn();
-    const response = await handleGurukulExplanationRequest('gita-17-15', { generate, client: fakeClient(EXPLANATION).client });
+    const response = await handleGurukulExplanationRequest('gita-6-32', { generate, client: fakeClient(EXPLANATION).client });
     expect(response.status).toBe(200);
     await expect(response.json()).resolves.toEqual({ explanation: EXPLANATION, source: 'database' });
     expect(generate).not.toHaveBeenCalled();
@@ -40,28 +40,28 @@ describe('Gurukul explanation route (generated once, cached on the server)', () 
   it('generates once, stores it, and serves the stored copy afterwards', async () => {
     const generate = jest.fn().mockResolvedValue(JSON.stringify(EXPLANATION));
     const fake = fakeClient(undefined);
-    const first = await handleGurukulExplanationRequest('gita-17-15', { generate, client: fake.client });
+    const first = await handleGurukulExplanationRequest('gita-6-32', { generate, client: fake.client });
     await expect(first.json()).resolves.toEqual({ explanation: EXPLANATION, source: 'llm_and_database' });
     expect(fake.upsert).toHaveBeenCalledWith(
-      expect.objectContaining({ passage_id: 'gita-17-15', explanation: EXPLANATION }),
+      expect.objectContaining({ passage_id: 'gita-6-32', explanation: EXPLANATION }),
       { onConflict: 'passage_id', ignoreDuplicates: true }
     );
-    const second = await handleGurukulExplanationRequest('gita-17-15', { generate, client: fake.client });
+    const second = await handleGurukulExplanationRequest('gita-6-32', { generate, client: fake.client });
     await expect(second.json()).resolves.toMatchObject({ source: 'database' });
     expect(generate).toHaveBeenCalledTimes(1);
   });
 
   it('502 on unusable model output, and nothing is stored', async () => {
     const fake = fakeClient(undefined);
-    const response = await handleGurukulExplanationRequest('gita-17-15', { generate: jest.fn().mockResolvedValue('not json'), client: fake.client });
+    const response = await handleGurukulExplanationRequest('gita-6-32', { generate: jest.fn().mockResolvedValue('not json'), client: fake.client });
     expect(response.status).toBe(502);
     expect(fake.upsert).not.toHaveBeenCalled();
   });
 
   it('prompts with only this passage, its lesson and course', () => {
-    const prompt = buildExplanationPrompt(gurukulBundle.passages['gita-17-15'], 'Words that do no harm', 'Relationships');
-    expect(prompt).toContain('Bhagavad Gita 17.15');
-    expect(prompt).toContain('Words that do no harm');
+    const prompt = buildExplanationPrompt(gurukulBundle.passages['gita-6-32'], 'Their sorrow as your own', 'Relationships');
+    expect(prompt).toContain('Bhagavad Gita 6.32');
+    expect(prompt).toContain('Their sorrow as your own');
     expect(prompt).toContain('Relationships');
   });
 });

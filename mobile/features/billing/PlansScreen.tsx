@@ -12,6 +12,7 @@ import { SacredButton } from '@/components/ui/SacredButton';
 import { PageAmbientBlobs } from '@/components/ui/PageAmbientBlobs';
 import { layout } from '@/lib/theme';
 import { useTheme } from '@/lib/theme-context';
+import { scaleFont } from '@/lib/typography';
 
 interface PlansScreenProps {
   isPlus: boolean;
@@ -67,7 +68,7 @@ export function PlansScreen({ isPlus, isCheckoutLoading = false, onUpgrade, onCl
       <PageAmbientBlobs />
 
       <View className="flex-row items-center justify-between py-3.5" style={{ paddingHorizontal: layout.screenPaddingX }}>
-        <Text className="font-headline text-[30px] leading-[34px] tracking-[-0.5px] text-on-surface">
+        <Text className="font-headline text-[33px] leading-[37px] tracking-[-0.5px] text-on-surface">
           {isPlus ? 'Your plan' : 'Choose a plan'}
         </Text>
         <Pressable
@@ -92,11 +93,11 @@ export function PlansScreen({ isPlus, isCheckoutLoading = false, onUpgrade, onCl
           <View className="flex-1">
             <View className="items-center gap-1.5 rounded-[20px] border border-black/[0.06] bg-surface-container-low px-4 py-5 dark:border-white/[0.06]">
               <Text className="mb-1 font-body-medium text-lg text-on-surface-variant">Free</Text>
-              <Text className="font-headline text-[36px] leading-[40px] tracking-[-0.8px] text-on-surface">$0</Text>
+              <Text className="font-headline text-[40px] leading-[44px] tracking-[-0.8px] text-on-surface">$0</Text>
               <Text className="font-body text-sm text-on-surface-variant">forever</Text>
               {!isPlus && (
                 <View className="mt-2 rounded-[20px] bg-on-surface-variant/10 px-3 py-1.5">
-                  <Text className="font-label text-[11px] tracking-[0.8px] text-on-surface-variant">Current plan</Text>
+                  <Text className="font-label text-[12px] tracking-[0.8px] text-on-surface-variant">Current plan</Text>
                 </View>
               )}
             </View>
@@ -104,11 +105,11 @@ export function PlansScreen({ isPlus, isCheckoutLoading = false, onUpgrade, onCl
           <View className="flex-1 h-max ">
             <View className="items-center gap-1.5 rounded-[20px] border border-black/[0.06] bg-surface-container-low px-4 py-5 dark:border-white/[0.06]">
               <Text className="mb-1 font-body-medium text-lg text-on-surface-variant">Plus</Text>
-              <Text className="font-headline text-[36px] leading-[40px] tracking-[-0.8px] text-on-surface">$9.99</Text>
+              <Text className="font-headline text-[40px] leading-[44px] tracking-[-0.8px] text-on-surface">$9.99</Text>
               <Text className="font-body text-sm text-on-surface-variant">per month</Text>
               {isPlus && (
                 <View className="mt-2 rounded-[20px] bg-on-surface-variant/10 px-3 py-1.5">
-                  <Text className="font-label text-[11px] tracking-[0.8px] text-on-surface-variant">Current plan</Text>
+                  <Text className="font-label text-[12px] tracking-[0.8px] text-on-surface-variant">Current plan</Text>
                 </View>
               )}
             </View>
@@ -118,14 +119,14 @@ export function PlansScreen({ isPlus, isCheckoutLoading = false, onUpgrade, onCl
 
         <View className="overflow-hidden rounded-[20px] border border-black/[0.04] bg-surface-container-low dark:border-white/[0.04]">
           <View className="flex-row items-center border-b border-black/[0.04] px-4 py-3 dark:border-white/[0.04]">
-            <Text className="flex-1 font-label text-[10px] uppercase tracking-[1.5px] text-on-surface-variant">
+            <Text className="flex-1 font-label text-[11px] uppercase tracking-[1.5px] text-on-surface-variant">
               Features
             </Text>
             <View className="flex-row">
-              <Text style={{ width: PLAN_COLUMN_WIDTH }} className="text-center font-label text-[10px] uppercase tracking-[1.2px] text-on-surface-variant">
+              <Text style={{ width: PLAN_COLUMN_WIDTH }} className="text-center font-label text-[11px] uppercase tracking-[1.2px] text-on-surface-variant">
                 Free
               </Text>
-              <Text style={{ width: PLAN_COLUMN_WIDTH }} className="text-center font-label text-[10px] uppercase tracking-[1.2px] text-primary-fixed">
+              <Text style={{ width: PLAN_COLUMN_WIDTH }} className="text-center font-label text-[11px] uppercase tracking-[1.2px] text-primary-fixed">
                 Plus
               </Text>
             </View>
@@ -142,7 +143,7 @@ export function PlansScreen({ isPlus, isCheckoutLoading = false, onUpgrade, onCl
             label={isCheckoutLoading ? 'Opening checkout…' : 'Upgrade to Plus for $9.99/mo'}
             onPress={isCheckoutLoading ? () => {} : onUpgrade}
             fullWidth
-            labelStyle={{ fontSize: 18 }}
+            labelStyle={{ fontSize: scaleFont(18) }}
             style={{ marginTop: 4 }}
           />
         )}

@@ -17,7 +17,7 @@ export function GurukulBadgesCard({ vowKept }: { vowKept: boolean }) {
 
   return (
     <View className="gap-2.5" testID="gurukul-badges-card">
-      <Text className="mb-0.5 px-1 font-label text-[11px] uppercase tracking-[1.5px] text-on-surface-variant">Gurukul badges</Text>
+      <Text className="mb-0.5 px-1 font-label text-[12px] uppercase tracking-[1.5px] text-on-surface-variant">Gurukul badges</Text>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel="Open Gurukul"

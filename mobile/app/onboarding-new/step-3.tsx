@@ -34,7 +34,7 @@ export default function OnboardingNewS3() {
       <View className="flex-1 items-center gap-7 px-8 pt-11">
         <Animated.View entering={FadeInDown.duration(500)} className="items-center gap-2">
           <ScreenLabel>Where it lives</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[34px] leading-[41px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[37px] leading-[45px] text-obn-text">
             Where does it show up most?
           </Text>
         </Animated.View>
@@ -49,7 +49,7 @@ export default function OnboardingNewS3() {
 
         <Animated.View entering={FadeIn.duration(400)} className="w-full max-w-[360px]">
           <GoldCard label="Sacred timing · for later">
-            <Text className="font-manrope text-[14px] leading-[21px] text-obn-text">{contextLine}</Text>
+            <Text className="font-manrope text-[15px] leading-[23px] text-obn-text">{contextLine}</Text>
           </GoldCard>
         </Animated.View>
       </View>

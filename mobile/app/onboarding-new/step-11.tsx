@@ -66,7 +66,7 @@ export default function OnboardingNewS11() {
       <View className="flex-1 items-center gap-7 px-8 pt-11">
         <Animated.View entering={FadeInDown.duration(500)} className="max-w-[320px] items-center gap-2">
           <ScreenLabel>Place of birth</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[30px] leading-[36px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[33px] leading-[40px] text-obn-text">
             Where the sky first held you.
           </Text>
         </Animated.View>
@@ -83,7 +83,7 @@ export default function OnboardingNewS11() {
               autoFocus
               returnKeyType="done"
               onSubmitEditing={proceed}
-              className="flex-1 font-manrope-medium text-[16px] text-obn-text"
+              className="flex-1 font-manrope-medium text-[18px] text-obn-text"
             />
             {isSearching ? <ActivityIndicator color="#E8A33D" /> : null}
           </View>
@@ -96,7 +96,7 @@ export default function OnboardingNewS11() {
                   onPress={() => selectSuggestion(s.label)}
                   className={`px-[22px] py-4 ${index === 0 ? 'bg-obn-gold-dim' : 'bg-obn-card'} ${index > 0 ? 'border-t border-obn-card-border' : ''}`}
                 >
-                  <Text className="font-manrope text-[15px] text-obn-text">{s.label}</Text>
+                  <Text className="font-manrope text-[17px] text-obn-text">{s.label}</Text>
                 </Pressable>
               ))}
             </View>
@@ -106,7 +106,7 @@ export default function OnboardingNewS11() {
 
       <Animated.View entering={FadeInUp.delay(500).duration(500)} className="items-center gap-4 px-8 pb-11">
         <PrimaryButton label="Continue →" onPress={proceed} disabled={!birthPlace.trim()} />
-        <Text className="px-4 text-center font-manrope text-[12px] leading-[18px] text-obn-muted-dim">
+        <Text className="px-4 text-center font-manrope text-[13px] leading-[20px] text-obn-muted-dim">
           Birth details are encrypted, used only to compute your chart, and never shared.
         </Text>
       </Animated.View>

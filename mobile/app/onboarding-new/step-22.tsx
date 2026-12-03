@@ -14,6 +14,7 @@ import { ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { obnButtonShadow, obnPressedStyle } from '@/features/onboarding-new/styles';
 import { getFirstSelectedAche, getOnboardingNewData, saveOnboardingNewCompletion } from '@/lib/onboardingNewStore';
 import { setOnboardingCompleted } from '@/lib/onboardingStatus';
+import { analytics } from '@/lib/analytics';
 
 export default function OnboardingNewS22() {
   const stored = getOnboardingNewData();
@@ -50,8 +51,18 @@ export default function OnboardingNewS22() {
 
     // Completion is also kept on the phone, and the phone's value wins at launch, so an offline
     // launch (or a failed server save above) never sends a finished user back into onboarding.
-    await setOnboardingCompleted(true).catch((err) => {
+    // Recorded for this account, so a different account signing in on this phone is not treated as done.
+    await setOnboardingCompleted(true, { userId: isSignedIn ? userId : null }).catch((err) => {
       console.error('[onboarding-new] save local completion failed', err);
+    });
+
+    analytics.onboardingCompleted({
+      has_birth_place: Boolean(latest.birthPlace),
+      has_birth_time: !latest.unknownBirthTime,
+      has_gender: Boolean(latest.gender),
+      ache_id: latest.aches[0] ?? null,
+      vow: latest.vow,
+      is_signed_in: Boolean(isSignedIn),
     });
 
     await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -78,7 +89,7 @@ export default function OnboardingNewS22() {
         <ScreenLabel>Save your rhythm</ScreenLabel>
 
         <Animated.View entering={FadeInDown.duration(500)}>
-          <Text className="text-center font-serif-medium text-[30px] leading-[39px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[33px] leading-[43px] text-obn-text">
             {saveCallback}
           </Text>
         </Animated.View>
@@ -93,7 +104,7 @@ export default function OnboardingNewS22() {
             className={`flex-row items-center justify-center gap-2.5 rounded-full bg-obn-text-soft px-6 py-4 ${isBusy ? 'opacity-60' : ''}`}
             style={({ pressed }) => [obnButtonShadow, pressed && obnPressedStyle]}
           >
-            <Text className="font-manrope-bold text-[15px] text-obn-ink">
+            <Text className="font-manrope-bold text-[17px] text-obn-ink">
               {loadingProvider === 'apple' ? 'Connecting…' : isCompleting ? 'Saving…' : 'Continue with Apple'}
             </Text>
           </Pressable>
@@ -105,7 +116,7 @@ export default function OnboardingNewS22() {
             disabled={isBusy}
             className={`flex-row items-center justify-center gap-2.5 rounded-full border border-obn-card-border bg-obn-card px-6 py-4 ${isBusy ? 'opacity-60' : ''}`}
           >
-            <Text className="font-manrope-bold text-[15px] text-obn-text-soft">
+            <Text className="font-manrope-bold text-[17px] text-obn-text-soft">
               {loadingProvider === 'google' ? 'Connecting…' : isCompleting ? 'Saving…' : 'Continue with Google'}
             </Text>
           </Pressable>
@@ -113,7 +124,7 @@ export default function OnboardingNewS22() {
       </View>
 
       <View className="items-center px-9 pb-13">
-        <Text className="text-center font-serif-regular-italic text-[18px] leading-[26px] text-obn-muted">
+        <Text className="text-center font-serif-regular-italic text-[20px] leading-[29px] text-obn-muted">
           "A steady practice changes the way the path appears."
         </Text>
       </View>

@@ -40,9 +40,12 @@ export function SourceCard({ source, isSaved, onToggleSaved, variant = 'answer',
       className="py-2"
     >
       <View className="gap-2">
-        <Text className="font-label text-xs uppercase tracking-[1.3px] text-secondary-dim">
-          {source.scripture}
-        </Text>
+        {/* In lessons the citation already names the scripture ("Mahabharata · Udyoga Parva…"): no label above it. */}
+        {variant === 'lesson' && source.citation_label.startsWith(source.scripture) ? null : (
+          <Text className="font-label text-xs uppercase tracking-[1.3px] text-secondary-dim">
+            {source.scripture}
+          </Text>
+        )}
         <Text className="font-headline text-2xl leading-9 text-on-surface">{source.citation_label}</Text>
         <Text className="font-body text-lg leading-8 text-on-surface">
           {source.relevance_reason}

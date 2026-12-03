@@ -37,10 +37,10 @@ export default function OnboardingNewS2() {
       <ScrollView contentContainerClassName="items-center gap-7 px-8 pt-11 pb-6" keyboardShouldPersistTaps="handled">
         <Animated.View entering={FadeInDown.duration(500)} className="items-center gap-2.5">
           <ScreenLabel>Naming the ache</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[34px] leading-[41px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[37px] leading-[45px] text-obn-text">
             What brings you here?
           </Text>
-          <Text className="text-center font-manrope text-[15px] text-obn-muted">
+          <Text className="text-center font-manrope text-[17px] text-obn-muted">
             Choose everything that feels true right now.
           </Text>
         </Animated.View>
@@ -55,7 +55,7 @@ export default function OnboardingNewS2() {
 
         <Animated.View key={lastAche ?? 'default'} entering={FadeIn.duration(400)} className="w-full max-w-[300px] items-center gap-2.5 pt-2">
           <GoldDivider />
-          <Text className="text-center font-serif-medium-italic text-[19px] leading-[27px] text-obn-text">
+          <Text className="text-center font-serif-medium-italic text-[21px] leading-[30px] text-obn-text">
             {ackText}
           </Text>
         </Animated.View>

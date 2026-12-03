@@ -21,3 +21,25 @@ Which one were you to yourself today? 👇
 
 ---
 
+
+## 2026-12-02 — Guidance carousel: How to bring a real question to the scriptures (8 slides, folder 2026-12-02_guidance_carousel/)
+
+How do you bring a real question to the scriptures? 🪔
+
+The Bhagavad Gita doesn't open with answers. It opens with Arjuna admitting he is confused about what is right, and asking for help (2.7).
+
+Swipe for the four steps the Gita models:
+1. Name it: ask what is right, not what will happen.
+2. Bring humility, then ask again (4.34).
+3. Look for a principle, not a prophecy (3.35).
+4. Reflect fully, then choose (18.63).
+
+Then try the 10-minute practice on slide 7 tonight.
+
+We built Guidance in Mihira around this same method: bring a life question, get verses from the sacred texts explained plainly, with one practice for today. Link in bio.
+
+What question would you bring? 👇
+
+#BhagavadGita #Arjuna #KrishnaWisdom #SpiritualGuidance #Dharma #VedicWisdom #GitaWisdom #SelfReflection #HinduPhilosophy #MihiraApp
+
+---

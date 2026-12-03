@@ -25,6 +25,7 @@ import { recordVowPart } from '@/lib/vow';
 import { useSubscription } from '@/lib/subscription';
 import { PaywallSheet } from '@/features/billing/PaywallSheet';
 import { analytics } from '@/lib/analytics';
+import { scaleFont } from '@/lib/typography';
 
 type DateField = 'start' | 'end';
 
@@ -176,8 +177,8 @@ export default function MuhuratScreen() {
           title="Sacred Timing"
           subtitle="Describe what you’re planning and scan a date range for the most supportive windows."
           style={{ paddingBottom: 24 }}
-          titleStyle={{ fontSize: 38, lineHeight: 44 }}
-          subtitleStyle={{ lineHeight: 22 }}
+          titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(44) }}
+          subtitleStyle={{ lineHeight: scaleFont(22) }}
           subtitleMaxWidth={360}
         />
 
@@ -195,7 +196,7 @@ export default function MuhuratScreen() {
             multiline
             textAlignVertical="top"
             selectionColor={colors.primary}
-            className="min-h-[126px] rounded-2xl border border-outline-variant/25 bg-[rgba(240,234,222,0.55)] px-5 py-4 font-body text-base leading-[22px] text-on-surface dark:bg-[rgba(14,14,14,0.45)]"
+            className="min-h-[126px] rounded-2xl border border-outline-variant/25 bg-[rgba(240,234,222,0.55)] px-5 py-4 font-body text-base leading-[24px] text-on-surface dark:bg-[rgba(14,14,14,0.45)]"
           />
 
           <Text className="font-label text-xs uppercase tracking-[2px] text-on-surface-variant">Date Range</Text>
@@ -206,7 +207,7 @@ export default function MuhuratScreen() {
             >
               <CalendarDays size={16} color={colors.secondaryFixed} />
               <View className="flex-1 gap-[3px]">
-                <Text className="font-label text-[9px] uppercase tracking-[1.5px] text-on-surface-variant">Start</Text>
+                <Text className="font-label text-[10px] uppercase tracking-[1.5px] text-on-surface-variant">Start</Text>
                 <Text className="font-body-medium text-sm text-on-surface">{formatDateLabel(startDate)}</Text>
               </View>
             </Pressable>
@@ -217,7 +218,7 @@ export default function MuhuratScreen() {
             >
               <CalendarDays size={16} color={colors.secondaryFixed} />
               <View className="flex-1 gap-[3px]">
-                <Text className="font-label text-[9px] uppercase tracking-[1.5px] text-on-surface-variant">End</Text>
+                <Text className="font-label text-[10px] uppercase tracking-[1.5px] text-on-surface-variant">End</Text>
                 <Text className="font-body-medium text-sm text-on-surface">{formatDateLabel(endDate)}</Text>
               </View>
             </Pressable>
@@ -276,7 +277,7 @@ export default function MuhuratScreen() {
         onUpgrade={() => {
           analytics.paywallUpgradeTapped({ feature: 'muhurat' });
           setPaywallMode(null);
-          openCheckout();
+          openCheckout('muhurat');
         }}
       />
     </View>

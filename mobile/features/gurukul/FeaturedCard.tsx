@@ -46,11 +46,11 @@ export function FeaturedCard({
       <View className="gap-2.5 p-7">
         <View className="mb-1.5 flex-row items-center gap-1.5">
           <Sparkles size={12} color={colors.primary} />
-          <Text className="font-label text-[9px] uppercase tracking-[2px] text-primary">{eyebrow}</Text>
+          <Text className="font-label text-[10px] uppercase tracking-[2px] text-primary">{eyebrow}</Text>
         </View>
-        <Text className="font-headline text-[26px] leading-8 tracking-[-0.4px] text-on-surface">{title}</Text>
-        <Text className="font-body text-sm leading-[20px] text-on-surface-variant">{description}</Text>
-        <Text className="font-label text-[9px] uppercase tracking-[2px] text-on-surface-variant opacity-60">{duration}</Text>
+        <Text className="font-headline text-[29px] leading-8 tracking-[-0.4px] text-on-surface">{title}</Text>
+        <Text className="font-body text-sm leading-[22px] text-on-surface-variant">{description}</Text>
+        <Text className="font-label text-[10px] uppercase tracking-[2px] text-on-surface-variant opacity-60">{duration}</Text>
         <SacredButton label={ctaLabel} onPress={onBegin} style={{ alignSelf: 'flex-start', marginTop: 10 }} />
       </View>
     </View>

@@ -28,9 +28,8 @@ type TabConfig = {
   renderIcon: IconRenderer;
 };
 
-const BAR_PADDING = 4;
-const SELECTOR_HORIZONTAL_INSET = 0;
-const SELECTOR_VERTICAL_INSET = 7;
+const SELECTOR_HORIZONTAL_INSET = 2;
+const SELECTOR_VERTICAL_INSET = 3;
 const TAB_HORIZONTAL_PADDING = 4;
 const TAB_CONTENT_TOP_PADDING = 5;
 const TAB_CONTENT_BOTTOM_PADDING = 6;
@@ -95,8 +94,9 @@ const TAB_CONFIG: Record<TabName, TabConfig> = {
 };
 
 export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
-  const [barWidth, setBarWidth] = useState(0);
+  const [tabLayouts, setTabLayouts] = useState<Record<string, { x: number; width: number }>>({});
   const selectorX = useSharedValue(0);
+  const selectorW = useSharedValue(0);
   const { colors, isDark } = useTheme();
 
   const tabs = state.routes.filter(
@@ -107,21 +107,37 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
     tabs.findIndex((route) => route.key === activeRouteKey),
     0
   );
-  const slotWidth = barWidth > 0 ? (barWidth - BAR_PADDING * 2) / tabs.length : 0;
-  const selectorWidth =
-    slotWidth > 0 ? Math.max(0, slotWidth - 12) : 0;
+  // Tabs are sized to their content (long labels like "Sacred Timing" get more
+  // room, so every label renders at full size with equal gaps between tabs).
+  // The pill follows the measured position and width of the active tab.
+  const activeKey = tabs[activeIndex]?.key;
+  const activeLayout = activeKey ? tabLayouts[activeKey] : undefined;
+  const hasSelector = Boolean(activeLayout);
 
   useEffect(() => {
-    if (!slotWidth) return;
-    selectorX.value = withSpring(activeIndex * slotWidth + SELECTOR_HORIZONTAL_INSET, SPRING);
-  }, [activeIndex, selectorX, slotWidth]);
+    if (!activeLayout) return;
+    const x = activeLayout.x + SELECTOR_HORIZONTAL_INSET;
+    const w = Math.max(0, activeLayout.width - SELECTOR_HORIZONTAL_INSET * 2);
+    if (selectorW.value === 0) {
+      // First placement: jump into position instead of sliding in from 0.
+      selectorX.value = x;
+      selectorW.value = w;
+    } else {
+      selectorX.value = withSpring(x, SPRING);
+      selectorW.value = withSpring(w, SPRING);
+    }
+  }, [activeLayout, selectorW, selectorX]);
 
   const selectorStyle = useAnimatedStyle(() => ({
+    width: selectorW.value,
     transform: [{ translateX: selectorX.value }],
   }));
 
-  const handleLayout = (event: LayoutChangeEvent) => {
-    setBarWidth(event.nativeEvent.layout.width);
+  const handleTabLayout = (key: string) => (event: LayoutChangeEvent) => {
+    const { x, width } = event.nativeEvent.layout;
+    setTabLayouts((prev) =>
+      prev[key]?.x === x && prev[key]?.width === width ? prev : { ...prev, [key]: { x, width } },
+    );
   };
 
   const inactiveIconColor = isDark ? 'rgba(255,247,237,0.62)' : 'rgba(26,20,16,0.58)';
@@ -131,32 +147,28 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
       <View
         className="w-[94%] max-w-[600px] min-h-[72px] overflow-hidden rounded-full border border-black/[0.10] bg-[rgba(250,247,242,0.14)] p-1 dark:border-white/[0.10] dark:bg-[rgba(18,18,22,0.16)]"
         style={barShadow}
-        onLayout={handleLayout}
       >
         <AppBlurView intensity={58} tint={isDark ? 'dark' : 'light'} className="absolute inset-0" />
         <View className="absolute inset-0 bg-black/[0.015] dark:bg-white/[0.015]" />
 
-        {selectorWidth > 0 ? (
-          <Animated.View
-            pointerEvents="none"
-            className="absolute overflow-hidden rounded-[26px] border border-black/[0.08] bg-black/[0.04] dark:border-white/[0.08] dark:bg-white/[0.035]"
-            style={[
-              selectorShadow,
-              {
-                width: selectorWidth,
-                left: BAR_PADDING + 6,
-                right: BAR_PADDING,
-                top: SELECTOR_VERTICAL_INSET,
-                bottom: SELECTOR_VERTICAL_INSET,
-              },
-              selectorStyle,
-            ]}
-          >
-            <View className="absolute inset-0 bg-black/[0.02] dark:bg-white/[0.02]" />
-          </Animated.View>
-        ) : null}
-
-        <View className="flex-1 flex-row px-1">
+        <View className="mx-1 flex-1 flex-row">
+          {hasSelector ? (
+            <Animated.View
+              pointerEvents="none"
+              className="absolute overflow-hidden rounded-[26px] border border-black/[0.08] bg-black/[0.04] dark:border-white/[0.08] dark:bg-white/[0.035]"
+              style={[
+                selectorShadow,
+                {
+                  left: 0,
+                  top: SELECTOR_VERTICAL_INSET,
+                  bottom: SELECTOR_VERTICAL_INSET,
+                },
+                selectorStyle,
+              ]}
+            >
+              <View className="absolute inset-0 bg-black/[0.02] dark:bg-white/[0.02]" />
+            </Animated.View>
+          ) : null}
           {tabs.map((route) => {
             const isFocused = route.key === activeRouteKey;
             const tabConfig = TAB_CONFIG[route.name];
@@ -169,6 +181,7 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                 accessibilityRole="button"
                 accessibilityState={{ selected: isFocused }}
                 key={route.key}
+                onLayout={handleTabLayout(route.key)}
                 onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
                 onPress={() => {
                   hapticLight();
@@ -182,11 +195,11 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                     navigateToTab(route.key);
                   }
                 }}
-                className="z-[1] min-h-[58px] min-w-0 flex-1 items-center justify-center"
+                className="z-[1] min-h-[58px] shrink grow basis-auto items-center justify-center"
                 style={({ pressed }) => pressed && { opacity: 0.84 }}
               >
                 <View
-                  className="w-full flex-1 items-center justify-center"
+                  className="flex-1 items-center justify-center"
                   style={{
                     paddingBottom: TAB_CONTENT_BOTTOM_PADDING,
                     paddingHorizontal: TAB_HORIZONTAL_PADDING,
@@ -194,7 +207,7 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                   }}
                 >
                   <View
-                    className="w-full items-center justify-center"
+                    className="self-stretch items-center justify-center"
                     style={{ height: ICON_RAIL_HEIGHT }}
                   >
                     <View style={{ transform: [{ translateY: tabConfig.iconOffsetY ?? 0 }] }}>
@@ -202,17 +215,16 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                     </View>
                   </View>
                   <View
-                    className="w-full items-center justify-center"
+                    className="self-stretch items-center justify-center"
                     style={{ height: LABEL_RAIL_HEIGHT, marginTop: ICON_LABEL_GAP }}
                   >
                     <Text
-                      className={`text-center font-label text-[10px] leading-[12px] tracking-[0.1px] ${
+                      className={`text-center font-label text-[11px] leading-[13px] tracking-[0.1px] ${
                         isFocused
                           ? 'text-secondary-fixed'
                           : 'text-white/30 dark:text-white/62'
                       }`}
                       numberOfLines={1}
-                      adjustsFontSizeToFit
                     >
                       {tabConfig.label}
                     </Text>

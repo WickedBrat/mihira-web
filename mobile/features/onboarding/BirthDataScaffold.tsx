@@ -57,7 +57,7 @@ export function BirthDataScaffold({
           className="w-full items-center gap-8"
         >
           <View className="items-center">
-            <Text className="text-center font-headline text-[42px] leading-[48px] tracking-[-1.2px] text-ob-text">
+            <Text className="text-center font-headline text-[46px] leading-[53px] tracking-[-1.2px] text-ob-text">
               {title}
             </Text>
           </View>
@@ -70,7 +70,7 @@ export function BirthDataScaffold({
         >
           <View className="w-full max-w-[360px] items-center gap-6">
             {children}
-            <Text className="text-center font-body text-[15px] leading-[24px] text-ob-muted">
+            <Text className="text-center font-body text-[17px] leading-[26px] text-ob-muted">
               {description}
             </Text>
           </View>

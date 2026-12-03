@@ -32,10 +32,10 @@ export default function OnboardingNewS8() {
       <View className="flex-1 items-center gap-7 px-8 pt-11">
         <Animated.View entering={FadeInDown.duration(500)} className="items-center gap-2">
           <ScreenLabel>The deeper layer</ScreenLabel>
-          <Text className="text-center font-serif-medium text-[32px] leading-[39px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[35px] leading-[43px] text-obn-text">
             A layer most people never show anyone.
           </Text>
-          <Text className="text-center font-manrope text-[14px] leading-[21px] text-obn-muted">
+          <Text className="text-center font-manrope text-[15px] leading-[23px] text-obn-muted">
             Your birth rhythm lets Mihira read timing, not just words.
           </Text>
         </Animated.View>
@@ -49,8 +49,8 @@ export default function OnboardingNewS8() {
                     <b.Icon size={16} color="#E8A33D" strokeWidth={1.8} />
                   </View>
                   <View className="flex-1 gap-1">
-                    <Text className="font-manrope-bold text-[14px] text-obn-text">{b.title}</Text>
-                    <Text className="font-manrope text-[13px] leading-[20px] text-obn-muted">{b.body}</Text>
+                    <Text className="font-manrope-bold text-[15px] text-obn-text">{b.title}</Text>
+                    <Text className="font-manrope text-[14px] leading-[22px] text-obn-muted">{b.body}</Text>
                   </View>
                 </View>
               </NeutralCard>

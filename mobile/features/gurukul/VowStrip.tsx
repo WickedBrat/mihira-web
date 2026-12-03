@@ -14,7 +14,7 @@ export function VowStrip({ status }: { status: VowStatus }) {
   const vow = getVow(status.vow);
   return (
     <View testID="gurukul-vow" className="mt-5 flex-row items-center gap-3 rounded-2xl border px-4 py-3" style={{ backgroundColor: goldTint, borderColor: goldBorder }}>
-      <Text className="text-xl">{vow.emoji}</Text>
+      <vow.icon size={20} color={badge} strokeWidth={1.75} />
       <View className="flex-1">
         <Text testID="gurukul-vow-count" className="font-body-medium text-sm text-on-surface">
           {vow.name} · {status.kept ? 'kept' : `${status.count} of ${status.length} days`}

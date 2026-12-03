@@ -36,18 +36,20 @@ export async function loadExplanation(
   }
 }
 
-export function useExplanation(passageId: string) {
+/** `enabled: false` (a lesson with written content) skips the request. */
+export function useExplanation(passageId: string, enabled = true) {
   const [state, setState] = useState<ExplanationState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     setState({ status: 'loading' });
     void loadExplanation(passageId).then((explanation) => {
       if (active) setState(explanation ? { status: 'ready', explanation } : { status: 'unavailable' });
     });
     return () => { active = false; };
-  }, [passageId, attempt]);
+  }, [passageId, attempt, enabled]);
 
   const retry = useCallback(() => setAttempt((n) => n + 1), []);
   return { state, retry };

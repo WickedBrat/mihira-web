@@ -84,7 +84,13 @@ function getSyncUnavailableMessage(error: unknown) {
   return 'Changes will stay on this device until Supabase auth is connected.';
 }
 
+// Each screen has its own useProfile state. A saved edit is passed to the others (for example the
+// home screen's daily alignment) so they show the new details without a reload.
+type ProfileSavedListener = (source: symbol, userId: string, fields: Partial<ProfileData>) => void;
+const profileSavedListeners = new Set<ProfileSavedListener>();
+
 export function useProfile() {
+  const instanceId = useRef(Symbol('useProfile')).current;
   const { isLoaded: isAuthLoaded, isSignedIn, userId } = useAuth();
   const { showToast } = useToast();
   const [profile, setProfile] = useState<ProfileData>(INITIAL_PROFILE);
@@ -167,6 +173,7 @@ export function useProfile() {
         }
 
         notifySaveSuccess();
+        profileSavedListeners.forEach((listener) => listener(instanceId, userId, fields));
       } catch (err) {
         console.error('[useProfile] save error', err);
         showToast({
@@ -178,8 +185,21 @@ export function useProfile() {
         setIsSaving(false);
       }
     },
-    [getClient, isSignedIn, notifySaveSuccess, showToast, userId]
+    [getClient, instanceId, isSignedIn, notifySaveSuccess, showToast, userId]
   );
+
+  useEffect(() => {
+    const listener: ProfileSavedListener = (source, savedUserId, fields) => {
+      if (source === instanceId || savedUserId !== userId) return;
+      // Already on the server: this copy must not save it again.
+      skipNextSave.current = true;
+      setProfile((current) => ({ ...current, ...fields }));
+    };
+    profileSavedListeners.add(listener);
+    return () => {
+      profileSavedListeners.delete(listener);
+    };
+  }, [instanceId, userId]);
 
   // Fetch on sign-in
   useEffect(() => {

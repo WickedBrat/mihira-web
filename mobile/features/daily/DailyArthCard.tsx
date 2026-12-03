@@ -30,10 +30,10 @@ export function DailyArthCard() {
       : `The ${displaySource}`
     : '';
   const quoteSizeClass = displayQuote.length > 135
-    ? 'text-base leading-[25px]'
+    ? 'text-base leading-[28px]'
     : displayQuote.length > 72
-      ? 'text-[18px] leading-[30px]'
-      : 'text-xl leading-[32px]';
+      ? 'text-[20px] leading-[33px]'
+      : 'text-xl leading-[35px]';
 
   const handleReflect = () => {
     hapticLight();
@@ -94,7 +94,7 @@ export function DailyArthCard() {
               <View className="h-px flex-1 bg-black/[0.10] dark:bg-outline-variant/30" />
               <Text
                 numberOfLines={2}
-                className="max-w-[250px] text-center font-label text-[9px] uppercase tracking-[3px] text-on-surface-variant"
+                className="max-w-[250px] text-center font-label text-[10px] uppercase tracking-[3px] text-on-surface-variant"
               >
                 {sourceLabel}
               </Text>
@@ -135,7 +135,7 @@ export function DailyArthCard() {
                 />
                 <View className="min-w-[156px] flex-row items-center justify-center gap-2.5 px-5 py-3">
                   <ReflectIcon width={17} height={17} color={colors.primary} />
-                  <Text className="font-label text-[15px] text-primary">Reflect</Text>
+                  <Text className="font-label text-[17px] text-primary">Reflect</Text>
                   <ArrowRight size={16} color={colors.primary} strokeWidth={2.2} />
                 </View>
               </AppBlurView>

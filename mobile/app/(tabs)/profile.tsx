@@ -12,6 +12,10 @@ import { PageFooter } from '@/components/ui/PageFooter';
 import { useGuide } from '@/lib/guideStore';
 import { ProfileAuthSheet } from '@/features/profile/components/ProfileAuthSheet';
 import { ProfileFields } from '@/features/profile/components/ProfileFields';
+import { ProfileTextSheet } from '@/features/profile/components/ProfileTextSheet';
+import { ProfileDateTimeSheet } from '@/features/profile/components/ProfileDateTimeSheet';
+import { DEFAULT_BIRTH_DATE, PROFILE_FIELDS, type ProfileFieldId } from '@/features/profile/constants';
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { DailyReminderCard, DailyReminderTimeSheet } from '@/features/profile/components/DailyReminderCard';
 import { useDailyReminder } from '@/features/profile/useDailyReminder';
 import { useVow } from '@/features/vow/useVow';
@@ -24,9 +28,12 @@ import { PremiumCard } from '@/features/profile/components/PremiumCard';
 import { useProfile } from '@/features/profile/useProfile';
 import { useToast } from '@/components/ui/ToastProvider';
 import {
+  formatBirthDateTime,
   getProfileDisplayName,
   getProfileInitials,
   getZodiacSign,
+  mergeDateAndTime,
+  parseBirthDateTime,
 } from '@/features/profile/utils';
 import { useSignIn } from '@/features/auth/useSignIn';
 import { useSubscription } from '@/lib/subscription';
@@ -50,7 +57,7 @@ export default function ProfileScreen() {
   const { isSignedIn, userId, signOut } = useAuth();
   const { user } = useUser();
   const { showToast } = useToast();
-  const { profile, updateField } = useProfile();
+  const { profile, updateField, saveField } = useProfile();
   const signedIn = Boolean(isSignedIn);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isAuthSheetOpen, setIsAuthSheetOpen] = useState(false);
@@ -62,6 +69,45 @@ export default function ProfileScreen() {
   const dailyReminder = useDailyReminder(signedIn ? userId : null);
   const vow = useVow();
   const [isReminderTimeSheetOpen, setIsReminderTimeSheetOpen] = useState(false);
+  const [editingTextField, setEditingTextField] = useState<'name' | 'birth_place' | null>(null);
+  const [isBirthSheetOpen, setIsBirthSheetOpen] = useState(false);
+  const [birthDraft, setBirthDraft] = useState<Date>(DEFAULT_BIRTH_DATE);
+  const editingTextConfig = PROFILE_FIELDS.find((field) => field.id === editingTextField) ?? null;
+
+  const saveBirthDateTime = (value: Date) => {
+    void saveField('birth_dt', formatBirthDateTime(value));
+  };
+
+  const openFieldEditor = (id: ProfileFieldId) => {
+    if (id !== 'birth_dt') {
+      setEditingTextField(id);
+      return;
+    }
+    const current = parseBirthDateTime(profile.birth_dt) ?? DEFAULT_BIRTH_DATE;
+    if (Platform.OS === 'android') {
+      // Android: the system date dialog, then the time dialog; saved once both are set.
+      DateTimePickerAndroid.open({
+        value: current,
+        mode: 'date',
+        minimumDate: new Date(1900, 0, 1),
+        maximumDate: new Date(),
+        onChange: (dateEvent, pickedDate) => {
+          if (dateEvent.type !== 'set' || !pickedDate) return;
+          DateTimePickerAndroid.open({
+            value: current,
+            mode: 'time',
+            onChange: (timeEvent, pickedTime) => {
+              if (timeEvent.type !== 'set' || !pickedTime) return;
+              saveBirthDateTime(mergeDateAndTime(pickedDate, pickedTime));
+            },
+          });
+        },
+      });
+      return;
+    }
+    setBirthDraft(current);
+    setIsBirthSheetOpen(true);
+  };
 
   useFocusEffect(
     React.useCallback(() => {
@@ -118,7 +164,11 @@ export default function ProfileScreen() {
           onPress={() => setIsPlansOpen(true)}
         />
 
-        <ProfileFields profile={profile} moonProfile={moonProfile} />
+        <ProfileFields
+          profile={profile}
+          moonProfile={moonProfile}
+          onEditField={signedIn ? openFieldEditor : undefined}
+        />
 
         {vow.status ? (
           <VowProfileCard status={vow.status} onChangeVow={(next) => void vow.changeVow(next)} />
@@ -235,6 +285,35 @@ export default function ProfileScreen() {
         />
       ) : null}
 
+      <ProfileTextSheet
+        visible={editingTextField !== null}
+        title={editingTextConfig?.label ?? ''}
+        placeholder={editingTextConfig?.placeholder ?? ''}
+        autoCapitalize={editingTextConfig?.autoCapitalize ?? 'words'}
+        initialValue={editingTextField ? profile[editingTextField] : ''}
+        suggestPlaces={editingTextField === 'birth_place'}
+        onClose={() => setEditingTextField(null)}
+        onSave={(value) => {
+          const field = editingTextField;
+          setEditingTextField(null);
+          if (field) void saveField(field, value);
+        }}
+      />
+
+      {Platform.OS !== 'android' ? (
+        <ProfileDateTimeSheet
+          visible={isBirthSheetOpen}
+          value={birthDraft}
+          onChangeDate={(date) => setBirthDraft((current) => mergeDateAndTime(date, current))}
+          onChangeTime={(time) => setBirthDraft((current) => mergeDateAndTime(current, time))}
+          onClose={() => setIsBirthSheetOpen(false)}
+          onConfirm={() => {
+            setIsBirthSheetOpen(false);
+            saveBirthDateTime(birthDraft);
+          }}
+        />
+      ) : null}
+
       <ProfileAuthSheet
         visible={isAuthSheetOpen}
         onClose={() => setIsAuthSheetOpen(false)}
@@ -251,7 +330,7 @@ export default function ProfileScreen() {
             isCheckoutLoading={false}
             onUpgrade={() => {
               setIsPlansOpen(false);
-              openCheckout();
+              openCheckout('profile');
             }}
             onManageSubscription={() => {
               setIsPlansOpen(false);

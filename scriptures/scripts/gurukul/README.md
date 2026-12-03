@@ -11,6 +11,24 @@ Gurukul is a set of courses on life topics (FEATURE_PLAN F7). One course per top
 
 The vow course (`unlock: "vow"`, currently The Steady Mind) opens when the user has kept a vow (F6).
 
+## Written lessons (six cards)
+
+A lesson with a `content` block in `courses.json` uses the six-card lesson: the passage, what it means, across the texts, in your life, reflect, carry it. Nothing is generated at runtime; the server explanation is not used. Every course is written this way; a lesson without `content` falls back to the three-card lesson (passage, server explanation, reflect). At least half the lessons in each course lead with a passage from a scripture other than the Gita, and each course draws on at least three scriptures (`catalog.test.ts` checks both).
+
+```json
+"content": {
+  "status": "draft",
+  "meaning": { "summary": "...", "explanation": "para 1\n\npara 2" },
+  "echoes": [{ "passage_id": "mbh-12-69-king-makes-the-age", "note": "What this passage adds." }],
+  "practice": { "action": "...", "where": ["At work: ...", "At home: ..."], "misreading": "...", "carry": "One line." }
+}
+```
+
+- The lesson's own passage can come from any corpus file, not only the Gita. Echoes (1-2) must come from a different scripture than the lesson's passage.
+- Quotes from other scriptures are public-domain text shown word for word (`review_status: "source"`), in `core/scriptures/corpus/mahabharata.json` (Ganguli, 1883-96) and `upanishads-muller.json` (Max Müller, 1879-84). Each has a `source_check`: the raw file under `scriptures/raw/` and the exact excerpts. The build fails if an excerpt is not in the raw text or, for Ganguli, not in the cited section. Never write a quote from memory: find it in the raw text first.
+- These corpus files are not loaded by Ask (`core/ai/scriptureCorpus.ts` imports corpus files by name), so adding passages for Gurukul does not change Ask's answers.
+- `status: "draft"` until the product owner has reviewed the quotes, the meaning and the practice.
+
 ## Build
 
 ```bash

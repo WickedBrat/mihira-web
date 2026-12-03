@@ -35,7 +35,7 @@ export function ClearChatSheet({
           <Text className="font-headline text-2xl tracking-[-0.3px] text-on-surface">
             Clear chat
           </Text>
-          <Text className="font-body text-sm leading-[21px] text-on-surface-variant">
+          <Text className="font-body text-sm leading-[23px] text-on-surface-variant">
             Remove the visible conversation and choose whether past Guidance memory should be wiped too.
           </Text>
         </View>

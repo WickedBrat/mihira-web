@@ -1,0 +1,668 @@
+[
+  {
+    "id": "mbh-12-69-king-makes-the-age",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "The king makes the age",
+    "speaker": "Bhishma",
+    "citation_label": "Mahabharata · Shanti Parva, section 69",
+    "translation": "Whether it is the king that makes the age, or, it is the age that makes the king, is a question about which thou shouldst not entertain any doubt. The truth is that the king makes the age.",
+    "commentary_summary": "Bhishma, teaching Yudhishthira how to rule, says the leader sets the tone of the whole era.",
+    "themes": [
+      "leadership",
+      "example",
+      "responsibility"
+    ],
+    "life_topics": [
+      "leadership",
+      "responsibility"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "LXIX",
+      "fragments": [
+        "Whether it is the king that makes the age, or, it is the age that makes the king, is a question about which thou shouldst not entertain any doubt. The truth is that the king makes the age."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-56-as-a-mother",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "As a mother towards her child",
+    "speaker": "Bhishma",
+    "citation_label": "Mahabharata · Shanti Parva, section 56",
+    "translation": "The king should always bear himself towards his subjects as a mother towards the child of her womb. … As the mother, disregarding those objects that are most cherished by her, seeks the good of her child alone, even so, without doubt, should kings conduct themselves (towards their subjects).",
+    "commentary_summary": "A leader puts the good of the people ahead of their own wants, as a mother does for her child.",
+    "themes": [
+      "leadership",
+      "service",
+      "care"
+    ],
+    "life_topics": [
+      "leadership",
+      "family",
+      "responsibility"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "LVI",
+      "fragments": [
+        "The king should always bear himself towards his subjects as a mother towards the child of her womb.",
+        "As the mother, disregarding those objects that are most cherished by her, seeks the good of her child alone, even so, without doubt, should kings conduct themselves (towards their subjects)."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-70-virtues-of-a-king",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "The thirty-six virtues of a king",
+    "speaker": "Bhishma",
+    "citation_label": "Mahabharata · Shanti Parva, section 70",
+    "translation": "The king should observe his duties without wrath and malice. He should not abandon kindness. … He should, with cheerfulness, utter what is the agreeable, and be brave without brag. … He should have prowess without cruelty. … He should speak of the merits of others but never his own. … He should never inflict punishment without careful enquiry. … He should comfort men and never send them away with empty speeches.",
+    "commentary_summary": "Bhishma's list of a ruler's virtues, where each strength is held in check by restraint.",
+    "themes": [
+      "leadership",
+      "restraint",
+      "humility",
+      "courage"
+    ],
+    "life_topics": [
+      "leadership",
+      "character"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "LXX",
+      "fragments": [
+        "The king should observe his duties without wrath and malice. He should not abandon kindness.",
+        "He should, with cheerfulness, utter what is the agreeable, and be brave without brag.",
+        "He should have prowess without cruelty.",
+        "He should speak of the merits of others but never his own.",
+        "He should never inflict punishment without careful enquiry.",
+        "He should comfort men and never send them away with empty speeches."
+      ]
+    }
+  },
+  {
+    "id": "mbh-5-34-wordy-arrows",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Udyoga Parva",
+    "section_title": "Vidura Niti: wordy arrows",
+    "speaker": "Vidura",
+    "citation_label": "Mahabharata · Udyoga Parva, section 34",
+    "translation": "A forest pierced by arrows, or cut down by hatchets may again grow, but one's heart wounded and censured by ill-spoken words never recovereth. Weapons, such as arrows, bullets, and bearded darts, can be easily extracted from the body, but a wordy dagger plunged deep into the heart is incapable of being taken out. Wordy arrows are shot from the mouth; smitten by them one grieveth day and night.",
+    "commentary_summary": "Vidura, counselling King Dhritarashtra, warns that harsh words wound deeper than weapons.",
+    "themes": [
+      "speech",
+      "kindness",
+      "leadership"
+    ],
+    "life_topics": [
+      "relationships",
+      "leadership",
+      "conflict"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha05.txt",
+      "ganguli_section": "XXXIV",
+      "fragments": [
+        "A forest pierced by arrows, or cut down by hatchets may again grow, but one's heart wounded and censured by ill-spoken words never recovereth. Weapons, such as arrows, bullets, and bearded darts, can be easily extracted from the body, but a wordy dagger plunged deep into the heart is incapable of being taken out. Wordy arrows are shot from the mouth; smitten by them one grieveth day and night."
+      ]
+    }
+  },
+  {
+    "id": "mbh-5-36-silence-then-truth",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Udyoga Parva",
+    "section_title": "Vidura Niti: silence, then truth",
+    "speaker": "The son of Atri, as retold by Vidura",
+    "citation_label": "Mahabharata · Udyoga Parva, section 36",
+    "translation": "Silence, it is said, is better than speech, if speak you must, then it is better to say the truth; if truth is to be said, it is better to say what is agreeable; and if what is agreeable is to be said, then it is better to say what is consistent with morality.",
+    "commentary_summary": "A sage's ladder for speech, retold by Vidura to King Dhritarashtra: silence first, then truth, then kindness, then what is right.",
+    "themes": [
+      "speech",
+      "truth",
+      "kindness"
+    ],
+    "life_topics": [
+      "relationships",
+      "conflict"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha05.txt",
+      "ganguli_section": "XXXVI",
+      "fragments": [
+        "Silence, it is said, is better than speech, if speak you must, then it is better to say the truth; if truth is to be said, it is better to say what is agreeable; and if what is agreeable is to be said, then it is better to say what is consistent with morality."
+      ]
+    }
+  },
+  {
+    "id": "mbh-3-295-never-injure",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Vana Parva",
+    "section_title": "Savitri to Yama: the duty of the good",
+    "speaker": "Savitri",
+    "citation_label": "Mahabharata · Vana Parva, section 295",
+    "translation": "The eternal duty of the good towards all creatures is never to injure them in thought, word, and deed, but to bear them love and give them their due. … The good, however, show mercy to even their foes when these seek their protection.",
+    "commentary_summary": "Savitri, following Death as he carries off her husband's life, names the duty of the good: harm no one, and show mercy even to foes.",
+    "themes": [
+      "non-harming",
+      "compassion",
+      "forgiveness"
+    ],
+    "life_topics": [
+      "relationships",
+      "conflict"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha03.txt",
+      "ganguli_section": "CCLXLV",
+      "fragments": [
+        "The eternal duty of the good towards all creatures is never to injure them in thought, word, and deed, but to bear them love and give them their due.",
+        "The good, however, show mercy to even their foes when these seek their protection."
+      ]
+    }
+  },
+  {
+    "id": "mbh-3-29-physician-of-two",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Vana Parva",
+    "section_title": "Yudhishthira on anger",
+    "speaker": "Yudhishthira",
+    "citation_label": "Mahabharata · Vana Parva, section 29",
+    "translation": "The man that is angry faileth to distinguish between what should be said and what should not. There is no act that an angry man may not do, no word that an angry man may not utter. … One that acteth not against a man whose wrath hath been up, rescueth himself as also others from great fear. In fact, he may be regarded to be the physician of the two (viz., himself and angry man).",
+    "commentary_summary": "In exile, Yudhishthira tells Draupadi why he will not give way to anger: whoever does not answer anger in kind heals both people.",
+    "themes": [
+      "anger",
+      "forgiveness",
+      "self-control"
+    ],
+    "life_topics": [
+      "relationships",
+      "conflict",
+      "anger"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha03.txt",
+      "ganguli_section": "XXIX",
+      "fragments": [
+        "The man that is angry faileth to distinguish between what should be said and what should not. There is no act that an angry man may not do, no word that an angry man may not utter.",
+        "One that acteth not against a man whose wrath hath been up, rescueth himself as also others from great fear. In fact, he may be regarded to be the physician of the two (viz., himself and angry man)."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-81-weapon-not-of-steel",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "A weapon not made of steel",
+    "speaker": "Narada",
+    "citation_label": "Mahabharata · Shanti Parva, section 81",
+    "translation": "Use then a weapon that is not made of steel, that is very mild and yet capable of piercing all hearts. … The giving of food to the best of thy power, forgiveness, sincerity, mildness, and honour to whom honour is due, these constitute a weapon that is not made of steel. With soft words alone turn away the anger of kinsmen about the utter cruel speeches, and mollify their hearts and minds and slanderous tongues.",
+    "commentary_summary": "Bhishma recalls the sage Narada's advice to Krishna, caught between quarrelling kinsmen: win them with generosity, forgiveness and soft words.",
+    "themes": [
+      "kindness",
+      "speech",
+      "forgiveness"
+    ],
+    "life_topics": [
+      "relationships",
+      "family",
+      "conflict"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "LXXXI",
+      "fragments": [
+        "Use then a weapon that is not made of steel, that is very mild and yet capable of piercing all hearts.",
+        "The giving of food to the best of thy power, forgiveness, sincerity, mildness, and honour to whom honour is due, these constitute a weapon that is not made of steel. With soft words alone turn away the anger of kinsmen about the utter cruel speeches, and mollify their hearts and minds and slanderous tongues."
+      ]
+    }
+  },
+  {
+    "id": "mbh-3-295-goodness-of-heart",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Vana Parva",
+    "section_title": "Savitri to Yama: why people trust the good",
+    "speaker": "Savitri",
+    "citation_label": "Mahabharata · Vana Parva, section 295",
+    "translation": "One reposeth not, even in one's own self, the confidence that one doth in the righteous. Therefore, every one wisheth particularly for intimacy with the righteous. It is goodness of heart alone that inspireth the confidence of all creatures. And it is for this that people rely particularly on the righteous.",
+    "commentary_summary": "Savitri tells Death why everyone seeks out the good: goodness of heart alone wins the trust of all creatures.",
+    "themes": [
+      "goodness",
+      "trust",
+      "kindness"
+    ],
+    "life_topics": [
+      "relationships"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha03.txt",
+      "ganguli_section": "CCLXLV",
+      "fragments": [
+        "One reposeth not, even in one's own self, the confidence that one doth in the righteous. Therefore, every one wisheth particularly for intimacy with the righteous. It is goodness of heart alone that inspireth the confidence of all creatures. And it is for this that people rely particularly on the righteous."
+      ]
+    }
+  },
+  {
+    "id": "mbh-1-75-fire-and-butter",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Adi Parva",
+    "section_title": "Appetites are never satiated",
+    "speaker": "Yayati",
+    "citation_label": "Mahabharata · Adi Parva, section 75",
+    "translation": "Truly, one's appetites are never satiated by enjoyment. On the other hand, like sacrificial butter poured into the fire, they flame up with indulgence.",
+    "commentary_summary": "After a thousand years of borrowed youth, King Yayati sees that getting more only feeds the wanting, like butter poured on a fire.",
+    "themes": [
+      "desire",
+      "contentment",
+      "wealth"
+    ],
+    "life_topics": [
+      "money",
+      "desire"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha01.txt",
+      "ganguli_section": "LXXV",
+      "fragments": [
+        "Truly, one's appetites are never satiated by enjoyment. On the other hand, like sacrificial butter poured into the fire, they flame up with indulgence."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-293-true-wealth",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "True wealth",
+    "speaker": "Parasara",
+    "citation_label": "Mahabharata · Shanti Parva, section 293",
+    "translation": "One desirous of acquiring righteousness should never earn wealth by means involving injury to others. … That wealth which is earned by righteous ways is true wealth. Fie on that wealth, however, which is earned by unrighteous means. Righteousness is eternal. It should never, in this world, be abandoned from desire of wealth.",
+    "commentary_summary": "The sage Parasara tells King Janaka that only wealth earned rightly is real wealth, and that right conduct must never be given up for money.",
+    "themes": [
+      "wealth",
+      "honesty",
+      "righteousness"
+    ],
+    "life_topics": [
+      "money",
+      "career",
+      "ethics"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "CCXCIII",
+      "fragments": [
+        "One desirous of acquiring righteousness should never earn wealth by means involving injury to others.",
+        "That wealth which is earned by righteous ways is true wealth. Fie on that wealth, however, which is earned by unrighteous means. Righteousness is eternal. It should never, in this world, be abandoned from desire of wealth."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-293-debts-of-birth",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "The debts we are born with",
+    "speaker": "Parasara",
+    "citation_label": "Mahabharata · Shanti Parva, section 293",
+    "translation": "All men, by taking birth, incur debts to gods, guests, servants, Pitris, and their own selves. Everyone should, therefore, do his best for freeing himself from those debts. … One pays off one's debt to one's fellowmen by doing good offices to them.",
+    "commentary_summary": "Parasara tells King Janaka that everyone is born owing something to others, and repays it by doing them good.",
+    "themes": [
+      "gratitude",
+      "giving",
+      "duty"
+    ],
+    "life_topics": [
+      "money",
+      "family",
+      "relationships"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "CCXCIII",
+      "fragments": [
+        "All men, by taking birth, incur debts to gods, guests, servants, Pitris, and their own selves. Everyone should, therefore, do his best for freeing himself from those debts.",
+        "One pays off one's debt to one's fellowmen by doing good offices to them."
+      ]
+    }
+  },
+  {
+    "id": "mbh-3-311-truly-happy",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Vana Parva",
+    "section_title": "Who is truly happy",
+    "speaker": "Yudhishthira",
+    "citation_label": "Mahabharata · Vana Parva, section 311",
+    "translation": "A man who cooketh in his own house, on the fifth or the sixth part of the day, with scanty vegetables, but who is not in debt and who stirreth not from home, is truly happy.",
+    "commentary_summary": "Asked by the Yaksha who is truly happy, Yudhishthira names the person with a plain meal at home and no debts.",
+    "themes": [
+      "contentment",
+      "simplicity",
+      "happiness"
+    ],
+    "life_topics": [
+      "money",
+      "contentment"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha03.txt",
+      "ganguli_section": "CCCXI",
+      "fragments": [
+        "a man who cooketh in his own house, on the fifth or the sixth part of the day, with scanty vegetables, but who is not in debt and who stirreth not from home, is truly happy."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-269-not-too-much",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "Neither go without nor eat too much",
+    "speaker": "Kapila",
+    "citation_label": "Mahabharata · Shanti Parva, section 269",
+    "translation": "One should not abstain entirely from food. One should not eat too much. One should give up covetousness, and always seek the companionship of the good.",
+    "commentary_summary": "The sage Kapila, naming the stomach as one of the 'doors' a person must look after, warns against both going without and eating too much.",
+    "themes": [
+      "moderation",
+      "balance",
+      "food"
+    ],
+    "life_topics": [
+      "food",
+      "health",
+      "habits"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "CCLXIX",
+      "fragments": [
+        "One should not abstain entirely from food. One should not eat too much. One should give up covetousness, and always seek the companionship of the good."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-221-fasting-not-penance",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "Fasting is not the true penance",
+    "speaker": "Bhishma",
+    "citation_label": "Mahabharata · Shanti Parva, section 221",
+    "translation": "People do regard fast, measured by months or fortnights or days, as penance. In the opinion, however of the good, such is not penance. On the other hand, fast is an impediment to the acquisition of the knowledge of the Soul.",
+    "commentary_summary": "Asked whether fasting is real spiritual discipline, Bhishma tells Yudhishthira that the good do not count it so; humility and care for all beings are the higher discipline.",
+    "themes": [
+      "balance",
+      "discipline",
+      "humility"
+    ],
+    "life_topics": [
+      "food",
+      "health",
+      "self-worth"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "CCXXI",
+      "fragments": [
+        "People do regard fast, measured by months or fortnights or days, as penance. In the opinion, however of the good, such is not penance. On the other hand, fast is an impediment to the acquisition of the knowledge of the Soul."
+      ]
+    }
+  },
+  {
+    "id": "mbh-5-91-food-given-in-love",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Udyoga Parva",
+    "section_title": "Food offered without love",
+    "speaker": "Krishna",
+    "citation_label": "Mahabharata · Udyoga Parva, section 91",
+    "translation": "One taketh another's food when one is in distress. At present, however, O king, thou hast not inspired love in me by any act of thine, nor have I myself been plunged into distress. … Defiled by wickedness, all this food, therefore, deserveth not to be eaten by me. The food supplied by Vidura alone, should, I think, be eaten by me.",
+    "commentary_summary": "Sent as an envoy to the Kaurava court, Krishna refuses Duryodhana's feast: food is taken out of love or in need, and this was offered with neither. He will eat only what Vidura gives.",
+    "themes": [
+      "food",
+      "love",
+      "hospitality"
+    ],
+    "life_topics": [
+      "food",
+      "relationships",
+      "family"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha05.txt",
+      "ganguli_section": "XCI",
+      "fragments": [
+        "One taketh another's food when one is in distress. At present, however, O king, thou hast not inspired love in me by any act of thine, nor have I myself been plunged into distress.",
+        "Defiled by wickedness, all this food, therefore, deserveth not to be eaten by me. The food supplied by Vidura alone, should, I think, be eaten by me."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-21-contentment",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "Contentment is the highest",
+    "speaker": "Devasthana, quoting Vrihaspati (Brihaspati)",
+    "citation_label": "Mahabharata · Shanti Parva, section 21",
+    "translation": "Contentment is the highest heaven, contentment is the highest bliss. There is nothing higher than contentment. Contentment stands as the highest. … When one does not fear any creature, nor any creature is frightened at one, when one conquers one's desire and aversion, then is one said to behold one's soul.",
+    "commentary_summary": "Counselling Yudhishthira after the war, the sage Devasthana recalls Brihaspati's teaching to Indra: nothing is higher than contentment.",
+    "themes": [
+      "contentment",
+      "desire",
+      "peace"
+    ],
+    "life_topics": [
+      "contentment",
+      "wellbeing"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "XXI",
+      "fragments": [
+        "Contentment is the highest heaven, contentment is the highest bliss. There is nothing higher than contentment. Contentment stands as the highest.",
+        "When one does not fear any creature, nor any creature is frightened at one, when one conquers one's desire and aversion, then is one said to behold one's soul."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-25-in-their-turn",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "Joy and sorrow in their turn",
+    "speaker": "Vyasa",
+    "citation_label": "Mahabharata · Shanti Parva, section 25",
+    "translation": "Sorrow comes after happiness, and happiness after sorrow. One does not always suffer sorrow or always enjoy happiness. … Happiness and misery, prosperity and adversity, gain and loss, death and life, in their turn, wait upon all creatures. For this reason the wise man of tranquil soul should neither be elated with joy nor be depressed with sorrow.",
+    "commentary_summary": "Vyasa, consoling a grieving Yudhishthira with the words of King Senajit, says joy and sorrow come to everyone in turn, so the wise are not carried off by either.",
+    "themes": [
+      "equanimity",
+      "change",
+      "grief"
+    ],
+    "life_topics": [
+      "wellbeing",
+      "loss",
+      "success"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "XXV",
+      "fragments": [
+        "Sorrow comes after happiness, and happiness after sorrow. One does not always suffer sorrow or always enjoy happiness.",
+        "Happiness and misery, prosperity and adversity, gain and loss, death and life, in their turn, wait upon all creatures. For this reason the wise man of tranquil soul should neither be elated with joy nor be depressed with sorrow."
+      ]
+    }
+  },
+  {
+    "id": "mbh-12-276-nothing-of-mine",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Shanti Parva",
+    "section_title": "Nothing of mine will burn",
+    "speaker": "Bhishma, quoting King Janaka",
+    "citation_label": "Mahabharata · Shanti Parva, section 276",
+    "translation": "I have nothing (in this world), yet I live in great happiness. If the whole of Mithila (which is said to be my kingdom) burn in a conflagration, nothing of mine will be burnt down. … As the horns of a cow grow with the growth of the cow itself, after the same manner the thirst for wealth increases with increasing acquisitions of wealth.",
+    "commentary_summary": "Asked how to be rid of the thirst for wealth, Bhishma recalls King Janaka: he owns nothing, yet lives happily, and if his city burned, nothing of his would burn.",
+    "themes": [
+      "detachment",
+      "possessions",
+      "desire"
+    ],
+    "life_topics": [
+      "money",
+      "contentment"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha12.txt",
+      "ganguli_section": "CCLXXVI",
+      "fragments": [
+        "I have nothing (in this world), yet I live in great happiness. If the whole of Mithila (which is said to be my kingdom) burn in a conflagration, nothing of mine will be burnt down.",
+        "As the horns of a cow grow with the growth of the cow itself, after the same manner the thirst for wealth increases with increasing acquisitions of wealth."
+      ]
+    }
+  },
+  {
+    "id": "mbh-3-2-in-contact-with-the-world",
+    "source_edition": "The Mahabharata, translated by Kisari Mohan Ganguli (1883–1896), public domain",
+    "translation_by": "Kisari Mohan Ganguli (1883–1896)",
+    "review_status": "source",
+    "original_language": "sanskrit",
+    "editorial_confidence": "high",
+    "scripture_name": "Mahabharata",
+    "tradition": "Itihasa",
+    "book": "Vana Parva",
+    "section_title": "Free while in the world",
+    "speaker": "Saunaka",
+    "citation_label": "Mahabharata · Vana Parva, section 2",
+    "translation": "He cannot be regarded to have renounced the world who hath merely withdrawn from worldly possessions. He, however, who though in actual contact with the world regardeth its faults, may be said to have truly renounced the world.",
+    "commentary_summary": "As Yudhishthira sets out into exile, the sage Saunaka tells him that real renunciation is not walking away from things but seeing clearly while among them.",
+    "themes": [
+      "detachment",
+      "freedom",
+      "renunciation"
+    ],
+    "life_topics": [
+      "wellbeing",
+      "career",
+      "relationships"
+    ],
+    "source_check": {
+      "raw": "raw/mahatxt_extracted/maha03.txt",
+      "ganguli_section": "II",
+      "fragments": [
+        "He cannot be regarded to have renounced the world who hath merely withdrawn from worldly possessions. He, however, who though in actual contact with the world regardeth its faults, may be said to have truly renounced the world."
+      ]
+    }
+  }
+]

@@ -43,14 +43,14 @@ export default function OnboardingNewS13() {
     <OnboardingNewScreen glow="top" glowIntensity={0.16}>
       <View className="flex-1 items-center justify-center gap-8 px-8">
         <Animated.View entering={FadeIn.delay(150).duration(600)} className="items-center gap-3.5">
-          <Text className="text-center font-manrope-bold text-[10px] uppercase tracking-[4px] text-obn-gold">
+          <Text className="text-center font-manrope-bold text-[11px] uppercase tracking-[4px] text-obn-gold">
             {name} · recorded at birth
           </Text>
-          <Text className="text-center font-serif-medium text-[46px] leading-[50px] text-obn-text">
+          <Text className="text-center font-serif-medium text-[51px] leading-[55px] text-obn-text">
             {nakshatraLead ? `${nakshatraLead}\n` : ''}
             <Text className="font-serif-medium-italic text-obn-gold">{nakshatraLast}</Text>
           </Text>
-          <Text className="text-center font-manrope-bold text-[10px] uppercase tracking-[3px] text-obn-muted-dim">
+          <Text className="text-center font-manrope-bold text-[11px] uppercase tracking-[3px] text-obn-muted-dim">
             Nakshatra
           </Text>
         </Animated.View>
@@ -58,20 +58,20 @@ export default function OnboardingNewS13() {
         <Animated.View entering={FadeIn.delay(500).duration(600)} className="w-full max-w-[300px]">
           {ledger.map((row, i) => (
             <View key={row.label} className={`flex-row items-baseline justify-between border-t border-obn-gold-border-soft py-[11px] ${i === ledger.length - 1 ? 'border-b' : ''}`}>
-              <Text className="font-manrope-bold text-[10px] uppercase tracking-[2px] text-obn-muted-dim">{row.label}</Text>
-              <Text className="font-serif-medium text-[18px] text-obn-text">{row.value}</Text>
+              <Text className="font-manrope-bold text-[11px] uppercase tracking-[2px] text-obn-muted-dim">{row.label}</Text>
+              <Text className="font-serif-medium text-[20px] text-obn-text">{row.value}</Text>
             </View>
           ))}
         </Animated.View>
 
         <Animated.View entering={FadeIn.delay(650).duration(600)} className="max-w-[300px]">
-          <Text className="text-center font-manrope text-[14px] leading-[21px] text-obn-muted">
+          <Text className="text-center font-manrope text-[15px] leading-[23px] text-obn-muted">
             {chart.insight}
           </Text>
         </Animated.View>
 
         <Animated.View entering={FadeIn.delay(750).duration(600)}>
-          <Text className="text-center font-serif-regular-italic text-[17px] leading-[24px] text-obn-gold">
+          <Text className="text-center font-serif-regular-italic text-[19px] leading-[26px] text-obn-gold">
             This is the first page of your book.{'\n'}There will be more.
           </Text>
         </Animated.View>

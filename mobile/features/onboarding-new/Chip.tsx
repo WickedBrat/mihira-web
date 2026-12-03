@@ -25,12 +25,12 @@ export function Chip({ label, active, onPress, shape = 'pill', showCheck = true,
     >
       {active && showCheck ? (
         <Animated.View entering={ZoomIn.duration(180)}>
-          <Text className="text-[11px] text-obn-gold">✦</Text>
+          <Text className="text-[12px] text-obn-gold">✦</Text>
         </Animated.View>
       ) : null}
       <Text
         numberOfLines={2}
-        className={`text-center font-manrope-semibold ${isPill ? 'text-[15px]' : 'text-[13px]'} ${
+        className={`text-center font-manrope-semibold ${isPill ? 'text-[17px]' : 'text-[14px]'} ${
           active ? 'text-obn-text' : 'text-obn-muted'
         }`}
       >

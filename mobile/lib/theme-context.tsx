@@ -81,7 +81,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     if (preference === 'light') return false;
     if (preference === 'dark') return true;
     // osScheme can be null on platforms that don't report a preference.
-    // Defaulting null → dark matches Aksha's dark-first design.
+    // Defaulting null → dark matches Mihira's dark-first design.
     return osScheme !== 'light';
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preference, osScheme]);

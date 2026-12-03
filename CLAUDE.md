@@ -46,7 +46,7 @@ lib/                # theme.ts, typography.ts, supabase.ts, usage.ts
 
 ## Key Gotchas
 
-- **FONT_SCALE = 1.14**: All font sizes go through `scaleFont()` in `lib/typography.ts` — don't hardcode raw font sizes
+- **FONT_SCALE = 1.1**: Text size is scaled globally. Tailwind `text-*`/`leading-*` classes are scaled in `mobile/tailwind.config.js`; StyleSheet font sizes go through `scaleFont()` in `mobile/lib/typography.ts`. Arbitrary `text-[Npx]` classes are written at the already-scaled size. Keep both FONT_SCALE constants in sync.
 - **Supabase auth**: `lib/auth.tsx` owns session state; use `getSupabaseClient()` for database calls so the persisted Supabase session is attached automatically
 - **Onboarding palette**: Onboarding uses separate warm `OB` palette (saffron/gold), not the main dark theme
 - **Date pickers**: Platform-split — Android uses `DateTimePickerAndroid.open`, iOS uses custom bottom-sheet
