@@ -46,6 +46,7 @@ import { useFocusEffect } from 'expo-router';
 import { analytics } from '@/lib/analytics';
 import { posthog } from '@/lib/posthog';
 import { deriveMoonProfileFromBirthDt } from '@core/vedic/moonProfile';
+import { useBirthCoords } from '@/features/profile/useBirthCoords';
 import { clearAskState } from '@/lib/askStorage';
 import { clearNaradState } from '@/lib/naradStorage';
 import { clearOnboardingCompleted } from '@/lib/onboardingStatus';
@@ -132,7 +133,8 @@ export default function ProfileScreen() {
   const displayName = getProfileDisplayName(profile.name, user?.firstName, user?.lastName);
   const initials = getProfileInitials(profile.name, user?.firstName, user?.lastName);
   const zodiacSign = getZodiacSign(profile.birth_dt);
-  const moonProfile = deriveMoonProfileFromBirthDt(profile.birth_dt);
+  const birthCoords = useBirthCoords(profile.birth_place);
+  const moonProfile = deriveMoonProfileFromBirthDt(profile.birth_dt, birthCoords);
   const userIdLabel = signedIn ? (userId?.slice(0, 8) ?? '—') : '—';
   const identityEmail = user?.primaryEmailAddress?.emailAddress ?? '';
 

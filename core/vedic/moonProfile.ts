@@ -1,6 +1,6 @@
 import { parseBirthDt, toJDE, toSidereal } from './ayanamsha';
 import { moonTropicalLongitude } from './ephemeris';
-import { getNakshatra } from './chart';
+import { birthInstantUTC, getNakshatra } from './chart';
 import { SIGNS, type SignName } from './types';
 
 export interface MoonProfile {
@@ -8,50 +8,35 @@ export interface MoonProfile {
   rashi: SignName;
 }
 
-const DEFAULT_MOON_PROFILE: MoonProfile = {
-  nakshatra: 'Ashwini',
-  rashi: 'Aries',
-};
-
-export function deriveMoonProfile(
-  birthDate: Date,
-  birthTime: Date,
-  unknownTime = false
-): MoonProfile {
-  try {
-    const dateTime = new Date(birthDate);
-    dateTime.setHours(birthTime.getHours(), birthTime.getMinutes(), 0, 0);
-
-    const hourUT = unknownTime
-      ? 6
-      : dateTime.getUTCHours() + dateTime.getUTCMinutes() / 60;
-    const jde = toJDE(
-      dateTime.getUTCFullYear(),
-      dateTime.getUTCMonth() + 1,
-      dateTime.getUTCDate(),
-      hourUT
-    );
-    const moonSid = toSidereal(moonTropicalLongitude(jde), jde);
-    const rashiIndex = Math.floor(moonSid / 30) % 12;
-
-    return {
-      nakshatra: getNakshatra(moonSid),
-      rashi: SIGNS[rashiIndex] ?? 'Aries',
-    };
-  } catch {
-    return DEFAULT_MOON_PROFILE;
-  }
+/** Moon nakshatra and rashi at a UTC instant. */
+export function moonProfileAt(utcMs: number): MoonProfile {
+  const d = new Date(utcMs);
+  const hourUT = d.getUTCHours() + d.getUTCMinutes() / 60;
+  const jde = toJDE(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), hourUT);
+  const moonSid = toSidereal(moonTropicalLongitude(jde), jde);
+  return {
+    nakshatra: getNakshatra(moonSid),
+    rashi: SIGNS[Math.floor(moonSid / 30) % 12] ?? 'Aries',
+  };
 }
 
-export function deriveMoonProfileFromBirthDt(birthDt: string): MoonProfile | null {
+/**
+ * Moon profile from a `DD/MM/YYYY, h:mm AM/PM` birth string. With the birthplace's coordinates
+ * the time is read in that place's time zone; without them, in the device's time zone.
+ */
+export function deriveMoonProfileFromBirthDt(
+  birthDt: string,
+  birthCoords?: { lat: number; lng: number } | null
+): MoonProfile | null {
   if (!birthDt) return null;
 
   try {
     const { year, month, day, hour, minute } = parseBirthDt(birthDt);
-    const birthDate = new Date(year, month - 1, day);
-    const birthTime = new Date(year, month - 1, day, hour, minute);
-
-    return deriveMoonProfile(birthDate, birthTime);
+    const utcMs = birthCoords
+      ? birthInstantUTC(year, month, day, hour, minute, birthCoords.lat, birthCoords.lng)
+      : new Date(year, month - 1, day, hour, minute).getTime();
+    if (Number.isNaN(utcMs)) return null;
+    return moonProfileAt(utcMs);
   } catch {
     return null;
   }

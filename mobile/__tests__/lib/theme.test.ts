@@ -34,9 +34,9 @@ describe('theme — light palette', () => {
 
 describe('theme — shared', () => {
   it('exports the app font names', () => {
-    expect(fonts.headline).toBe('CormorantGaramond_600SemiBold');
+    expect(fonts.headline).toBe('Fraunces_500Medium');
     expect(fonts.body).toBe('GoogleSans_400Regular');
-    expect(fonts.brand).toBe('CormorantGaramond_600SemiBold');
+    expect(fonts.brand).toBe('Fraunces_500Medium');
   });
   it('Colors type has surface token', () => {
     const c: Colors = darkColors;

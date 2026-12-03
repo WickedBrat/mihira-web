@@ -1,4 +1,4 @@
-import type { BirthChart, SignName } from '../vedic/types';
+import type { BirthChart } from '../vedic/types';
 import type { TransitSnapshot } from '../vedic/transits';
 import type {
   AskContextV2,
@@ -107,18 +107,9 @@ export const DAILY_SCHEMA: JsonSchema = obj({
   ),
 });
 
-interface DailyPromptMoonProfile {
-  nakshatra?: string;
-  rashi?: SignName;
-}
-
-export function buildDailyPrompt(
-  chart: BirthChart,
-  moonProfile: DailyPromptMoonProfile,
-  today: DailyTodayContext,
-): string {
-  const moonNakshatra = moonProfile.nakshatra ?? chart.nakshatra;
-  const moonRashi = moonProfile.rashi ?? chart.planets.find((planet) => planet.name === 'Moon')?.sign ?? 'unknown';
+export function buildDailyPrompt(chart: BirthChart, today: DailyTodayContext): string {
+  const moonNakshatra = chart.nakshatra;
+  const moonRashi = chart.planets.find((planet) => planet.name === 'Moon')?.sign ?? 'unknown';
   const transitMoon = today.transits.planets.find((p) => p.name === 'Moon');
 
   const windows = today.windows.length

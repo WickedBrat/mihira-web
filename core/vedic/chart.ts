@@ -5,7 +5,29 @@ import {
 } from './ephemeris';
 import { signIndex, signName, wholeSignHouse } from './houses';
 import { getCurrentDasha } from './dasha';
+import { timeZoneForCoordinates, utcOffsetMinutes } from './timeZone';
 import { SIGNS, type BirthChart, type PlanetName, type PlanetPosition } from './types';
+
+/**
+ * UTC instant (ms) of a wall-clock birth time at a place. Uses the place's real time zone
+ * (e.g. IST is +5:30, not the +5:08 that Delhi's longitude gives), including DST and
+ * historical offsets. Falls back to local mean time (longitude / 15) if the lookup fails.
+ */
+export function birthInstantUTC(
+  year: number, month: number, day: number, hour: number, minute: number,
+  lat: number, lng: number
+): number {
+  const wallAsUTC = Date.UTC(year, month - 1, day, hour, minute);
+  try {
+    const tz = timeZoneForCoordinates(lat, lng);
+    // The offset depends on the instant; one refinement settles it except inside a DST gap.
+    let utc = wallAsUTC - utcOffsetMinutes(wallAsUTC, tz) * 60000;
+    utc = wallAsUTC - utcOffsetMinutes(utc, tz) * 60000;
+    return utc;
+  } catch {
+    return wallAsUTC - (lng / 15) * 3600000;
+  }
+}
 
 export async function buildBirthChart(
   birthDt: string,
@@ -13,9 +35,9 @@ export async function buildBirthChart(
   lng: number
 ): Promise<BirthChart> {
   const { year, month, day, hour, minute } = parseBirthDt(birthDt);
-  const utOffset = lng / 15;
-  const hourUT = hour + minute / 60 - utOffset;
-  const jde = toJDE(year, month, day, hourUT);
+  const utc = new Date(birthInstantUTC(year, month, day, hour, minute, lat, lng));
+  const hourUT = utc.getUTCHours() + utc.getUTCMinutes() / 60;
+  const jde = toJDE(utc.getUTCFullYear(), utc.getUTCMonth() + 1, utc.getUTCDate(), hourUT);
 
   const sunSid    = toSidereal(sunTropicalLongitude(jde), jde);
   const moonSid   = toSidereal(moonTropicalLongitude(jde), jde);
@@ -50,7 +72,7 @@ export async function buildBirthChart(
     house: wholeSignHouse(signIndex(lng), lagnaSignIdx),
   }));
 
-  const birthDate = new Date(Date.UTC(year, month - 1, day, Math.round(hourUT)));
+  const birthDate = utc;
   const nakshatra = getNakshatra(moonSid);
   const currentDasha = getCurrentDasha(moonSid, birthDate, new Date());
 

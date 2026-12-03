@@ -43,10 +43,10 @@ const response: ScriptureGuideResponse = {
 };
 
 describe('ScriptureAnswerCard', () => {
-  it('shows guidance, visible sources, and expandable interpretation', () => {
+  it('shows the answer and first step up front, with sources and interpretation collapsed', () => {
     const screen = render(
       <ScriptureAnswerCard
-        response={response}
+        response={{ ...response, action_steps: ['Finish one concrete task today.', 'Tell one person.'] }}
         savedSourceIds={new Set()}
         onToggleSavedPassage={jest.fn()}
         onUseFollowUpPrompt={jest.fn()}
@@ -54,13 +54,21 @@ describe('ScriptureAnswerCard', () => {
     );
 
     expect(screen.getByText('Act Without Clinging')).toBeTruthy();
-    expect(screen.getByText('Bhagavad Gita 2.47')).toBeTruthy();
     expect(screen.getByText(/Finish one concrete task today\./)).toBeTruthy();
+    expect(screen.queryByText('Tell one person.')).toBeNull();
+    expect(screen.queryByText('Bhagavad Gita 2.47')).toBeNull();
     expect(screen.queryByText('The cited texts turn the focus from control to dharmic action.')).toBeNull();
-
-    fireEvent.press(screen.getByText('Why these apply'));
-    expect(screen.getByText('The cited texts turn the focus from control to dharmic action.')).toBeTruthy();
-
     expect(screen.getByText('What does the Gita say about fear?')).toBeTruthy();
+
+    fireEvent.press(screen.getByText('+1 more'));
+    expect(screen.getByText('Tell one person.')).toBeTruthy();
+
+    fireEvent.press(screen.getByText('Sources · 1'));
+    expect(screen.getByText('Bhagavad Gita 2.47')).toBeTruthy();
+
+    fireEvent.press(screen.getByText('Why this applies'));
+    expect(screen.getByText('The cited texts turn the focus from control to dharmic action.')).toBeTruthy();
+    // Opening one section closes the other.
+    expect(screen.queryByText('Bhagavad Gita 2.47')).toBeNull();
   });
 });

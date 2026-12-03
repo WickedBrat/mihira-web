@@ -21,7 +21,7 @@ interface SourceCardProps {
   isSaved: boolean;
   onToggleSaved: (source: ScriptureSource) => void;
   /**
-   * answer (Ask, default): why it was chosen, two lines of translation, the full passage on request.
+   * answer (Ask, default): citation and a one-line reason; tap for the full passage and save.
    * lesson (Gurukul): the full passage always shown, with its reference translation; no retrieval
    * confidence, since nothing was retrieved.
    */
@@ -29,19 +29,75 @@ interface SourceCardProps {
   reference?: ReferenceTranslation | null;
 }
 
-export function SourceCard({ source, isSaved, onToggleSaved, variant = 'answer', reference }: SourceCardProps) {
-  const lesson = variant === 'lesson';
-  const [toggled, setToggled] = useState(false);
-  const expanded = lesson || toggled;
+export function SourceCard(props: SourceCardProps) {
+  return props.variant === 'lesson' ? <LessonSourceCard {...props} /> : <CompactSourceCard {...props} />;
+}
+
+/**
+ * Ask answers: one line of citation and one line of why, collapsed. Tapping opens the full
+ * passage, the reason in full, and the save button.
+ */
+function CompactSourceCard({ source, isSaved, onToggleSaved }: SourceCardProps) {
+  const [expanded, setExpanded] = useState(false);
+  const heading = source.citation_label.startsWith(source.scripture)
+    ? source.citation_label
+    : `${source.scripture} · ${source.citation_label}`;
 
   return (
-    <Animated.View
-      layout={SOURCE_LAYOUT_TRANSITION}
-      className="py-2"
-    >
+    <Animated.View layout={SOURCE_LAYOUT_TRANSITION} className="py-2">
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ expanded }}
+        onPress={() => {
+          const next = !expanded;
+          setExpanded(next);
+          if (next) {
+            analytics.askSourceExpanded({ source_id: source.id, scripture: source.scripture });
+          }
+        }}
+        className="gap-1"
+      >
+        <Text className="font-headline text-base leading-6 text-on-surface">{heading}</Text>
+        <Text
+          className="font-body text-sm leading-5 text-on-surface-variant"
+          numberOfLines={expanded ? undefined : 1}
+        >
+          {source.relevance_reason}
+        </Text>
+      </Pressable>
+
+      {expanded ? (
+        <Animated.View
+          layout={SOURCE_LAYOUT_TRANSITION}
+          entering={FadeInDown.duration(220)}
+          exiting={FadeOutUp.duration(180)}
+          className="mt-3 gap-3"
+        >
+          <PassageText
+            id={source.id}
+            originalText={source.original_text}
+            transliteration={source.transliteration}
+            translation={source.translation}
+            size="answer"
+          />
+          <View className="flex-row items-center justify-between gap-3">
+            <Text className="font-label text-xs uppercase tracking-[1px] text-outline">
+              Retrieval Confidence {source.confidence}
+            </Text>
+            <SavedPassageButton isSaved={isSaved} onPress={() => onToggleSaved(source)} />
+          </View>
+        </Animated.View>
+      ) : null}
+    </Animated.View>
+  );
+}
+
+function LessonSourceCard({ source, isSaved, onToggleSaved, reference }: SourceCardProps) {
+  return (
+    <View className="py-2">
       <View className="gap-2">
-        {/* In lessons the citation already names the scripture ("Mahabharata · Udyoga Parva…"): no label above it. */}
-        {variant === 'lesson' && source.citation_label.startsWith(source.scripture) ? null : (
+        {/* The citation usually already names the scripture ("Mahabharata · Udyoga Parva…"): no label above it then. */}
+        {source.citation_label.startsWith(source.scripture) ? null : (
           <Text className="font-label text-xs uppercase tracking-[1.3px] text-secondary-dim">
             {source.scripture}
           </Text>
@@ -50,55 +106,22 @@ export function SourceCard({ source, isSaved, onToggleSaved, variant = 'answer',
         <Text className="font-body text-lg leading-8 text-on-surface">
           {source.relevance_reason}
         </Text>
-        {lesson ? null : (
-          <Text className="font-body text-lg leading-8 text-on-surface-variant" numberOfLines={2}>
-            {source.translation}
-          </Text>
-        )}
       </View>
 
-      <View className={`mt-3 flex-row items-center gap-3 ${lesson ? 'justify-end' : 'justify-between'}`}>
-        {lesson ? null : (
-        <Pressable
-          onPress={() => {
-            const next = !toggled;
-            setToggled(next);
-            if (next) {
-              analytics.askSourceExpanded({ source_id: source.id, scripture: source.scripture });
-            }
-          }}
-          className="self-start px-0.5 py-1"
-        >
-          <Text className="font-label text-xs uppercase tracking-[1px] text-secondary-dim">
-            {expanded ? 'Hide Full Passage' : 'Read Full Passage'}
-          </Text>
-        </Pressable>
-        )}
+      <View className="mt-3 flex-row items-center justify-end gap-3">
         <SavedPassageButton isSaved={isSaved} onPress={() => onToggleSaved(source)} />
       </View>
 
-      {expanded ? (
-        <Animated.View
-          layout={SOURCE_LAYOUT_TRANSITION}
-          entering={FadeInDown.duration(220)}
-          exiting={FadeOutUp.duration(180)}
-          className="mt-4 gap-4"
-        >
-          <PassageText
-            id={source.id}
-            originalText={source.original_text}
-            transliteration={source.transliteration}
-            translation={source.translation}
-            reference={reference}
-            size={lesson ? 'lesson' : 'answer'}
-          />
-          {lesson ? null : (
-          <Text className="font-label text-xs uppercase tracking-[1px] text-outline">
-            Retrieval Confidence {source.confidence}
-          </Text>
-          )}
-        </Animated.View>
-      ) : null}
-    </Animated.View>
+      <View className="mt-4 gap-4">
+        <PassageText
+          id={source.id}
+          originalText={source.original_text}
+          transliteration={source.transliteration}
+          translation={source.translation}
+          reference={reference}
+          size="lesson"
+        />
+      </View>
+    </View>
   );
 }

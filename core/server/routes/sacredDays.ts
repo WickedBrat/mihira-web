@@ -7,7 +7,7 @@
 // mantra, rituals, image_url) so the app shows both the same way; ids are strings like
 // "diwali-2026-11-08". The text is written once per observance by Claude and cached.
 //
-// Imports nothing that needs tz-lookup: the app's own server bundle (Metro) can't load it.
+// Imports nothing that needs tz-lookup, to keep this route's bundle small.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { serverErrorResponse } from '../errorResponse';
 import { isValidTimeZone, resolveLocation } from '../location';

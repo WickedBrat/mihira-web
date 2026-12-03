@@ -34,7 +34,7 @@ describe('SourceCard', () => {
     expect(screen.getByText('It addresses action without attachment.')).toBeTruthy();
     expect(screen.queryByText('Retrieval Confidence high')).toBeNull();
 
-    fireEvent.press(screen.getByText('Read Full Passage'));
+    fireEvent.press(screen.getByText('Bhagavad Gita 2.47'));
     expect(screen.getByText('Retrieval Confidence high')).toBeTruthy();
     expect(screen.getByText(/कर्म/)).toBeTruthy();
     expect(screen.getByText('karmany evadhikaras te ma phalesu kadacana')).toBeTruthy();

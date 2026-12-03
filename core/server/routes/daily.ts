@@ -14,13 +14,11 @@ import {
 import { serverErrorResponse } from '../errorResponse';
 import { resolveLocation, type LocationHints, type RequestLocation } from '../location';
 import type { DailyFocusArea } from '../../types/dailyAlignment';
-import type { BirthChart, MuhuratWindow, SignName } from '../../vedic/types';
+import type { BirthChart, MuhuratWindow } from '../../vedic/types';
 
 interface DailyBody extends LocationHints {
   birthDt: string;
   birthPlace: string;
-  nakshatra?: string;
-  rashi?: SignName;
 }
 
 interface ModelFocusArea {
@@ -111,7 +109,7 @@ export function toFocusAreas(model: ModelFocusArea[], windows: DailyWindow[]): D
 export async function handleDailyWisdomRequest(request: Request): Promise<Response> {
   try {
     const body = await request.json() as DailyBody;
-    const { birthDt, birthPlace, nakshatra, rashi } = body;
+    const { birthDt, birthPlace } = body;
 
     if (!birthDt || !birthPlace) {
       return Response.json({ error: 'birthDt and birthPlace are required' }, { status: 400 });
@@ -124,7 +122,7 @@ export async function handleDailyWisdomRequest(request: Request): Promise<Respon
 
     const raw = await claudeChat([
       { role: 'system', content: DAILY_SYSTEM },
-      { role: 'user', content: buildDailyPrompt(chart, { nakshatra, rashi }, today) },
+      { role: 'user', content: buildDailyPrompt(chart, today) },
     ], { schema: DAILY_SCHEMA });
 
     let parsed: { focusAreas: ModelFocusArea[] };

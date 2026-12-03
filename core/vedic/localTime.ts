@@ -1,6 +1,6 @@
 // core/vedic/localTime.ts
 // Local-calendar helpers built on Intl. Kept apart from timeZone.ts so code that only needs these
-// (the festival engine) doesn't pull in tz-lookup, which the app's own server bundle can't load.
+// (the festival engine) don't pull in tz-lookup's ~70KB of zone data.
 
 const partsCache = new Map<string, Intl.DateTimeFormat>();
 function formatter(timeZone: string): Intl.DateTimeFormat {

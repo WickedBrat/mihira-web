@@ -8,7 +8,6 @@ import {
   getDailyAlignmentProfileKey,
   saveCachedDailyAlignment,
 } from '@/lib/dailyAlignmentStorage';
-import { deriveMoonProfileFromBirthDt } from '@core/vedic/moonProfile';
 
 interface DailyAlignmentState {
   chart: BirthChart | null;
@@ -28,7 +27,6 @@ export function useDailyAlignment(): DailyAlignmentState {
     if (!profile.birth_dt || !profile.birth_place) return;
 
     const profileKey = getDailyAlignmentProfileKey(profile.birth_dt, profile.birth_place);
-    const moonProfile = deriveMoonProfileFromBirthDt(profile.birth_dt);
     let isCancelled = false;
 
     const loadDailyAlignment = async () => {
@@ -57,8 +55,6 @@ export function useDailyAlignment(): DailyAlignmentState {
           body: JSON.stringify({
             birthDt: profile.birth_dt,
             birthPlace: profile.birth_place,
-            nakshatra: moonProfile?.nakshatra,
-            rashi: moonProfile?.rashi,
           }),
         });
         const contentType = response.headers.get('content-type') ?? '';

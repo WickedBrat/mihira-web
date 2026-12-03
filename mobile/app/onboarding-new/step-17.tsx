@@ -10,7 +10,6 @@ import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
 import { PrimaryButton, ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { getOnboardingNewData } from '@/lib/onboardingNewStore';
 import { formatBirthDateTime, mergeDateAndTime } from '@/features/profile/utils';
-import { deriveMoonProfile } from '@core/vedic/moonProfile';
 import { apiFetch } from '@/lib/apiFetch';
 import type { DailyFocusArea } from '@core/types/dailyAlignment';
 import { useDailyArth } from '@/features/daily/useDailyArth';
@@ -20,7 +19,6 @@ async function fetchFocusAreas(): Promise<DailyFocusArea[]> {
   if (!stored.birthPlace.trim()) return [];
 
   const birthDt = formatBirthDateTime(mergeDateAndTime(stored.birthDate, stored.birthTime));
-  const moon = deriveMoonProfile(stored.birthDate, stored.birthTime, stored.unknownBirthTime);
 
   const response = await apiFetch('/api/wisdom/daily', {
     method: 'POST',
@@ -28,8 +26,6 @@ async function fetchFocusAreas(): Promise<DailyFocusArea[]> {
     body: JSON.stringify({
       birthDt,
       birthPlace: stored.birthPlace,
-      nakshatra: moon?.nakshatra,
-      rashi: moon?.rashi,
     }),
   });
   const data = await response.json();
