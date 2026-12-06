@@ -11,6 +11,8 @@ import { ArrowLeft, CheckCircle2, Feather, Flame, Sparkles } from 'lucide-react-
 import { ConstellationLoader } from '@/components/ui/ConstellationLoader';
 import { Text } from '@/components/ui/Text';
 import { getDailyArthReflection } from '@/lib/dailyArthReflectionClient';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { resolveRequestErrorKind, type RequestErrorKind } from '@/lib/requestError';
 import { isReflectionDoneOn, markReflectionDone } from '@/lib/reflectionDone';
 import { recordVowPart } from '@/lib/vow';
 import { analytics } from '@/lib/analytics';
@@ -87,7 +89,9 @@ export default function DailyArthReflectScreen() {
   const initialReflection = useMemo(() => parseInitialReflection(params.reflection), [params.reflection]);
   const [reflection, setReflection] = useState<DailyArthReflection | null>(initialReflection);
   const [isLoading, setIsLoading] = useState(!initialReflection);
-  const [error, setError] = useState<string | null>(null);
+  // 'none': this quote has no reflection (nothing to retry); otherwise why loading it failed.
+  const [error, setError] = useState<RequestErrorKind | 'none' | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [isDoneToday, setIsDoneToday] = useState(false);
 
   useEffect(() => {
@@ -127,7 +131,7 @@ export default function DailyArthReflectScreen() {
       }
 
       if (!quoteId || quoteId <= 0) {
-        setError('Reflection is unavailable for this quote.');
+        setError('none');
         setIsLoading(false);
         return;
       }
@@ -139,9 +143,9 @@ export default function DailyArthReflectScreen() {
         const nextReflection = await getDailyArthReflection({ quoteId, quote, source });
         if (!isCancelled) setReflection(nextReflection);
       } catch (err) {
-        if (!isCancelled) {
-          setError(err instanceof Error ? err.message : 'Reflection unavailable');
-        }
+        console.error('[daily-arth] reflection failed:', err);
+        const kind = await resolveRequestErrorKind(err);
+        if (!isCancelled) setError(kind);
       } finally {
         if (!isCancelled) setIsLoading(false);
       }
@@ -152,7 +156,7 @@ export default function DailyArthReflectScreen() {
     return () => {
       isCancelled = true;
     };
-  }, [initialReflection, quote, quoteId, source]);
+  }, [initialReflection, quote, quoteId, source, attempt]);
 
   return (
     <SafeAreaView className="flex-1 bg-background" edges={['top']}>
@@ -218,13 +222,22 @@ export default function DailyArthReflectScreen() {
             <View className="items-center justify-center py-12">
               <ConstellationLoader size={150} message="Preparing your reflection..." />
             </View>
-          ) : error ? (
+          ) : error === 'none' ? (
             <ReflectionSection
               icon={<Flame size={17} color={colors.secondaryFixed} />}
               title="Reflection unavailable"
             >
-              <Text className="font-body text-base leading-7 text-on-surface-variant">{error}</Text>
+              <Text className="font-body text-base leading-7 text-on-surface-variant">
+                Reflection is unavailable for this quote.
+              </Text>
             </ReflectionSection>
+          ) : error ? (
+            <ErrorState
+              kind={error}
+              title={error === 'offline' ? undefined : 'Couldn’t prepare your reflection'}
+              message={error === 'offline' ? 'Reflections are written fresh each day. Connect to read today’s.' : undefined}
+              onRetry={() => setAttempt((a) => a + 1)}
+            />
           ) : reflection ? (
             <>
               <ReflectionSection

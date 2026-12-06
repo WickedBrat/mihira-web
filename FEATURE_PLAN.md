@@ -1,8 +1,8 @@
 # Mihira feature plan
 
-Last updated: 2026-11-29 (phases added). Everything here was worked out against the repo at commit `4d82f003ad758127703fd494b7ae2c2b678ae249` (master). File paths and line counts refer to that commit; check them again before starting, since the code may have moved on.
+Last updated: 2026-12-06 (F9 scoped). Phases added 2026-11-29. Everything here was worked out against the repo at commit `4d82f003ad758127703fd494b7ae2c2b678ae249` (master). File paths and line counts refer to that commit; check them again before starting, since the code may have moved on.
 
-This file has two parts. "Phased plan" says what to build in which order, split into database, backend and app work. "Feature details" describes each feature (F1 to F10): the current state of the code, what "done" means, decisions, and how to check it. Features 1 to 8 are scoped (Gurukul still needs your verse choices); 9 and 10 are earlier ideas. The last section lists ideas that were considered and dropped.
+This file has two parts. "Phased plan" says what to build in which order, split into database, backend and app work. "Feature details" describes each feature (F1 to F10): the current state of the code, what "done" means, decisions, and how to check it. Features 1 to 9 are scoped (Gurukul still needs your verse choices; F9 still needs its event rule sources reviewed); 10 is an earlier idea. The last section lists ideas that were considered and dropped.
 
 ## How to build and test
 
@@ -100,7 +100,7 @@ New user data that has to follow the account and work offline. Both features sha
 ### Later (ideas, not scoped)
 
 - Fill `aksha_calendar` from the festival engine, so sacred days and reminders are computed rather than typed in. (F8 + F5)
-- Muhurat by real panchang rules and the user's chart. (F9)
+- Sacred Timing as a personal planner (free Calendar, Plus For you, Plan with save to calendar), muhurat by real panchang rules and the user's chart. Scoped in F9; its four steps can each ship on their own. (F9)
 - Birth chart time zone and stored coordinates. (F10)
 
 ---
@@ -330,11 +330,96 @@ New user data that has to follow the account and work offline. Both features sha
 
 ---
 
-## 9. Muhurat chosen by real panchang rules and the user's own chart (idea, not scoped in detail)
+## 9. Sacred Timing becomes a personal planner: Calendar, For you, Plan (scoped 2026-12-06, tiers revised the same day)
 
-**Today.** `core/vedic/muhurat.ts` computes only Chaughadiya, Abhijit, sunrise/sunset and tithi. No Rahu Kaal, Yamaganda or Gulika, and no nakshatra or yoga per window. Tithi and event-fit scoring exist only as prose rules in `MUHURAT_RANK_SYSTEM` (`core/ai/prompts.ts`), and Claude ranks the windows. `features/muhurat/useMuhurat.ts` sends only the event description, dates and time zone, so results aren't personalised (`getNakshatra` exists in `core/vedic/chart.ts`; the daily route already receives nakshatra and rashi).
+**Why.** Sacred Timing today is one free-text box and a date range, answered by Claude ranking Chaughadiya windows. It is a one-off tool people open a few times a year, it ignores the birth chart onboarding collects, and it misses the basics a panchang user expects (no Rahu Kaal). Mihira Panchang (mihira.app, a different company, Mihira LLP, App Store id6824645352) already ships a city-accurate day timeline with a reason and source per period, an occasion planner with uncertain edges marked, and tithi-based family dates, but deliberately no birth chart. align27 personalises by chart but shows a colour-coded calendar without the rule behind each window. The gap neither covers: city-accurate, sourced, and personal. The tab becomes a planner: a free city calendar everyone can use, a personal layer for Plus, and the existing event finder as one part, whose results can be saved to the calendar.
 
-**Idea.** Exclude Rahu Kaal, Yamaganda and Gulika; compute the nakshatra per window; event-type rules (marriage, griha pravesh, vehicle, business) in code; Tara Bala and Chandra Bala from the user's moon nakshatra and rashi; deterministic scoring with Claude only explaining; reasons shown in `app/(tabs)/muhurat.tsx`. Keep festival naming as it is.
+**Today.**
+- `core/vedic/muhurat.ts` computes only Chaughadiya, Abhijit, sunrise/sunset (low-precision `ephemeris.ts`) and `getTithiAt`. `getMuhuratWindows` takes `_eventType` and ignores it.
+- `core/vedic/panchang.ts` (from F8) already has precise sunrise (`preciseSunriseSunset`), `tithiAtSunrise`, `nakshatraAt`, `yogaAt`, `isBhadra`, built on `preciseEphemeris.ts`.
+- No Rahu Kaal, Yamaganda, Gulika, Durmuhurta, Brahma muhurta or Hora anywhere in `core/` or `mobile/`.
+- Tithi and event-fit rules exist only as prose in `MUHURAT_RANK_SYSTEM` (`core/ai/prompts.ts`); Claude picks and scores windows (`core/server/routes/muhurat.ts`, `computeLocal`).
+- `features/muhurat/useMuhurat.ts` sends event description, dates and location only. `moonProfile.ts` can derive the user's Moon nakshatra and rashi from `birth_dt`, but uses the ~1° `moonTropicalLongitude`, so a Moon near a nakshatra edge can come out wrong.
+- `app/(tabs)/muhurat.tsx` is a single screen: intention box, date range, "Find Best Windows", results.
+- Usage: 3 muhurat searches per 30 days for free users, counted server-side (F1).
+
+**Done means.**
+
+*Engine (`core/vedic/`, new `timing.ts`, all from `panchang.ts` / `preciseEphemeris.ts`):*
+- `dayPeriods(date, place)` returns, in order, each with start, end, kind, quality (`good` / `avoid` / `neutral`), a one-line reason and a source string:
+  - Rahu Kaal, Yamaganda, Gulika: daytime split into 8 equal parts from local sunrise to sunset, part index by weekday (standard table).
+  - Durmuhurta: daytime split into 15 muhurtas, which ones by weekday.
+  - Abhijit: the 8th of 15 day muhurtas (not noon ± 24 min); flagged weak on Wednesday rather than dropped.
+  - Brahma muhurta: the two muhurtas before sunrise (night split into 15 from previous sunset).
+  - Chaughadiya (day and night) and Hora (24 unequal planetary hours from sunrise, Chaldean order from the weekday lord).
+  - Bhadra (Vishti karana) spans from `isBhadra`, and the tithi, nakshatra and yoga transitions inside the day.
+- `personalBala(at, moonProfile)` returns Tara Bala (count from birth nakshatra to the current one, mod 9; Janma, Vipat, Pratyak, Naidhana = avoid) and Chandra Bala (current Moon rashi counted from birth rashi; 1, 3, 6, 7, 10, 11 = good, 8 = avoid, rest neutral).
+- Moon profile for Bala from `preciseMoonLongitude`, not `moonTropicalLongitude`. Add a precise path in `moonProfile.ts`; leave the existing function's results unchanged for the daily route.
+- `muhurat.ts` keeps its current results (old builds and existing tests); the planner does not call it.
+- Calendar additions to the F8 engine: Purnima and Amavasya dates, and solar and lunar eclipses with local visibility and sutak start (check what `festivals.ts` already returns before adding).
+
+*Event rules (`core/vedic/eventRules.ts`, data not prose):*
+- One entry per event: wedding, griha pravesh, vehicle purchase, business or job start, naming (namakarana), annaprashana, travel, and a generic "important conversation or decision". Each lists allowed and blocked tithis, nakshatras, weekdays, whether night windows are allowed, extra blocks (Bhadra, Rahu Kaal always), and a source per rule.
+- Free text still works: Claude maps it to the nearest event (or generic) and says which one it used.
+
+*Scoring (`core/vedic/planner.ts`):*
+- `findWindows(event, range, place, moonProfile?)`: candidate windows = good Chaughadiya, Abhijit and Hora of the event's lord, minus every `avoid` period, minus anything the event blocks. Score 1–10 from fixed weights (event fit, Tara Bala, Chandra Bala, period quality). Same input, same output.
+- Each window carries its passed and failed checks and an `uncertain` flag when an edge falls within 5 minutes of a tithi or nakshatra change, or within 2 minutes of a period boundary.
+- Without a birth chart, Bala is skipped and the window says so.
+
+*Database (`supabase/migrations/`):*
+- New server-only table for saved muhurats: id, user id, event id or text, start, end, place label, latitude, longitude, time zone, score, checks passed (json), phone calendar event id (nullable, set by the app), created at. Users never read or write it directly; the routes below do. `delete_current_user()` extended to cover it.
+
+*Routes (`core/server/routes/`):*
+- New `timing.ts`: `GET` day periods for a date and place, plus the user's Bala overlay when signed in and a chart exists. No Claude call. Not counted against usage.
+- `muhurat.ts`: when the body has an `event` id (new app), use `findWindows` and ask Claude only for the explanation (`MUHURAT_EXPLAIN_SYSTEM`, short, cites the checks it was given, never changes scores). Without `event` (old builds), behave exactly as today.
+- Calendar: the existing `festivals` and `sacredDays` routes serve the month; responses cached per city (rounded coordinates) and year, since they are the same for every user.
+- Saved muhurats: authenticated list, add and delete (`savedMuhurats.ts`), following the F3 sync approach (offline outbox, merge by id). Saving is free and never counts against usage.
+- Usage: Plan searches keep the 3-per-30-days free limit (unlimited on Plus); calendar, day timeline and For you never count.
+
+*App (`app/(tabs)/muhurat.tsx` and `features/muhurat/`):*
+- Three segments at the top: **Calendar**, **For you**, **Plan**. Calendar opens by default on today's date.
+- Calendar (free): month grid for the user's city with festivals, vrats, Ekadashi (with parana window), Purnima, Amavasya and eclipses, plus the user's saved muhurats marked on their dates. Tap a date for its day view: one vertical timeline (Rahu Kaal, Yamaganda, Gulika, Durmuhurta, Abhijit, Brahma muhurta, Chaughadiya, Hora), scrolled to the current period on today; tap a period for a sheet with reason and source. Tapping a festival opens the existing `/sacred-day/<id>` screen.
+- For you (Plus): the same timeline with each window coloured good / neutral / avoid for the user, plus a short line ("Tara Bala: Sampat, a supportive day for you"). No chart: a prompt to add birth details. Free users see a blurred preview and the paywall.
+- Plan: event chips (from `eventRules`) plus "Something else" (the current free-text box), the date range, results as cards with score, time, passed checks, an "uncertain edge" note where flagged, and Claude's explanation.
+- **+ on each result card (free):** saves the window to the Mihira Calendar (saved-muhurats route) and, after the calendar permission, to the phone's calendar with `expo-calendar` (already a dependency): on Android that is Google Calendar; on iPhone, the user's default calendar, which can be a Google account. Title like "Griha pravesh muhurat (Mihira)", the window as start and end, place and reasons in the notes. Store the returned event id; deleting the saved muhurat in Mihira offers to remove the phone event too. Permission refused: save to Mihira only and say so. Web: download an .ics file instead.
+- A local reminder before each saved window (default 1 hour before, and the evening before for windows before 9 AM), scheduled with the F5 reminder code and cancelled when the saved muhurat is deleted.
+- Location uses the existing `resolveLocation` flow; a change of city updates all three segments.
+
+**Decisions.**
+- Personalisation is the differentiator; keep it, and show the rule behind every colour so it never reads as a generic horoscope.
+- Scores come from code; Claude explains. Cheaper per search and the same answer twice.
+- One engine for everything new: `panchang.ts` / `preciseEphemeris.ts`, so the day view and Plan never disagree.
+- Tiers: Free = calendar, day timeline, 3 Plan searches per 30 days, saving to calendars. Plus = For you (free users see a blurred preview) and unlimited Plan searches. The calendar is the same for every user in a city, so it costs almost nothing to serve; saving stays free because a muhurat on someone's calendar brings them back on the day.
+- Phone calendar through the device (`expo-calendar`), not Google's API: no Google sign-in or OAuth review, and it reaches Google Calendar anyway on Android and on iPhones with a Google account.
+- Not now: offline-only calculation, widgets, Live Activities. Revisit after the three segments ship.
+
+**Order.**
+1. Calendar segment from the festival engine (F8) with caching, `dayPeriods` + `timing` route, and the day view. Ships alone; puts the app level with Mihira Panchang on calendar and daily timings.
+2. Precise Moon profile, `personalBala`, For you segment.
+3. `eventRules`, `findWindows`, explain-only Claude, Plan segment (replaces the current screen's flow; old builds unaffected), plus the saved-muhurats table and route, the + button, the phone calendar event and the reminder.
+4. Later: the calendar coloured day by day for the user (Plus); tithi-based family dates with yearly reminders on the same calendar (F5).
+
+**Checks.**
+- Rahu Kaal, Yamaganda, Gulika, Abhijit, Brahma muhurta and Chaughadiya for New Delhi, Mumbai, New York and London on 8 dates across 2026 (including both solstices and a DST change) within 2 minutes of Drik Panchang. Store the values next to the F8 reference file.
+- Hora sequence matches the Chaldean order for all 7 weekdays.
+- Tara Bala and Chandra Bala tables: every one of 27 × 27 and 12 × 12 pairs against a fixed expected table.
+- `findWindows` is deterministic (same input twice, identical output) and never returns a window overlapping Rahu Kaal, Yamaganda, Gulika, Bhadra or a blocked tithi or nakshatra.
+- A window starting 3 minutes before a nakshatra change is flagged `uncertain`.
+- Old-build check: a muhurat request with no `event` gives the same response shape as today, and existing `muhuratRoute.test.ts` passes unchanged.
+- `getTithiAt` and `getMuhuratWindows` unchanged, using the 10-minute sweep from F8.
+- Timing and calendar routes make no Claude call and do not touch usage; two users in the same city get the same cached calendar.
+- Saving: + on a result creates one saved muhurat and one phone calendar event with the right local start and end; saving the same window twice does not duplicate either; deleting removes the saved row, the reminder and (if the user agrees) the phone event; permission refused still saves to Mihira. Saving works for a free user who has used all 3 searches.
+- Saved muhurats restore on a new phone after sign-in; another user can't read or write them; `delete_current_user()` removes them.
+
+**Still to decide.**
+- Which Abhijit and Durmuhurta convention to show where traditions differ (show one, name it in the source line).
+- Final event list and a source for each rule (Muhurta Chintamani, Dharmasindhu); have someone who knows the texts review the tables.
+- Whether For you colours the whole day or only the windows the user can act on.
+- Whether signed-out users can save (phone only, moved into the account at sign-in) or must sign in first.
+- Name clash: Mihira LLP ships "Mihira Panchang" on the App Store and owns mihira.app. Check trademark position before the next store listing change.
+
+**Depends on.** F8 (precise engine, done). F10 (birth place time zone) makes the user's Moon nakshatra trustworthy; until then, show the nakshatra used and let the user correct it in Profile.
 
 ---
 

@@ -20,13 +20,13 @@ import { useVow } from '@/features/vow/useVow';
 import { VowProgressCard } from '@/features/vow/VowProgressCard';
 
 export default function HomeScreen() {
-  const { chart, focusAreas, gender, isLoading, error } = useDailyAlignment();
+  const { chart, focusAreas, gender, isLoading, errorKind, isShowingEarlier, missingBirthField, retry } = useDailyAlignment();
   const { events: todayEvents } = useCalendarEvents();
   const { user } = useUser();
   const { status: vowStatus } = useVow();
 
   // The Daily tab's alignment loaded: part of every vow.
-  const alignmentLoaded = !isLoading && !error && focusAreas.length > 0;
+  const alignmentLoaded = !isLoading && !errorKind && focusAreas.length > 0;
   useEffect(() => {
     if (alignmentLoaded) void recordVowPart('alignment').catch(() => {});
   }, [alignmentLoaded]);
@@ -42,11 +42,11 @@ export default function HomeScreen() {
         sacred_day_count: todayEvents.length,
         has_vow: Boolean(vowStatus),
       });
-    } else if (error) {
+    } else if (errorKind) {
       reportedAlignment.current = true;
-      analytics.dailyAlignmentFailed();
+      analytics.dailyAlignmentFailed({ error_kind: errorKind, showing_earlier: isShowingEarlier });
     }
-  }, [alignmentLoaded, error, focusAreas.length, isLoading, todayEvents.length, vowStatus]);
+  }, [alignmentLoaded, errorKind, focusAreas.length, isLoading, isShowingEarlier, todayEvents.length, vowStatus]);
 
   return (
     <View className="flex-1">
@@ -101,7 +101,10 @@ export default function HomeScreen() {
             focusAreas={focusAreas}
             gender={gender ?? user?.gender}
             isLoading={isLoading}
-            error={error}
+            errorKind={errorKind}
+            isShowingEarlier={isShowingEarlier}
+            missingBirthField={missingBirthField}
+            onRetry={retry}
           />
         </View>
 

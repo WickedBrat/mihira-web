@@ -1,11 +1,12 @@
-// Is the phone online? The app has no offline experience: when this says offline, the root layout
-// covers everything with a "No internet connection" screen until the connection is back.
+// Is the phone online? When this says offline, the root layout shows a slim "You're offline" banner
+// and screens keep working from what is saved on the phone; actions that need the network say so
+// inline (useIsOffline).
 //
 // No network-status package is installed, so this asks the app's own Supabase project: any HTTP
 // answer (even an error status) means the internet is reachable; a network error or no answer
 // within the timeout means it is not.
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AppState } from 'react-native';
 
 export const CONNECTIVITY_CHECK_TIMEOUT_MS = 5000;
@@ -76,4 +77,34 @@ export function useConnectivity(check: () => Promise<boolean> = checkInternetRea
   }, [recheck]);
 
   return { status, isChecking, recheck };
+}
+
+export interface ConnectivityValue {
+  status: ConnectivityStatus;
+  isChecking: boolean;
+  recheck: () => Promise<void>;
+}
+
+// Outside the provider (tests, isolated screens) the app is treated as online: nothing is blocked
+// on a check that never ran.
+const ConnectivityContext = createContext<ConnectivityValue>({
+  status: 'unknown',
+  isChecking: false,
+  recheck: async () => {},
+});
+
+/** One connectivity check for the whole app; mounted once in the root layout. */
+export function ConnectivityProvider({ children, check }: { children: ReactNode; check?: () => Promise<boolean> }) {
+  const { status, isChecking, recheck } = useConnectivity(check);
+  const value = React.useMemo(() => ({ status, isChecking, recheck }), [status, isChecking, recheck]);
+  return React.createElement(ConnectivityContext.Provider, { value }, children);
+}
+
+export function useConnectivityStatus(): ConnectivityValue {
+  return useContext(ConnectivityContext);
+}
+
+/** True only once a check has found the internet unreachable. */
+export function useIsOffline(): boolean {
+  return useContext(ConnectivityContext).status === 'offline';
 }

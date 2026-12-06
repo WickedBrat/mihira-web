@@ -23,6 +23,15 @@ function getSupabaseConfig() {
   return { url, key };
 }
 
+/**
+ * Where the session is kept on the phone. This is supabase-js's own default key
+ * (`sb-<project ref>-auth-token`), written out so the app can read the saved session while offline
+ * (see readStoredSession). Changing it would sign everyone out.
+ */
+export function getSupabaseAuthStorageKey(url: string = getSupabaseConfig().url): string {
+  return `sb-${new URL(url).hostname.split('.')[0]}-auth-token`;
+}
+
 function registerAutoRefresh(client: SupabaseClient) {
   if (hasRegisteredAutoRefresh || Platform.OS === 'web') return;
 
@@ -50,6 +59,7 @@ export function getSupabaseClient() {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: false,
+      storageKey: getSupabaseAuthStorageKey(url),
     },
   });
 
@@ -62,4 +72,22 @@ export function resetSupabaseClientForTests() {
   hasRegisteredAutoRefresh = false;
   autoRefreshSubscription?.remove();
   autoRefreshSubscription = null;
+}
+
+/**
+ * The session saved on the phone, read without asking the server. Used only when getSession()
+ * could not refresh an expired token because the network is down: the saved session is still
+ * valid to show the app offline, and supabase-js refreshes it once the connection is back.
+ */
+export async function readStoredSession(): Promise<import('@supabase/supabase-js').Session | null> {
+  try {
+    const raw = await AsyncStorage.getItem(getSupabaseAuthStorageKey());
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { access_token?: unknown; refresh_token?: unknown; user?: { id?: unknown } };
+    if (typeof parsed.access_token !== 'string' || typeof parsed.refresh_token !== 'string') return null;
+    if (!parsed.user || typeof parsed.user.id !== 'string') return null;
+    return parsed as unknown as import('@supabase/supabase-js').Session;
+  } catch {
+    return null;
+  }
 }

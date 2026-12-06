@@ -8,6 +8,8 @@ import { X } from 'lucide-react-native';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { OAuthButton } from '@/features/auth/OAuthButton';
 import { useTheme } from '@/lib/theme-context';
+import { OfflineNotice } from '@/components/ui/OfflineNotice';
+import { SIGN_IN_OFFLINE_MESSAGE } from '@/features/auth/useSignIn';
 
 interface ProfileAuthSheetProps {
   visible: boolean;
@@ -15,6 +17,8 @@ interface ProfileAuthSheetProps {
   onSignInWithGoogle: () => void | Promise<void> | Promise<boolean>;
   onSignInWithApple: () => void | Promise<void> | Promise<boolean>;
   isLoading: boolean;
+  /** Sign-in needs the network. */
+  isOffline?: boolean;
   loadingProvider: 'google' | 'apple' | null;
 }
 
@@ -25,6 +29,7 @@ export function ProfileAuthSheet({
   onSignInWithApple,
   isLoading,
   loadingProvider,
+  isOffline = false,
 }: ProfileAuthSheetProps) {
   const { colors } = useTheme();
 
@@ -50,16 +55,17 @@ export function ProfileAuthSheet({
       </View>
 
       <View className="gap-3">
+        {isOffline ? <OfflineNotice message={SIGN_IN_OFFLINE_MESSAGE} /> : null}
         <OAuthButton
           provider="google"
           onPress={() => void onSignInWithGoogle()}
-          isDisabled={isLoading}
+          isDisabled={isLoading || isOffline}
           isLoading={loadingProvider === 'google'}
         />
         <OAuthButton
           provider="apple"
           onPress={() => void onSignInWithApple()}
-          isDisabled={isLoading}
+          isDisabled={isLoading || isOffline}
           isLoading={loadingProvider === 'apple'}
         />
       </View>

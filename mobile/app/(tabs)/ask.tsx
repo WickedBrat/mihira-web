@@ -20,6 +20,11 @@ import { useAskState } from '@/features/ask/useAskState';
 import { ChatInput } from '@/features/chat/ChatInput';
 import { ChatBubble } from '@/features/chat/ChatBubble';
 import { PaywallSheet } from '@/features/billing/PaywallSheet';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { OfflineNotice } from '@/components/ui/OfflineNotice';
+import { useIsOffline } from '@/lib/connectivity';
+import { resolvePaywallUsage } from '@/features/billing/paywallUsage';
+import type { UsageLimitInfo } from '@/lib/usageClient';
 import { analytics } from '@/lib/analytics';
 import { useSubscription } from '@/lib/subscription';
 import { layout } from '@/lib/theme';
@@ -44,8 +49,30 @@ function TypingIndicator() {
 
 export default function AskScreen() {
   const { isPlus, isLoaded: isSubscriptionLoaded, openCheckout, refreshSubscription } = useSubscription();
-  const { isAtLimit, isLoaded: isUsageLoaded, refresh: refreshUsage } = useUsage('ask');
+  const {
+    isAtLimit,
+    isLoaded: isUsageLoaded,
+    refresh: refreshUsage,
+    count: usageCount,
+    limit: usageLimit,
+    remaining: usageRemaining,
+    resetsAt: usageResetsAt,
+  } = useUsage('ask');
   const [paywallMode, setPaywallMode] = React.useState<'blocked' | null>(null);
+  // Sending needs the network; past chats and saved passages stay readable.
+  const isOffline = useIsOffline();
+  // The 429's own numbers, when the server refused the question; preferred over useUsage().
+  const [limitInfo, setLimitInfo] = React.useState<UsageLimitInfo | null>(null);
+  const paywallUsage = useMemo(
+    () =>
+      resolvePaywallUsage('ask', limitInfo, {
+        count: usageCount,
+        limit: usageLimit,
+        remaining: usageRemaining,
+        resetsAt: usageResetsAt,
+      }),
+    [limitInfo, usageCount, usageLimit, usageRemaining, usageResetsAt],
+  );
   const [isClearSheetOpen, setIsClearSheetOpen] = React.useState(false);
   const [shouldClearHistory, setShouldClearHistory] = React.useState(true);
   const {
@@ -62,10 +89,13 @@ export default function AskScreen() {
     savedPassages,
     toggleSavedPassage,
     setFollowUpPrompt,
+    sendError,
+    dismissSendError,
   } = useAskState({
     // The server counts free asks; when it says the limit is reached, show the paywall.
-    onUsageLimit: () => {
+    onUsageLimit: (info) => {
       analytics.paywallShown({ feature: 'ask', mode: 'blocked' });
+      setLimitInfo(info);
       setPaywallMode('blocked');
       void refreshUsage();
     },
@@ -120,12 +150,17 @@ export default function AskScreen() {
     setHasEnteredChat(true);
   };
 
-  const handleSend = useCallback(async () => {
-    const trimmed = inputText.trim();
+  // text: resend a question that failed (Retry); otherwise send what is in the input.
+  const handleSend = useCallback(async (text?: string) => {
+    const trimmed = (text ?? inputText).trim();
     if (!trimmed || !isSubscriptionLoaded || !isUsageLoaded) return;
+    // Offline: the question stays in the box; the notice above the input says why.
+    if (isOffline) return;
 
     if (!isPlus && isAtLimit) {
       analytics.paywallShown({ feature: 'ask', mode: 'blocked' });
+      // Known from GET /api/usage, not a 429: show useUsage()'s numbers.
+      setLimitInfo(null);
       setPaywallMode('blocked');
       return;
     }
@@ -133,7 +168,7 @@ export default function AskScreen() {
     // The server counts the ask (only if it is answered); re-read the count afterwards.
     await sendMessage(trimmed);
     void refreshUsage();
-  }, [inputText, isAtLimit, isPlus, isSubscriptionLoaded, isUsageLoaded, refreshUsage, sendMessage]);
+  }, [inputText, isAtLimit, isOffline, isPlus, isSubscriptionLoaded, isUsageLoaded, refreshUsage, sendMessage]);
 
   if (!isContextLoaded) return <View className="flex-1" />;
 
@@ -245,8 +280,39 @@ export default function AskScreen() {
               )}
             </SafeAreaView>
           )}
-          ListFooterComponent={isTyping ? <TypingIndicator /> : undefined}
+          ListFooterComponent={
+            isTyping ? (
+              <TypingIndicator />
+            ) : sendError ? (
+              <View className="rounded-[20px] border border-black/[0.06] bg-surface-container-low px-5 dark:border-white/[0.06]">
+                <ErrorState
+                  testID="ask-send-error"
+                  kind={sendError.kind}
+                  title={sendError.kind === 'offline' ? undefined : 'Your question didn’t reach Mihira'}
+                  message={
+                    sendError.kind === 'offline'
+                      ? 'Your question is saved in the box below. Send it again once you’re connected.'
+                      : 'Nothing was lost: your question is back in the box below.'
+                  }
+                  retryLabel="Send again"
+                  onRetry={() => {
+                    void handleSend(sendError.prompt);
+                  }}
+                  secondaryAction={{ label: 'Dismiss', onPress: dismissSendError }}
+                />
+              </View>
+            ) : undefined
+          }
         />
+
+        {isOffline ? (
+          <OfflineNotice
+            testID="ask-offline-notice"
+            className="pb-2 pt-1"
+            style={{ paddingHorizontal: layout.screenPaddingX }}
+            message="You’re offline. Your question will stay here until you’re connected."
+          />
+        ) : null}
 
         <ChatInput
           value={inputText}
@@ -272,6 +338,7 @@ export default function AskScreen() {
         visible={paywallMode !== null}
         feature="ask"
         mode="blocked"
+        usage={paywallUsage}
         onClose={() => {
           analytics.paywallDismissed({ feature: 'ask', mode: 'blocked' });
           setPaywallMode(null);

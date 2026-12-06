@@ -48,7 +48,8 @@ import { syncHistory } from '@/lib/historySync';
 import { syncVow } from '@/lib/vowSync';
 import { onVowRecorded } from '@/lib/vow';
 import { OnboardingAudioControl } from '@/features/onboarding/OnboardingAudioControl';
-import { OfflineGate } from '@/components/ui/OfflineScreen';
+import { OfflineBanner } from '@/components/ui/OfflineBanner';
+import { ConnectivityProvider } from '@/lib/connectivity';
 import '../global.css';
 
 SplashScreen.preventAutoHideAsync();
@@ -297,6 +298,7 @@ function ThemedStack() {
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
         <Stack.Screen name="daily-arth/reflect" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="sacred-day/[id]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="timing-day/[date]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="gurukul/course/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="gurukul/lesson/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="gurukul/gita/index" options={{ animation: 'slide_from_right' }} />
@@ -370,16 +372,18 @@ export default function RootLayout() {
               }}
             >
               <ToastProvider>
-                <AnalyticsIdentity />
-                <ScreenTracker />
-                <GuardedNavigation />
-                <NotificationBootstrapper />
-                <HistorySyncBootstrapper />
-                <GurukulProgressSync />
-                {Platform.OS !== 'web' && <NotificationResponseRouter />}
-                <ThemedStack />
-                <OnboardingAudioControl />
-                <OfflineGate />
+                <ConnectivityProvider>
+                  <AnalyticsIdentity />
+                  <ScreenTracker />
+                  <GuardedNavigation />
+                  <NotificationBootstrapper />
+                  <HistorySyncBootstrapper />
+                  <GurukulProgressSync />
+                  {Platform.OS !== 'web' && <NotificationResponseRouter />}
+                  <ThemedStack />
+                  <OnboardingAudioControl />
+                  <OfflineBanner />
+                </ConnectivityProvider>
               </ToastProvider>
             </PostHogProvider>
           </SafeAreaProvider>

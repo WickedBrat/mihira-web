@@ -4,6 +4,8 @@ import { useToast } from '@/components/ui/ToastProvider';
 import { getSupabaseClient } from '@/lib/supabase';
 import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
 import { withTimeout } from '@/lib/withTimeout';
+import { getCachedProfile, saveCachedProfile } from '@/lib/profileStorage';
+import { resolveRequestErrorKind } from '@/lib/requestError';
 
 const SUPABASE_TIMEOUT_MS = 15000;
 
@@ -82,6 +84,16 @@ function getSyncUnavailableMessage(error: unknown) {
   }
 
   return 'Changes will stay on this device until Supabase auth is connected.';
+}
+
+/** Merges a saved edit into the copy kept on this phone. */
+async function updateCachedProfile(userId: string, fields: Partial<ProfileData>) {
+  const cached = await getCachedProfile(userId);
+  await saveCachedProfile({
+    userId,
+    profile: { ...INITIAL_PROFILE, ...cached?.profile, ...fields },
+    savedAt: new Date().toISOString(),
+  });
 }
 
 // Each screen has its own useProfile state. A saved edit is passed to the others (for example the
@@ -174,6 +186,7 @@ export function useProfile() {
 
         notifySaveSuccess();
         profileSavedListeners.forEach((listener) => listener(instanceId, userId, fields));
+        void updateCachedProfile(userId, fields);
       } catch (err) {
         console.error('[useProfile] save error', err);
         showToast({
@@ -213,7 +226,16 @@ export function useProfile() {
       return;
     }
 
+    let isActive = true;
+
     const loadProfile = async () => {
+      // The copy saved on this phone first, so the app has the birth details even offline.
+      const cached = await getCachedProfile(userId);
+      if (cached && isActive) {
+        skipNextSave.current = true;
+        setProfile({ ...INITIAL_PROFILE, ...cached.profile });
+      }
+
       try {
         const client = await getClient();
         if (!client) {
@@ -242,9 +264,8 @@ export function useProfile() {
         );
         const nextProfile = data as Partial<ProfileData> | null;
 
-        if (nextProfile) {
-          skipNextSave.current = true;
-          setProfile({
+        if (nextProfile && isActive) {
+          const loaded: ProfileData = {
             name: nextProfile.name ?? '',
             birth_dt: nextProfile.birth_dt ?? '',
             birth_place: nextProfile.birth_place ?? '',
@@ -252,21 +273,31 @@ export function useProfile() {
             language: nextProfile.language ?? 'English',
             region: nextProfile.region ?? 'India',
             focus_area: nextProfile.focus_area ?? '',
-          });
+          };
+          skipNextSave.current = true;
+          setProfile(loaded);
+          void saveCachedProfile({ userId, profile: loaded, savedAt: new Date().toISOString() });
         }
       } catch (err) {
         console.error('[useProfile] fetch error', err);
-        showToast({
-          type: 'error',
-          title: 'Could not load profile',
-          message: 'Showing your current local details instead.',
-        });
+        // Offline: the banner already says so, and the saved copy is on screen.
+        const kind = await resolveRequestErrorKind(err);
+        if (kind !== 'offline' && isActive) {
+          showToast({
+            type: 'error',
+            title: 'Could not load profile',
+            message: 'Showing your current local details instead.',
+          });
+        }
       } finally {
         isLoadedFromDB.current = true;
       }
     };
 
     void loadProfile();
+    return () => {
+      isActive = false;
+    };
   }, [getClient, isAuthLoaded, isSignedIn, showToast, userId]);
 
   const updateField = useCallback(

@@ -4,6 +4,7 @@ import {
   fetchEngineSacredDayById,
   fetchEngineSacredDays,
   getRememberedSacredDay,
+  getRememberedSacredDaysOn,
   isEngineSacredDayId,
   type EngineSacredDay,
 } from '@/lib/sacredDaysClient';
@@ -116,5 +117,16 @@ describe('merging hand-entered rows with engine days', () => {
     tableReturning(new Error('db down'));
     mockApiFetch.mockRejectedValueOnce(new Error('offline'));
     await expect(fetchUpcomingSacredDays(now)).rejects.toThrow('db down');
+  });
+});
+
+describe('getRememberedSacredDaysOn', () => {
+  it('returns the saved days on one date, for showing the Daily card offline', async () => {
+    respond([day('ekadashi-2026-12-04', '2026-12-04', 'Utpanna Ekadashi'), day('pradosh-2026-12-06', '2026-12-06', 'Pradosh')]);
+    await fetchEngineSacredDays('2026-12-04', 3);
+
+    const onDate = await getRememberedSacredDaysOn('2026-12-04');
+    expect(onDate.map((d) => d.id)).toEqual(['ekadashi-2026-12-04']);
+    await expect(getRememberedSacredDaysOn('2026-12-05')).resolves.toEqual([]);
   });
 });

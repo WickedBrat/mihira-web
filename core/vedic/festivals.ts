@@ -67,6 +67,37 @@ export interface EkadashiResult {
   month: MonthInfo;
   /** True when the Ekadashi tithi contains no local sunrise. */
   touchesNoSunrise: boolean;
+  /** Window to break the fast on the next day (Drik Panchang's parana rule). */
+  parana: ParanaInfo;
+}
+
+export interface ParanaInfo {
+  /** Local date of the parana (the day after the Ekadashi date). */
+  date: string;
+  start: string;
+  end: string;
+  /** Which part of the rule set the window. */
+  rule: string;
+  /** Dwadashi end and Hari Vasara end, local; Dwadashi end can fall before the parana sunrise. */
+  dwadashiEnd: string;
+  hariVasaraEnd: string;
+}
+
+export type MoonDayKind = 'purnima' | 'amavasya';
+
+export interface MoonDayResult {
+  kind: MoonDayKind;
+  /** e.g. "Margashirsha Purnima", "Adhik Jyeshtha Amavasya". */
+  name: string;
+  /** Day whose sunrise falls in the tithi (or the day it begins when it touches no sunrise). */
+  date: string;
+  /**
+   * Day the vrat is kept: the first day whose Madhyahna the tithi touches (Drik's "Purnima Vrat"
+   * and "Darsha Amavasya"). Often the same as `date`.
+   */
+  vratDate: string;
+  tithi: TithiInfo;
+  month: MonthInfo;
 }
 
 export interface PakshaInfo {
@@ -84,6 +115,8 @@ export interface FestivalCalendar {
   convention: MonthConvention;
   festivals: FestivalResult[];
   ekadashis: EkadashiResult[];
+  /** Purnimas and Amavasyas dated in the year. */
+  moonDays: MoonDayResult[];
   pakshas: PakshaInfo[];
 }
 
@@ -415,6 +448,47 @@ function ekadashiDay(c: Calc, inst: TithiInstance): { date: string; touchesNoSun
   return c.udayaDay(inst);
 }
 
+/**
+ * Parana (Drik Panchang): on the day after the fast, after Hari Vasara (the first quarter of
+ * Dwadashi) and within Dwadashi, preferably in Pratahkal (the first fifth of the day). When Hari
+ * Vasara runs past Pratahkal, after Madhyahna until the end of the fourth fifth. When Dwadashi
+ * is over before sunrise, Pratahkal.
+ */
+function paranaFor(c: Calc, fastDate: string, inst: TithiInstance): ParanaInfo {
+  const date = addDays(fastDate, 1);
+  const rise = c.sunrise(date);
+  const fifth = (c.sunset(date) - rise) / 5;
+  const dw = tithiSpan(inst.month.start, inst.tithi + 1);
+  const hv = dw.start + (dw.end - dw.start) / 4;
+  let start: number; let end: number; let rule: string;
+  if (dw.end <= rise) {
+    start = rise; end = rise + fifth; rule = 'Dwadashi over before sunrise; Pratahkal';
+  } else if (Math.max(rise, hv) < rise + fifth) {
+    start = Math.max(rise, hv); end = Math.min(dw.end, rise + fifth);
+    rule = hv > rise ? 'After Hari Vasara, within Pratahkal' : 'Pratahkal, within Dwadashi';
+  } else {
+    start = Math.max(rise + 3 * fifth, hv); end = Math.min(dw.end, rise + 4 * fifth);
+    if (end <= start) { start = hv; end = dw.end; }
+    rule = 'Hari Vasara runs past Pratahkal; after Madhyahna';
+  }
+  return { date, start: c.iso(start), end: c.iso(end), rule, dwadashiEnd: c.iso(dw.end), hariVasaraEnd: c.iso(hv) };
+}
+
+function moonDay(c: Calc, inst: TithiInstance): MoonDayResult {
+  const kind: MoonDayKind = inst.tithi === 15 ? 'purnima' : 'amavasya';
+  const month = c.monthInfo(inst);
+  const vrat = byWindow(c, inst, (d) => c.madhyahna(d), 'first');
+  const date = c.udayaDay(inst).date;
+  return {
+    kind,
+    name: `${month.adhik ? 'Adhik ' : ''}${month.name} ${kind === 'purnima' ? 'Purnima' : 'Amavasya'}`,
+    date,
+    vratDate: vrat ? vrat.d : date,
+    tithi: c.tithiInfo(inst),
+    month,
+  };
+}
+
 export interface FestivalOptions { convention?: MonthConvention }
 
 /** All supported festivals, Ekadashis and pakshas for a civil year at a place. */
@@ -453,10 +527,20 @@ export function getFestivalCalendar(year: number, place: Place, options: Festiva
       ekadashis.push({
         name: `${names[t === 11 ? 0 : 1]} Ekadashi`, date: u.date,
         tithi: c.tithiInfo(inst), month: c.monthInfo(inst), touchesNoSunrise: u.touchesNoSunrise,
+        parana: paranaFor(c, u.date, inst),
       });
     }
   }
   ekadashis.sort((a, b) => a.date.localeCompare(b.date));
+
+  const moonDays: MoonDayResult[] = [];
+  for (const m of months) {
+    for (const t of [15, 30]) {
+      const r = moonDay(c, instance(m, t));
+      if (inYear(r.date) || inYear(r.vratDate)) moonDays.push(r);
+    }
+  }
+  moonDays.sort((a, b) => a.vratDate.localeCompare(b.vratDate));
 
   const pakshas: PakshaInfo[] = [];
   for (const m of months) {
@@ -472,5 +556,5 @@ export function getFestivalCalendar(year: number, place: Place, options: Festiva
     }
   }
 
-  return { year, timeZone: place.timeZone, convention, festivals, ekadashis, pakshas };
+  return { year, timeZone: place.timeZone, convention, festivals, ekadashis, moonDays, pakshas };
 }

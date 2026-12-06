@@ -13,6 +13,7 @@ import { apiFetch } from '@/lib/apiFetch';
 import { onHistoryUpdated } from '@/lib/historySync';
 import { recordVowPart } from '@/lib/vow';
 import { readUsageLimit, UsageLimitError, type UsageLimitInfo } from '@/lib/usageClient';
+import { ApiError, resolveRequestErrorKind, type RequestErrorKind } from '@/lib/requestError';
 import { getSupabaseClient } from '@/lib/supabase';
 import { analytics } from '@/lib/analytics';
 import {
@@ -30,14 +31,28 @@ import {
 
 const PAGE_SIZE = 12;
 
+/** Older builds saved a "Something Went Wrong" card into history; those are dropped on load. */
+const LEGACY_ERROR_ID_PREFIX = 'ask-ai-error-';
+
+/** A question that could not be answered. It is back in the input; it is never saved to history. */
+export interface AskSendError {
+  kind: RequestErrorKind;
+  prompt: string;
+}
+
 export interface UseAskStateOptions {
   /** The server refused the question with 429 (free limit reached): show the paywall. */
   onUsageLimit?: (info: UsageLimitInfo) => void;
+  /** Injected in tests; defaults to checkInternetReachable. */
+  checkOnline?: () => Promise<boolean>;
 }
 
 export function useAskState(options: UseAskStateOptions = {}) {
   const onUsageLimitRef = useRef(options.onUsageLimit);
   onUsageLimitRef.current = options.onUsageLimit;
+  const checkOnlineRef = useRef(options.checkOnline);
+  checkOnlineRef.current = options.checkOnline;
+  const [sendError, setSendError] = useState<AskSendError | null>(null);
   const { user } = useUser();
   const allMessagesRef = useRef<AskChatItem[]>([]);
   const [messages, setMessages] = useState<AskChatItem[]>([]);
@@ -52,11 +67,15 @@ export function useAskState(options: UseAskStateOptions = {}) {
 
   useEffect(() => {
     const load = async () => {
-      const [context, storedMessages, storedPassages] = await Promise.all([
+      const [context, loadedMessages, storedPassages] = await Promise.all([
         loadAskContext(),
         loadAskMessages(),
         loadSavedPassages(),
       ]);
+      const storedMessages = loadedMessages.filter((item) => !item.id.startsWith(LEGACY_ERROR_ID_PREFIX));
+      if (storedMessages.length !== loadedMessages.length) {
+        saveAskMessages(storedMessages).catch(() => {});
+      }
 
       setAskContext(context);
       askContextRef.current = context;
@@ -117,6 +136,7 @@ export function useAskState(options: UseAskStateOptions = {}) {
   const sendMessage = useCallback(async (text: string) => {
     const trimmed = text.trim();
     if (!trimmed || isTyping) return;
+    setSendError(null);
 
     const userMessage: AskChatItem = {
       id: `ask-user-${Date.now()}`,
@@ -131,6 +151,8 @@ export function useAskState(options: UseAskStateOptions = {}) {
     setMessages((prev) => [...prev, userMessage]);
     setIsTyping(true);
     setInputText('');
+    // Set once the answer is on screen: a later failure (saving context/history) is not a failed question.
+    let answered = false;
 
     try {
       const history = await loadAskHistory();
@@ -168,7 +190,7 @@ export function useAskState(options: UseAskStateOptions = {}) {
 
       if (!response.ok) {
         const errData = await response.json().catch(() => ({ error: `HTTP ${response.status}` }));
-        throw new Error((errData as { error?: string }).error ?? `HTTP ${response.status}`);
+        throw new ApiError((errData as { error?: string }).error ?? `HTTP ${response.status}`, response.status);
       }
 
       const parsed = await response.json() as ScriptureGuideResponse;
@@ -187,6 +209,7 @@ export function useAskState(options: UseAskStateOptions = {}) {
       allMessagesRef.current = fullHistory;
       await saveAskMessages(fullHistory);
       setMessages((prev) => [...prev, assistantMessage]);
+      answered = true;
 
       const nextContext: AskContextV2 = {
         ...askContextRef.current,
@@ -222,39 +245,25 @@ export function useAskState(options: UseAskStateOptions = {}) {
         return;
       }
       console.error('[ask] sendMessage error:', err);
-      const errorMessage: AskChatItem = {
-        id: `ask-ai-error-${Date.now()}`,
-        kind: 'assistant_response',
-        role: 'ai',
-        prompt: trimmed,
-        timestamp: new Date(),
-        response: {
-          mode,
-          topic: 'general',
-          answer: {
-            title: 'Something Went Wrong',
-            summary: 'Mihira could not complete this request.',
-            practical_guidance: 'Something went wrong. Please try again later.',
-          },
-          sources: [],
-          interpretation: {
-            synthesis: 'No scripture-grounded answer was returned because the request failed before synthesis completed.',
-          },
-          action_steps: ['Try the request again.', 'Shorten the question if needed.'],
-          follow_up_prompts: [],
-          safety: { has_boundary: false },
-        },
-      };
-      const fullHistory = [...allMessagesRef.current, errorMessage];
-      allMessagesRef.current = fullHistory;
-      await saveAskMessages(fullHistory);
-      setMessages((prev) => [...prev, errorMessage]);
+      if (answered) return;
+      // Nothing is lost: take the unanswered question out of the thread (it was never saved),
+      // put it back in the input, and let the screen offer to send it again.
+      allMessagesRef.current = allMessagesRef.current.filter((item) => item.id !== userMessage.id);
+      setMessages((prev) => prev.filter((item) => item.id !== userMessage.id));
+      setInputText(trimmed);
+      setIsTyping(false);
+      const kind = await resolveRequestErrorKind(err, checkOnlineRef.current);
+      analytics.askFailed({ error_kind: kind });
+      setSendError({ kind, prompt: trimmed });
     } finally {
       setIsTyping(false);
     }
   }, [isTyping, mode]);
 
+  const dismissSendError = useCallback(() => setSendError(null), []);
+
   const clearChat = useCallback(async (options?: { clearHistory?: boolean }) => {
+    setSendError(null);
     allMessagesRef.current = [];
     setMessages([]);
     setHasMoreMessages(false);
@@ -280,5 +289,7 @@ export function useAskState(options: UseAskStateOptions = {}) {
     savedPassages,
     toggleSavedPassage,
     setFollowUpPrompt,
+    sendError,
+    dismissSendError,
   };
 }

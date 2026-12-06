@@ -1,7 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getSupabaseClient } from '@/lib/supabase';
 import { withTimeout } from '@/lib/withTimeout';
-import { fetchEngineSacredDayById, fetchEngineSacredDays, isEngineSacredDayId } from '@/lib/sacredDaysClient';
+import {
+  fetchEngineSacredDayById,
+  fetchEngineSacredDays,
+  getRememberedSacredDaysOn,
+  isEngineSacredDayId,
+} from '@/lib/sacredDaysClient';
 
 const SUPABASE_TIMEOUT_MS = 15000;
 
@@ -69,7 +74,12 @@ export function useCalendarEvents(dateOverride?: string) {
             if (err) throw err;
             return (data ?? []) as CalendarEvent[];
           }),
-          fetchEngineSacredDays(today, 1),
+          // Offline (or the engine is down): today's days saved on the phone, if any were fetched.
+          fetchEngineSacredDays(today, 1).catch(async (engineError) => {
+            const remembered = await getRememberedSacredDaysOn(today);
+            if (remembered.length) return remembered;
+            throw engineError;
+          }),
         ]);
 
         if (table.status === 'rejected' && engine.status === 'rejected') throw table.reason;
@@ -97,6 +107,7 @@ export function useCalendarEventById(id: number | string | null) {
   const [event, setEvent] = useState<CalendarEvent | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   const getClient = useCallback(async () => {
     return getSupabaseClient();
@@ -109,6 +120,8 @@ export function useCalendarEventById(id: number | string | null) {
     }
 
     let isCancelled = false;
+    setIsLoading(true);
+    setError(null);
 
     const fetch = async () => {
       try {
@@ -141,7 +154,9 @@ export function useCalendarEventById(id: number | string | null) {
 
     void fetch();
     return () => { isCancelled = true; };
-  }, [getClient, id]);
+  }, [getClient, id, attempt]);
 
-  return { event, isLoading, error };
+  const retry = useCallback(() => setAttempt((a) => a + 1), []);
+
+  return { event, isLoading, error, retry };
 }

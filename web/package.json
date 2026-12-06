@@ -27,11 +27,11 @@
     "tz-lookup": "^6.1.25"
   },
   "devDependencies": {
-    "@types/node": "^22.15.3",
-    "@types/react": "~19.1.10",
+    "@types/node": "22.20.7",
+    "@types/react": "19.1.17",
     "@types/react-dom": "~19.1.10",
     "@types/three": "^0.184.0",
     "@types/tz-lookup": "^6.1.2",
-    "typescript": "~5.9.2"
+    "typescript": "5.9.3"
   }
 }

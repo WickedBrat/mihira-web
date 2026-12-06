@@ -5,7 +5,8 @@ import { Text } from '@/components/ui/Text';
 import { router } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
-import { useSignIn } from '@/features/auth/useSignIn';
+import { SIGN_IN_OFFLINE_MESSAGE, useSignIn } from '@/features/auth/useSignIn';
+import { OfflineNotice } from '@/components/ui/OfflineNotice';
 import { useAuth } from '@/lib/auth';
 import { useProfile } from '@/features/profile/useProfile';
 import { formatBirthDateTime, mergeDateAndTime } from '@/features/profile/utils';
@@ -69,7 +70,7 @@ export default function OnboardingNewS22() {
     router.replace('/(tabs)');
   }, [isCompleting, isSignedIn, saveField, userId]);
 
-  const { signInWithGoogle, signInWithApple, isLoading, loadingProvider } = useSignIn(() => {
+  const { signInWithGoogle, signInWithApple, isLoading, loadingProvider, isOffline } = useSignIn(() => {
     setPendingCompletion(true);
   });
 
@@ -79,7 +80,7 @@ export default function OnboardingNewS22() {
     void persistAndEnter();
   }, [isLoaded, isSignedIn, pendingCompletion, persistAndEnter]);
 
-  const isBusy = isLoading || pendingCompletion || isCompleting;
+  const isBusy = isLoading || pendingCompletion || isCompleting || isOffline;
 
   const saveCallback = `You came in carrying ${ache.noun}, ${name}. Save your details so Mihira can read your days from here.`;
 
@@ -95,6 +96,13 @@ export default function OnboardingNewS22() {
         </Animated.View>
 
         <View className="w-full max-w-[340px] gap-3">
+          {isOffline ? (
+            <OfflineNotice
+              tone="onboarding"
+              className="mb-1"
+              message={`${SIGN_IN_OFFLINE_MESSAGE} Your answers are saved on this phone.`}
+            />
+          ) : null}
           <Pressable
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);

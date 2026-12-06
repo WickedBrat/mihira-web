@@ -42,6 +42,10 @@ export const analytics = {
   askSubmitted: (props: { mode: 'quick' | 'deep' | 'compare'; message_length: number; conversation_length: number }) =>
     posthog.capture('ask_submitted', props),
 
+  // The question failed (not a 429). Never send the question text.
+  askFailed: (props: { error_kind: string }) =>
+    posthog.capture('ask_failed', props),
+
   askSourceExpanded: (props: { source_id: string; scripture: string }) =>
     posthog.capture('ask_source_expanded', props),
 
@@ -101,8 +105,8 @@ export const analytics = {
   dailyAlignmentViewed: (props: { focus_area_count: number; sacred_day_count: number; has_vow: boolean }) =>
     posthog.capture('daily_alignment_viewed', props),
 
-  dailyAlignmentFailed: () =>
-    posthog.capture('daily_alignment_failed'),
+  dailyAlignmentFailed: (props: { error_kind: string; showing_earlier: boolean }) =>
+    posthog.capture('daily_alignment_failed', props),
 
   // Never send the quote or reflection text.
   dailyArthReflectionOpened: (props: { quote_id: number; already_done_today: boolean }) =>

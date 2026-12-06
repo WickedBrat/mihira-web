@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react-native';
+import { act, renderHook, waitFor } from '@testing-library/react-native';
 import { apiFetch } from '@/lib/apiFetch';
 import { getSupabaseClient } from '@/lib/supabase';
 import { useMuhurat, type MuhuratRequest } from '@/features/muhurat/useMuhurat';
@@ -65,5 +65,61 @@ describe('useMuhurat auth header', () => {
     await waitFor(() => expect(result.current.recommendation).toBe('Go'));
 
     expect(sentHeaders()).toEqual({ 'Content-Type': 'application/json' });
+  });
+});
+
+describe('useMuhurat errors and retry', () => {
+  const online = () => Promise.resolve(true);
+  const offline = () => Promise.resolve(false);
+
+  function serverError() {
+    return {
+      ok: false,
+      status: 500,
+      headers: { get: () => 'application/json' },
+      json: async () => ({ error: 'Muhurat API failed with status 500' }),
+    };
+  }
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    mockSession(jest.fn().mockResolvedValue({ data: { session: null } }));
+  });
+
+  afterEach(() => {
+    (console.error as jest.Mock).mockRestore();
+  });
+
+  it('reports a server failure as a kind, never the raw message', async () => {
+    (apiFetch as jest.Mock).mockResolvedValue(serverError());
+
+    const { result } = renderHook(() => useMuhurat(request, { checkOnline: online }));
+    await waitFor(() => expect(result.current.errorKind).toBe('server'));
+
+    expect(result.current).not.toHaveProperty('error');
+    expect(result.current.isLoading).toBe(false);
+  });
+
+  it('reports offline when the request never reached a server and the internet is unreachable', async () => {
+    (apiFetch as jest.Mock).mockRejectedValue(new TypeError('Network request failed'));
+
+    const { result } = renderHook(() => useMuhurat(request, { checkOnline: offline }));
+    await waitFor(() => expect(result.current.errorKind).toBe('offline'));
+  });
+
+  it('retry sends the same request again and clears the error', async () => {
+    (apiFetch as jest.Mock).mockResolvedValueOnce(serverError()).mockResolvedValueOnce(okResponse());
+
+    const { result } = renderHook(() => useMuhurat(request, { checkOnline: online }));
+    await waitFor(() => expect(result.current.errorKind).toBe('server'));
+
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.recommendation).toBe('Go'));
+
+    expect(result.current.errorKind).toBeNull();
+    expect(apiFetch).toHaveBeenCalledTimes(2);
+    const bodies = (apiFetch as jest.Mock).mock.calls.map(([, options]) => JSON.parse(options.body));
+    expect(bodies[1]).toEqual(bodies[0]);
   });
 });

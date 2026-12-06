@@ -8,6 +8,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 import { useAuth, useUser } from '@/lib/auth';
 import { SacredButton } from '@/components/ui/SacredButton';
+import { OfflineNotice } from '@/components/ui/OfflineNotice';
+import { useIsOffline } from '@/lib/connectivity';
 import { PageFooter } from '@/components/ui/PageFooter';
 import { useGuide } from '@/lib/guideStore';
 import { ProfileAuthSheet } from '@/features/profile/components/ProfileAuthSheet';
@@ -42,7 +44,7 @@ import { layout } from '@/lib/theme';
 import { clearDeviceStateAfterSignOut } from '@/lib/signOutCleanup';
 import { clearCachedDailyAlignment } from '@/lib/dailyAlignmentStorage';
 import { router } from 'expo-router';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { analytics } from '@/lib/analytics';
 import { posthog } from '@/lib/posthog';
 import { deriveMoonProfileFromBirthDt } from '@core/vedic/moonProfile';
@@ -60,6 +62,8 @@ export default function ProfileScreen() {
   const { showToast } = useToast();
   const { profile, updateField, saveField } = useProfile();
   const signedIn = Boolean(isSignedIn);
+  // Profile edits save to the account, so they wait for a connection.
+  const isOffline = useIsOffline();
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isAuthSheetOpen, setIsAuthSheetOpen] = useState(false);
   const authSheetTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -116,7 +120,19 @@ export default function ProfileScreen() {
     }, [refreshSubscription])
   );
 
-  const { signInWithGoogle, signInWithApple, isLoading: isSigningIn, loadingProvider } = useSignIn(() => {
+  // Other screens link here with ?edit=birth_dt|birth_place (e.g. Daily's "Add birth details").
+  const { edit: editParam } = useLocalSearchParams<{ edit?: string }>();
+  React.useEffect(() => {
+    if (editParam !== 'birth_dt' && editParam !== 'birth_place') return;
+    router.setParams({ edit: undefined });
+    if (isOffline) return; // The fields show "Connect to edit" instead.
+    if (signedIn) openFieldEditor(editParam);
+    else openAuthSheet();
+    // openFieldEditor/openAuthSheet are recreated each render; run once per link.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editParam]);
+
+  const { signInWithGoogle, signInWithApple, isLoading: isSigningIn, loadingProvider, isOffline: isSignInOffline } = useSignIn(() => {
     setIsAuthSheetOpen(false);
   });
 
@@ -166,10 +182,14 @@ export default function ProfileScreen() {
           onPress={() => setIsPlansOpen(true)}
         />
 
+        {signedIn && isOffline ? (
+          <OfflineNotice className="px-1" message="You’re offline. Connect to the internet to edit your details." />
+        ) : null}
+
         <ProfileFields
           profile={profile}
           moonProfile={moonProfile}
-          onEditField={signedIn ? openFieldEditor : undefined}
+          onEditField={signedIn && !isOffline ? openFieldEditor : undefined}
         />
 
         {vow.status ? (
@@ -323,6 +343,7 @@ export default function ProfileScreen() {
         onSignInWithApple={signInWithApple}
         isLoading={isSigningIn}
         loadingProvider={loadingProvider}
+        isOffline={isSignInOffline}
       />
 
       {isPlansOpen && (

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useProfile } from '@/features/profile/useProfile';
 import type { BirthChart } from '@core/vedic/types';
 import type { DailyFocusArea } from '@core/types/dailyAlignment';
@@ -6,21 +6,40 @@ import { apiFetch } from '@/lib/apiFetch';
 import {
   getCachedDailyAlignment,
   getDailyAlignmentProfileKey,
+  getLastDailyAlignment,
   saveCachedDailyAlignment,
 } from '@/lib/dailyAlignmentStorage';
+import { ApiError, resolveRequestErrorKind, type RequestErrorKind } from '@/lib/requestError';
 
-interface DailyAlignmentState {
+interface DailyAlignmentData {
   chart: BirthChart | null;
   focusAreas: DailyFocusArea[];
   gender: string | null;
   isLoading: boolean;
-  error: string | null;
+  /** Why today's reading couldn't be fetched; null when it could (or hasn't been asked for). */
+  errorKind: RequestErrorKind | null;
+  /** The focus areas are an earlier saved reading, shown because today's couldn't be fetched. */
+  isShowingEarlier: boolean;
 }
 
-export function useDailyAlignment(): DailyAlignmentState {
+export interface DailyAlignmentState extends DailyAlignmentData {
+  /** Asks for today's reading again. */
+  retry: () => void;
+  /** The birth detail still missing from the profile (nothing can be read without it). */
+  missingBirthField: 'birth_dt' | 'birth_place' | null;
+}
+
+export interface UseDailyAlignmentOptions {
+  /** Injected in tests; defaults to checkInternetReachable. */
+  checkOnline?: () => Promise<boolean>;
+}
+
+export function useDailyAlignment(options: UseDailyAlignmentOptions = {}): DailyAlignmentState {
+  const { checkOnline } = options;
   const { profile } = useProfile();
-  const [state, setState] = useState<DailyAlignmentState>({
-    chart: null, focusAreas: [], gender: null, isLoading: false, error: null,
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<DailyAlignmentData>({
+    chart: null, focusAreas: [], gender: null, isLoading: false, errorKind: null, isShowingEarlier: false,
   });
 
   useEffect(() => {
@@ -38,14 +57,16 @@ export function useDailyAlignment(): DailyAlignmentState {
             focusAreas: cached.focusAreas ?? [],
             gender: profile.gender || null,
             isLoading: false,
-            error: null,
+            errorKind: null,
+            isShowingEarlier: false,
           });
         }
         return;
       }
 
       if (!isCancelled) {
-        setState((current) => ({ ...current, isLoading: true, error: null }));
+        // Keep whatever is on screen (an earlier reading) while asking again.
+        setState((current) => ({ ...current, isLoading: true, errorKind: null }));
       }
 
       try {
@@ -61,15 +82,16 @@ export function useDailyAlignment(): DailyAlignmentState {
 
         if (!contentType.includes('application/json')) {
           const raw = await response.text();
-          throw new Error(
+          throw new ApiError(
             `Daily API returned ${contentType || 'non-JSON content'} (${response.status}). ` +
-            `Check Expo API routes config; response started with: ${raw.slice(0, 80)}`
+            `Check Expo API routes config; response started with: ${raw.slice(0, 80)}`,
+            response.status,
           );
         }
 
         const data = await response.json();
-        if (!response.ok) throw new Error(data.error ?? `Daily API failed with status ${response.status}`);
-        if (data.error) throw new Error(data.error);
+        if (!response.ok) throw new ApiError(data.error ?? `Daily API failed with status ${response.status}`, response.status);
+        if (data.error) throw new ApiError(data.error, response.status);
 
         const nextState = {
           chart: data.chart,
@@ -79,19 +101,41 @@ export function useDailyAlignment(): DailyAlignmentState {
         await saveCachedDailyAlignment(profileKey, nextState);
 
         if (!isCancelled) {
-          setState({ ...nextState, gender: profile.gender || null, isLoading: false, error: null });
+          setState({ ...nextState, gender: profile.gender || null, isLoading: false, errorKind: null, isShowingEarlier: false });
         }
       } catch (err) {
-        const message = err instanceof Error ? err.message : 'Daily alignment unavailable';
-        if (!isCancelled) {
-          setState((current) => ({ ...current, isLoading: false, error: message }));
-        }
+        console.error('[useDailyAlignment] fetch failed:', err);
+        const [errorKind, earlier] = await Promise.all([
+          resolveRequestErrorKind(err, checkOnline),
+          getLastDailyAlignment(profileKey),
+        ]);
+        if (isCancelled) return;
+        setState((current) => {
+          if (current.focusAreas.length > 0) {
+            return { ...current, isLoading: false, errorKind, isShowingEarlier: true };
+          }
+          if (earlier) {
+            return {
+              chart: earlier.chart,
+              focusAreas: earlier.focusAreas,
+              gender: profile.gender || null,
+              isLoading: false,
+              errorKind,
+              isShowingEarlier: true,
+            };
+          }
+          return { ...current, isLoading: false, errorKind, isShowingEarlier: false };
+        });
       }
     };
 
     void loadDailyAlignment();
     return () => { isCancelled = true; };
-  }, [profile.birth_dt, profile.birth_place, profile.gender]);
+  }, [profile.birth_dt, profile.birth_place, profile.gender, attempt, checkOnline]);
 
-  return { ...state, gender: profile.gender || state.gender };
+  const retry = useCallback(() => setAttempt((a) => a + 1), []);
+
+  const missingBirthField = !profile.birth_dt ? 'birth_dt' : !profile.birth_place ? 'birth_place' : null;
+
+  return { ...state, gender: profile.gender || state.gender, retry, missingBirthField };
 }

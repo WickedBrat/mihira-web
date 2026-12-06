@@ -1,11 +1,33 @@
-.git/
-.claude/
+# EAS Build reads this INSTEAD of .gitignore, so it must list everything to leave out.
+# The app build only needs mobile/ and the shared core/ it imports as @core/*.
+
+# No trailing slash: EAS only drops the .git snapshot when the bare name `.git` matches.
+.git
+
+# Upload only the app and the shared code. No trailing slashes here either: EAS checks
+# folder names without one, so `!/mobile/` would never match.
+/*
+!/mobile
+!/core
+!/package.json
+
+# Dependencies and local build output (EAS installs and builds on its own servers).
 node_modules/
-android/
-ios/
+mobile/ios/
+mobile/android/
+mobile/builds/
+mobile/dist/
 .expo/
 coverage/
-builds/
-.next/
-.DS_Store
 *.log
+.DS_Store
+
+# Secrets: build-time values come from the EAS "production" environment instead.
+.env
+.env.*
+!.env.example
+mobile/credentials/
+
+# Tests and dev tooling the build doesn't run.
+__tests__/
+core/bench/

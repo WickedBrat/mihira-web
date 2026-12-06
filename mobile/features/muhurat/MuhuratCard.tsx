@@ -5,9 +5,12 @@ import {
 } from 'react-native';
 import { ConstellationLoader } from '@/components/ui/ConstellationLoader';
 import { Text } from '@/components/ui/Text';
+import { ErrorState } from '@/components/ui/ErrorState';
+import type { RequestErrorKind } from '@/lib/requestError';
 import { VedicReasoningAccordion } from '@/features/horoscope/VedicReasoningAccordion';
 import { useTheme } from '@/lib/theme-context';
 import type { MuhuratWindow } from '@core/vedic/types';
+import { formatSavedDate } from './components/MuhuratHistoryList';
 
 interface Props {
   hasRequested: boolean;
@@ -20,7 +23,11 @@ interface Props {
   locationLabel?: string | null;
   rankedWindows: MuhuratWindow[];
   isLoading: boolean;
-  error: string | null;
+  errorKind: RequestErrorKind | null;
+  /** Sends the same search again. */
+  onRetry: () => void;
+  /** Set when showing a saved result from Past searches: when it was saved (ISO). */
+  savedAt?: string | null;
 }
 
 function scoreOpacity(score: number): number {
@@ -41,7 +48,9 @@ export function MuhuratCard({
   locationLabel,
   rankedWindows,
   isLoading,
-  error,
+  errorKind,
+  onRetry,
+  savedAt,
 }: Props) {
   const { colors } = useTheme();
 
@@ -56,10 +65,19 @@ export function MuhuratCard({
     );
   }
 
-  if (error) {
+  if (errorKind) {
     return (
       <View className="gap-3.5 rounded-[20px] border border-black/[0.06] bg-surface-container-low p-5 dark:border-white/[0.06]">
-        <Text className="text-center font-body text-sm text-error">{error}</Text>
+        <ErrorState
+          kind={errorKind}
+          title={errorKind === 'offline' ? undefined : 'Couldn’t find your timings'}
+          message={
+            errorKind === 'offline'
+              ? 'Finding a muhurat needs a connection. Your dates and description are still here.'
+              : 'Your dates and description are still here. Try the search again.'
+          }
+          onRetry={onRetry}
+        />
       </View>
     );
   }
@@ -80,6 +98,11 @@ export function MuhuratCard({
 
   return (
     <View className="gap-3.5 rounded-[20px] border border-black/[0.06] bg-surface-container-low p-5 dark:border-white/[0.06]">
+      {savedAt ? (
+        <Text className="font-label text-[11px] uppercase tracking-[1.2px] text-on-surface-variant">
+          {`Saved ${formatSavedDate(savedAt)}`}
+        </Text>
+      ) : null}
       <View className="flex-row items-center gap-3">
         <View className="self-start rounded-lg border px-3 py-1" style={{ borderColor: `${recColor}AA`, backgroundColor: `${recColor}14` }}>
           <Text className="font-label text-sm tracking-[0.5px]" style={{ color: recColor }}>{recommendation}</Text>

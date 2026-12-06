@@ -42,6 +42,25 @@ export async function getCachedDailyAlignment(
   }
 }
 
+/**
+ * The last saved reading for this profile, from any day. Shown (marked as earlier) when today's
+ * reading can't be fetched.
+ */
+export async function getLastDailyAlignment(
+  profileKey: string
+): Promise<(DailyAlignmentPayload & { dateKey: string }) | null> {
+  try {
+    const raw = await AsyncStorage.getItem(KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as CachedDailyAlignment;
+    if (parsed.profileKey !== profileKey) return null;
+    if (!Array.isArray(parsed.focusAreas) || parsed.focusAreas.length === 0) return null;
+    return { chart: parsed.chart ?? null, focusAreas: parsed.focusAreas, dateKey: parsed.dateKey };
+  } catch {
+    return null;
+  }
+}
+
 export async function clearCachedDailyAlignment(): Promise<void> {
   try {
     await AsyncStorage.removeItem(KEY);

@@ -1,5 +1,5 @@
 // In-memory stand-in for the parts of SupabaseClient the server uses (tables user_queries,
-// usage_counters, subscription_records, revenuecat_events, and the consume_usage / release_usage /
+// usage_counters, subscription_records, revenuecat_events, user_muhurat_results, and the consume_usage / release_usage /
 // apply_subscription_event functions). For route tests; the real SQL is tested by `npm run test:db`.
 
 type Row = Record<string, unknown>;
@@ -19,6 +19,7 @@ export function createFakeSupabase(options: FakeSupabaseOptions = {}) {
     usage_counters: [],
     subscription_records: [],
     revenuecat_events: [],
+    user_muhurat_results: [],
   };
   const users = new Set(options.users ?? []);
 
@@ -34,7 +35,18 @@ export function createFakeSupabase(options: FakeSupabaseOptions = {}) {
       select() {
         return {
           eq(column: string, value: unknown) {
-            return { maybeSingle: () => result(rows.find((r) => r[column] === value) ?? null) };
+            const matching = () => rows.filter((r) => r[column] === value);
+            return {
+              maybeSingle: () => result(matching()[0] ?? null),
+              order(orderColumn: string, opts: { ascending?: boolean } = {}) {
+                const sorted = () =>
+                  [...matching()].sort((a, b) => {
+                    const cmp = String(a[orderColumn]).localeCompare(String(b[orderColumn]));
+                    return opts.ascending === false ? -cmp : cmp;
+                  });
+                return { limit: (n: number) => result(sorted().slice(0, n)) };
+              },
+            };
           },
         };
       },

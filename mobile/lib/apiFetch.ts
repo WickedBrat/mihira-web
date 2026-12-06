@@ -1,4 +1,5 @@
 import { apiUrl } from '@/lib/apiUrl';
+import { RequestTimeoutError } from '@/lib/requestError';
 
 const DEFAULT_TIMEOUT_MS = 20000;
 
@@ -25,7 +26,7 @@ export async function apiFetch(path: string, options: ApiFetchOptions = {}): Pro
     });
   } catch (error) {
     if (controller.signal.aborted) {
-      throw new Error(`Request timed out after ${Math.round(timeoutMs / 1000)}s: ${url}`);
+      throw new RequestTimeoutError(`Request timed out after ${Math.round(timeoutMs / 1000)}s: ${url}`);
     }
     throw error;
   } finally {

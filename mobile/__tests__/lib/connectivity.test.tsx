@@ -1,7 +1,16 @@
 import React from 'react';
 import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
-import { checkInternetReachable } from '@/lib/connectivity';
-import { OfflineGate } from '@/components/ui/OfflineScreen';
+import { Text } from 'react-native';
+import { ConnectivityProvider, checkInternetReachable, useIsOffline } from '@/lib/connectivity';
+import { OFFLINE_BANNER_TEXT, OfflineBanner } from '@/components/ui/OfflineBanner';
+import { ThemeProvider } from '@/lib/theme-context';
+
+jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
+jest.mock('expo-router', () => ({ usePathname: () => '/' }));
+jest.mock('nativewind', () => ({
+  ...jest.requireActual('nativewind'),
+  useColorScheme: () => ({ setColorScheme: jest.fn() }),
+}));
 
 const originalUrl = process.env.EXPO_PUBLIC_SUPABASE_URL;
 
@@ -33,25 +42,55 @@ describe('checkInternetReachable', () => {
   });
 });
 
-describe('OfflineGate', () => {
+describe('OfflineBanner', () => {
+  function renderBanner(check: jest.Mock) {
+    return render(
+      <ThemeProvider>
+        <ConnectivityProvider check={check}>
+          <OfflineBanner />
+        </ConnectivityProvider>
+      </ThemeProvider>,
+    );
+  }
+
   it('shows nothing while online', async () => {
     const check = jest.fn().mockResolvedValue(true);
-    const screen = render(<OfflineGate check={check} />);
+    const screen = renderBanner(check);
     await waitFor(() => expect(check).toHaveBeenCalled());
-    expect(screen.queryByText('No internet connection')).toBeNull();
+    expect(screen.queryByText(OFFLINE_BANNER_TEXT)).toBeNull();
   });
 
-  it('shows "No internet connection" while offline and goes away once "Try again" finds the connection', async () => {
+  it('shows a slim banner (not a blocking screen) while offline, and goes away once a tap finds the connection', async () => {
     const check = jest.fn().mockResolvedValue(false);
-    const screen = render(<OfflineGate check={check} />);
+    const screen = renderBanner(check);
 
-    expect(await screen.findByText('No internet connection')).toBeTruthy();
+    expect(await screen.findByText(OFFLINE_BANNER_TEXT)).toBeTruthy();
 
     check.mockResolvedValue(true);
     await act(async () => {
-      fireEvent.press(screen.getByText('Try again'));
+      fireEvent.press(screen.getByTestId('offline-banner'));
     });
 
-    await waitFor(() => expect(screen.queryByText('No internet connection')).toBeNull());
+    await waitFor(() => expect(screen.queryByText(OFFLINE_BANNER_TEXT)).toBeNull());
+  });
+});
+
+describe('useIsOffline', () => {
+  function Probe() {
+    return <Text>{useIsOffline() ? 'offline' : 'online'}</Text>;
+  }
+
+  it('is false outside the provider, so nothing is blocked on a check that never ran', () => {
+    const screen = render(<Probe />);
+    expect(screen.getByText('online')).toBeTruthy();
+  });
+
+  it('is true once the provider finds the internet unreachable', async () => {
+    const screen = render(
+      <ConnectivityProvider check={jest.fn().mockResolvedValue(false)}>
+        <Probe />
+      </ConnectivityProvider>,
+    );
+    expect(await screen.findByText('offline')).toBeTruthy();
   });
 });

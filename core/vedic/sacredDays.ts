@@ -3,7 +3,7 @@
 // festival engine. Each occurrence has a stable id (the same day at the same place always gets the
 // same id, so reminders never duplicate) and a content key shared by every year's occurrence of
 // the same observance (the cached description is written once per key, not per year).
-import { getFestivalCalendar, type FestivalCalendar } from './festivals';
+import { getFestivalCalendar, type EkadashiResult, type FestivalCalendar, type FestivalResult } from './festivals';
 import type { Place } from './panchang';
 import { addDays } from './localTime';
 
@@ -32,6 +32,16 @@ export function slugify(name: string): string {
   return name.toLowerCase().replace(/ekadashi/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+/** Stable id of a festival occurrence, e.g. "diwali-2026-11-08". */
+export function festivalOccurrenceId(f: Pick<FestivalResult, 'id' | 'date'>): string {
+  return `${f.id}-${f.date}`;
+}
+
+/** Stable id of an Ekadashi occurrence, e.g. "ekadashi-mokshada-2026-12-20". */
+export function ekadashiOccurrenceId(e: Pick<EkadashiResult, 'name' | 'date'>): string {
+  return `ekadashi-${slugify(e.name)}-${e.date}`;
+}
+
 // The engine computes a whole year; the same (rounded) place is asked for often, so keep a few.
 const CACHE_LIMIT = 64;
 const calendarCache = new Map<string, FestivalCalendar>();
@@ -56,7 +66,7 @@ export function sacredDaysOfYear(year: number, place: Place): SacredDayOccurrenc
   const out: SacredDayOccurrence[] = [];
   for (const f of calendar.festivals) {
     out.push({
-      id: `${f.id}-${f.date}`,
+      id: festivalOccurrenceId(f),
       contentKey: `festival:${f.id}`,
       kind: 'festival',
       title: f.name,
@@ -68,7 +78,7 @@ export function sacredDaysOfYear(year: number, place: Place): SacredDayOccurrenc
   for (const e of calendar.ekadashis) {
     const slug = slugify(e.name);
     out.push({
-      id: `ekadashi-${slug}-${e.date}`,
+      id: ekadashiOccurrenceId(e),
       contentKey: `ekadashi:${slug}`,
       kind: 'ekadashi',
       title: e.name,

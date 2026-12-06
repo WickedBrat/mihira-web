@@ -6,6 +6,9 @@ import { analytics } from '@/lib/analytics';
 import { createSupabaseSessionFromUrl } from '@/lib/auth';
 import { getSupabaseClient } from '@/lib/supabase';
 import { withTimeout } from '@/lib/withTimeout';
+import { useIsOffline } from '@/lib/connectivity';
+
+export const SIGN_IN_OFFLINE_MESSAGE = 'Sign-in needs a connection. Connect to the internet to continue.';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -21,8 +24,11 @@ const redirectUrl = makeRedirectUri({
 export function useSignIn(onSuccess?: () => void) {
   const { showToast } = useToast();
   const [loadingProvider, setLoadingProvider] = useState<SignInProvider | null>(null);
+  const isOffline = useIsOffline();
 
   const signInWithProvider = async (provider: SignInProvider) => {
+    // Callers show SIGN_IN_OFFLINE_MESSAGE inline and disable the buttons; this is the backstop.
+    if (isOffline) return false;
     setLoadingProvider(provider);
 
     try {
@@ -87,5 +93,7 @@ export function useSignIn(onSuccess?: () => void) {
     signInWithApple,
     isLoading: loadingProvider !== null,
     loadingProvider,
+    /** Sign-in needs the network: disable the buttons and show SIGN_IN_OFFLINE_MESSAGE. */
+    isOffline,
   };
 }

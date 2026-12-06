@@ -66,6 +66,17 @@ export async function getRememberedSacredDay(id: string): Promise<EngineSacredDa
   }
 }
 
+/** Saved engine days on one local date (yyyy-mm-dd): what the Daily card shows while offline. */
+export async function getRememberedSacredDaysOn(date: string): Promise<EngineSacredDay[]> {
+  try {
+    const raw = await AsyncStorage.getItem(SACRED_DAYS_CACHE_KEY);
+    const cache = raw ? (JSON.parse(raw) as Record<string, EngineSacredDay>) : {};
+    return Object.values(cache).filter((day) => day.date === date);
+  } catch {
+    return [];
+  }
+}
+
 /** Sacred days dated `from` through `from + days - 1` (local dates). Throws on failure. */
 export async function fetchEngineSacredDays(from: string, days: number): Promise<EngineSacredDay[]> {
   const params = new URLSearchParams({ from, days: String(days) });

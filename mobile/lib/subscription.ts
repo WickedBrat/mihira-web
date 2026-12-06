@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useAuth } from '@/lib/auth';
-import { useToast } from '@/components/ui/ToastProvider';
+import { useToast, type ToastAction } from '@/components/ui/ToastProvider';
+import { contactSupport, SUPPORT_EMAIL } from '@/lib/support';
 import { analytics, type CheckoutSource } from '@/lib/analytics';
 import { fetchUsage } from '@/lib/usageClient';
+import { useIsOffline } from '@/lib/connectivity';
 import {
   getRevenueCatUiUnavailableMessage,
   getPaywallResult,
@@ -132,6 +135,84 @@ export function getSubscriptionUserDetailsPatch(
   };
 }
 
+const LAST_KNOWN_PLAN_PREFIX = '@mihira/last-known-plan:v1:';
+
+/** The plan last confirmed for this user, kept so a Plus user stays Plus while offline. */
+export async function getLastKnownPlan(userId: string): Promise<Plan | null> {
+  try {
+    const value = await AsyncStorage.getItem(`${LAST_KNOWN_PLAN_PREFIX}${userId}`);
+    return value === 'plus' || value === 'free' ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function saveLastKnownPlan(userId: string, plan: Plan): Promise<void> {
+  try {
+    await AsyncStorage.setItem(`${LAST_KNOWN_PLAN_PREFIX}${userId}`, plan);
+  } catch {
+    // Only a fallback for offline; nothing to do.
+  }
+}
+
+type CheckoutToast = {
+  type: 'success' | 'error' | 'info';
+  title: string;
+  message: string;
+  actions?: ToastAction[];
+};
+
+/**
+ * What to tell the user after the RevenueCat paywall closes, for each PAYWALL_RESULT
+ * (react-native-purchases-ui: NOT_PRESENTED, ERROR, CANCELLED, PURCHASED, RESTORED). Every way out
+ * says whether they were charged and what to do next.
+ */
+export function getCheckoutResultToast(
+  result: string | undefined,
+  handlers: { retry: () => void; contactSupport: () => void },
+): CheckoutToast {
+  const retry = { label: 'Try again', onPress: handlers.retry };
+  const support = { label: 'Contact support', onPress: handlers.contactSupport };
+  switch (result) {
+    case 'PURCHASED':
+      return { type: 'success', title: 'Welcome to Plus', message: 'Your subscription is now active.' };
+    case 'RESTORED':
+      return { type: 'success', title: 'Welcome back to Plus', message: 'Your purchase was restored. Everything is unlocked.' };
+    case 'NOT_PRESENTED':
+      // presentPaywallIfNeeded skips the paywall when the entitlement is already active.
+      return { type: 'success', title: 'You already have Plus', message: 'Everything is unlocked. Nothing new was charged.' };
+    case 'CANCELLED':
+      return { type: 'info', title: 'No worries', message: 'You weren’t charged. Upgrade any time from Profile.' };
+    case 'ERROR':
+      return {
+        type: 'error',
+        title: 'Your purchase didn’t go through',
+        message: 'The payment wasn’t completed, so you haven’t been charged. You can try again.',
+        actions: [retry, support],
+      };
+    default:
+      // No result we recognise: don't claim either way.
+      return {
+        type: 'info',
+        title: 'We couldn’t confirm your purchase',
+        message: 'If you were charged, Plus will unlock shortly. If it doesn’t, contact us and we’ll sort it out.',
+        actions: [support],
+      };
+  }
+}
+
+export const PAYWALL_OPEN_FAILED_TOAST = {
+  type: 'error' as const,
+  title: 'Couldn’t open the upgrade screen',
+  message: 'Nothing was charged. Check your connection and try again.',
+};
+
+export const OFFLINE_CHECKOUT_TOAST = {
+  type: 'info' as const,
+  title: 'You’re offline',
+  message: 'Connect to the internet to upgrade. You haven’t been charged.',
+};
+
 export function isMirroredPlus(record: MirroredSubscriptionRecord): boolean {
   return record?.subscription_plan === 'plus' && record?.subscription_status === 'active';
 }
@@ -139,6 +220,7 @@ export function isMirroredPlus(record: MirroredSubscriptionRecord): boolean {
 export function useSubscription(): UseSubscriptionReturn {
   const { isLoaded: isAuthLoaded, isSignedIn, userId } = useAuth();
   const { showToast } = useToast();
+  const isOffline = useIsOffline();
 
   const [isLoaded, setIsLoaded] = useState(false);
   const [isPlus, setIsPlus] = useState(false);
@@ -146,6 +228,8 @@ export function useSubscription(): UseSubscriptionReturn {
 
   const isInitializingRef = useRef(false);
   const isOpeningPaywallRef = useRef(false);
+  // "Try again" in a checkout toast reopens checkout with the latest openCheckout.
+  const openCheckoutRef = useRef<(source?: CheckoutSource) => Promise<void>>(async () => {});
 
   const apiKey = useMemo(() => getRevenueCatApiKey(), []);
   const entitlementId = useMemo(() => getRevenueCatEntitlementId(), []);
@@ -168,28 +252,35 @@ export function useSubscription(): UseSubscriptionReturn {
 
     setIsPlus(summary.plus);
     setSource('supabase');
+    void saveLastKnownPlan(userId, summary.plus ? 'plus' : 'free');
     return true;
+  }, [isSignedIn, userId]);
+
+  // Neither RevenueCat nor the server could say (usually offline): use the plan last confirmed on
+  // this phone for this user, else Free.
+  const applyLastKnownPlan = useCallback(async () => {
+    const lastKnown = isSignedIn && userId ? await getLastKnownPlan(userId) : null;
+    setIsPlus(lastKnown === 'plus');
+    setSource('none');
   }, [isSignedIn, userId]);
 
   const applyRevenueCatCustomerInfo = useCallback(async (customerInfo: unknown) => {
     const nextIsPlus = hasActiveEntitlement(customerInfo, entitlementId);
     setIsPlus(nextIsPlus);
     setSource('revenuecat');
-  }, [entitlementId]);
+    if (isSignedIn && userId) void saveLastKnownPlan(userId, nextIsPlus ? 'plus' : 'free');
+  }, [entitlementId, isSignedIn, userId]);
 
   const syncCustomerInfo = useCallback(async () => {
     if (!modules.purchases || !apiKey || Platform.OS === 'web') {
       const loadedFromMirror = await loadMirroredPlan();
-      if (!loadedFromMirror) {
-        setIsPlus(false);
-        setSource('none');
-      }
+      if (!loadedFromMirror) await applyLastKnownPlan();
       return;
     }
 
     const customerInfo = await getSharedCustomerInfo(modules.purchases);
     await applyRevenueCatCustomerInfo(customerInfo);
-  }, [apiKey, applyRevenueCatCustomerInfo, loadMirroredPlan, modules.purchases]);
+  }, [apiKey, applyLastKnownPlan, applyRevenueCatCustomerInfo, loadMirroredPlan, modules.purchases]);
 
   useEffect(() => {
     let cancelled = false;
@@ -233,10 +324,7 @@ export function useSubscription(): UseSubscriptionReturn {
         console.error('[useSubscription] init error', error);
         if (!cancelled) {
           const loadedFromMirror = await loadMirroredPlan();
-          if (!loadedFromMirror) {
-            setIsPlus(false);
-            setSource('none');
-          }
+          if (!loadedFromMirror) await applyLastKnownPlan();
           setIsLoaded(true);
         }
       } finally {
@@ -249,7 +337,7 @@ export function useSubscription(): UseSubscriptionReturn {
     return () => {
       cancelled = true;
     };
-  }, [apiKey, isAuthLoaded, isSignedIn, modules.purchases, syncCustomerInfo, userId]);
+  }, [apiKey, applyLastKnownPlan, isAuthLoaded, isSignedIn, loadMirroredPlan, modules.purchases, syncCustomerInfo, userId]);
 
   const refreshSubscription = useCallback(async () => {
     try {
@@ -290,7 +378,24 @@ export function useSubscription(): UseSubscriptionReturn {
     };
   }, [apiKey, applyRevenueCatCustomerInfo, modules.purchases, refreshSubscription]);
 
+  const openSupportForPurchase = useCallback(async () => {
+    const opened = await contactSupport('Mihira Plus purchase problem');
+    if (!opened) {
+      showToast({
+        type: 'info',
+        title: 'Email us any time',
+        message: `Write to ${SUPPORT_EMAIL} and we’ll help with your purchase.`,
+        duration: 7000,
+      });
+    }
+  }, [showToast]);
+
   const openCheckout = useCallback(async (source: CheckoutSource = 'unknown') => {
+    if (isOffline) {
+      showToast(OFFLINE_CHECKOUT_TOAST);
+      return;
+    }
+
     if (!isSignedIn) {
       showToast({
         type: 'info',
@@ -344,26 +449,41 @@ export function useSubscription(): UseSubscriptionReturn {
         setIsPlus(true);
         setSource('revenuecat');
         analytics.subscriptionUpgraded({ plan: 'plus', source, restored: result === 'RESTORED' });
-        showToast({
-          type: 'success',
-          title: 'Welcome to Plus',
-          message: 'Your subscription is now active.',
-        });
+      } else if (result === 'NOT_PRESENTED') {
+        // The entitlement is already active.
+        setIsPlus(true);
+        setSource('revenuecat');
       }
+
+      showToast(
+        getCheckoutResultToast(result, {
+          retry: () => void openCheckoutRef.current(source),
+          contactSupport: () => void openSupportForPurchase(),
+        }),
+      );
     } catch (error) {
       console.error('[useSubscription] paywall error', error);
       analytics.checkoutFailed({ source });
       showToast({
-        type: 'error',
-        title: 'Unable to open paywall',
-        message: 'Please try again.',
+        ...PAYWALL_OPEN_FAILED_TOAST,
+        actions: [{ label: 'Try again', onPress: () => void openCheckoutRef.current(source) }],
       });
     } finally {
       isOpeningPaywallRef.current = false;
     }
-  }, [apiKey, entitlementId, isSignedIn, modules.purchases, modules.ui, refreshSubscription, showToast]);
+  }, [apiKey, entitlementId, isOffline, isSignedIn, modules.purchases, modules.ui, openSupportForPurchase, refreshSubscription, showToast]);
+  openCheckoutRef.current = openCheckout;
 
   const openCustomerCenter = useCallback(async () => {
+    if (isOffline) {
+      showToast({
+        type: 'info',
+        title: 'You’re offline',
+        message: 'Connect to the internet to manage your subscription.',
+      });
+      return;
+    }
+
     if (Platform.OS === 'web') {
       showToast({
         type: 'info',
@@ -403,7 +523,7 @@ export function useSubscription(): UseSubscriptionReturn {
         message: 'Please try again.',
       });
     }
-  }, [apiKey, modules.ui, refreshSubscription, showToast]);
+  }, [apiKey, isOffline, modules.ui, refreshSubscription, showToast]);
 
   const isPlanResolved = isAuthLoaded && isLoaded && hasResolvedPlanState;
   useEffect(() => {

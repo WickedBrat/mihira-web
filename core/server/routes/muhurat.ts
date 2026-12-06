@@ -14,6 +14,7 @@ import {
 import { serverErrorResponse } from '../errorResponse';
 import { getAuthenticatedSupabaseClient } from '../auth';
 import { saveUserQuery } from '../queryLog';
+import { saveMuhuratResult } from '../muhuratResults';
 import { limitReachedResponse, releaseUsage, reserveUsage } from '../usage';
 import { resolveLocation, type LocationHints, type RequestLocation } from '../location';
 import { getMuhuratWindowsForRange, getTithiAt, sunriseSunset } from '../../vedic/muhurat';
@@ -183,16 +184,34 @@ async function computeLocal(body: MuhuratBody, start: Date, end: Date, loc: Requ
  * count, and each signed-in search is saved to user_queries after the answer. Tokenless requests
  * behave exactly as before.
  */
-export async function handleMuhuratWisdomRequest(request: Request): Promise<Response> {
+export interface MuhuratRequestOptions {
+  /**
+   * Keeps after-response work (saving the result) running once the response is sent. Serverless
+   * hosts pass theirs (Next's after()); without one the work just runs on.
+   */
+  defer?: (work: Promise<unknown>) => void;
+}
+
+export async function handleMuhuratWisdomRequest(
+  request: Request,
+  options: MuhuratRequestOptions = {}
+): Promise<Response> {
+  const defer = options.defer ?? ((work: Promise<unknown>) => void work);
   if (!request.headers.get('authorization')) return computeMuhuratResponse(request);
 
   const auth = await getAuthenticatedSupabaseClient(request).catch(() => null);
   if (!auth) return computeMuhuratResponse(request);
 
   let eventDescription = '';
+  let startDate = '';
+  let endDate = '';
+  let timeZone = '';
   try {
-    const peek = (await request.clone().json()) as { eventDescription?: unknown };
+    const peek = (await request.clone().json()) as { eventDescription?: unknown; startDate?: unknown; endDate?: unknown; timeZone?: unknown };
+    if (typeof peek.timeZone === 'string') timeZone = peek.timeZone;
     if (typeof peek.eventDescription === 'string') eventDescription = peek.eventDescription;
+    if (typeof peek.startDate === 'string') startDate = peek.startDate;
+    if (typeof peek.endDate === 'string') endDate = peek.endDate;
   } catch {
     // Invalid JSON: computeMuhuratResponse answers with its usual error.
   }
@@ -205,6 +224,19 @@ export async function handleMuhuratWisdomRequest(request: Request): Promise<Resp
   // Validation errors (400) never reached the model; anything else is a real attempt, saved either way.
   if (response.status !== 400) {
     void saveUserQuery(auth.supabase, auth.userId, { route: 'muhurat', text: eventDescription, answered: response.ok });
+  }
+  // Answered searches keep their full result, so the Muhurat tab can show them again.
+  if (response.ok) {
+    defer(
+      (async () => {
+        try {
+          const { computedLocally: _computedLocally, ...result } = (await response.clone().json()) as Record<string, unknown>;
+          await saveMuhuratResult(auth.supabase, auth.userId, { eventDescription, startDate, endDate, timeZone, result });
+        } catch (err) {
+          console.error('[muhurat] saving the result failed', err);
+        }
+      })()
+    );
   }
   return response;
 }

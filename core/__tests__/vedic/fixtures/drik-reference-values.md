@@ -68,3 +68,41 @@ Sources: drikpanchang.com pages for Lakshmi Puja, Krishna Janmashtami (geoname-i
 - Skipped-tithi case confirmed by Drik's own wording: Shardiya Navratri 2027 (skipped Ashwina Shukla Pratipada).
 - Janmashtami and Maha Shivaratri fall on the same date in both cities in 2027 (2026 Janmashtami differed).
 - Ram Navami 2027: Navami begins 03:23 PM Apr 14 (after midday), so Madhyahna rule picks Apr 15.
+
+---
+
+## F9 (Sacred Timing) reference values, collected 2026-12-06
+
+- Day timings (sunrise, sunset, Rahu Kalam, Yamaganda, Gulikai, Abhijit, Dur Muhurtam, Brahma Muhurta, Choghadiya) for New Delhi, Mumbai, New York and London on 15 Jan, 8 Mar (US DST start), 29 Mar (UK DST start), 21 Jun, 12 Aug, 16 Oct, 1 Nov (US DST end) and 21 Dec 2026, plus New Delhi 19 and 22 Dec (Saturday, Tuesday): `drik-day-timings-2026.ts` (used by `timing.test.ts`). Sources: `panchang/day-panchang.html` and `muhurat/choghadiya.html` with each city's geoname-id.
+- Purnima / Amavasya 2026 (New Delhi) and Ekadashi parana (Shattila, Yogini, Kamika, Papankusha, Devutthana, Utpanna): inline in `festivalCalendarAdditions.test.ts`. Sources: `vrats/purnimasidates.html`, `vrats/amavasyadates.html`, `ekadashis/<name>/<name>-ekadashi-date-time.html?year=2026`.
+- Conventions seen on Drik: Abhijit = 8th of 15 day muhurtas, printed "None" on Wednesdays; Brahma Muhurta = the 14th of 15 night muhurtas (one muhurta, not two); Durmuhurta by weekday Sun 14 / Mon 9, 12 / Tue 4 (+ night) / Wed 8 / Thu 6, 12 / Fri 4, 9 / Sat 1, 2; night Choghadiya steps five places through the day order.
+
+## F9 — Eclipses (fetched December 2026)
+
+Global (type, greatest eclipse in TD, lunar umbral magnitude): NASA GSFC catalogue,
+eclipse.gsfc.nasa.gov `SEdecade2021` and `LEdecade2021`. All 28 eclipses of 2025–2030 are in
+`__tests__/vedic/eclipses.test.ts`. UT = TD − 69 s.
+
+Local circumstances and sutak: Drik Panchang eclipse pages,
+`drikpanchang.com/eclipse/lunar-eclipse-date-time-duration.html?date=DD/MM/YYYY&geoname-id=N`
+(and `solar-eclipse-date-time-duration.html`). geoname-ids: New Delhi 1261481, New York 5128581, London 2643743.
+
+| Place / eclipse | Contacts (local) | Seen | Sutak (kids/old/sick) |
+|---|---|---|---|
+| New Delhi, 3 Mar 2026 lunar | P1 14:16, U1 15:21, U2 16:35, max 17:04, U3 17:33, U4 18:46, P4 19:52 IST | moonrise 18:26 – 18:46, "Partial" | 09:39 – 18:46 (15:28) |
+| New York, 3 Mar 2026 lunar | P1 03:46, U1 04:51, U2 06:05, max 06:34, U3 07:03, U4 08:16, P4 09:22 EST | 04:51 – moonset 06:24, "Total" | 17:49 2 Mar – 06:24 (00:08) |
+| New Delhi, 7 Sep 2025 lunar | P1 20:59, U1 21:58, U2 23:01, max 23:42, U3 00:22, U4 01:26, P4 02:24 IST | whole, "Total" | 12:19 – 01:26 (18:36) |
+| New Delhi, 28 Aug 2026 lunar | P1 06:55, U1 08:04, max 09:43, U4 11:21, P4 12:30 IST | not visible | not applicable |
+| New York, 27–28 Aug 2026 lunar | P1 21:25, U1 22:34, max 00:13, U4 01:51, P4 03:00 EDT | "Partial" | 12:57 – 01:51 (19:36) |
+| London, 12 Aug 2026 solar | start 18:17, max 19:13, end 20:06 BST, magnitude 0.92 | "Partial" | 03:24 – 20:06 (13:05) |
+| New Delhi, 17 Feb and 12 Aug 2026 solar | — | not visible | not applicable |
+
+Conventions read off these pages:
+- The Moon counts as up for eclipse visibility when its centre's topocentric altitude is above 0°
+  (no refraction): Delhi moonrise 18:26 and New York moonset 06:24 both sit within seconds of 0°.
+- Sutak: day and night are each four prahars; sutak begins at the start of the prahar 3 (lunar) or
+  4 (solar) prahars before the prahar in which the eclipse first becomes visible, and ends with it.
+  For children, the elderly and the sick: one prahar before. No sutak where the eclipse is not
+  visible, or for penumbral eclipses.
+- Drik's page for New Delhi, 2 Aug 2027 showed the February 2027 eclipse instead, so there is no
+  reference for that date.

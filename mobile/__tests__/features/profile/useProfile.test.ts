@@ -1,5 +1,10 @@
 import { renderHook, act, waitFor } from '@testing-library/react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useProfile } from '@/features/profile/useProfile';
+import { getCachedProfile, saveCachedProfile } from '@/lib/profileStorage';
+import { checkInternetReachable } from '@/lib/connectivity';
+
+jest.mock('@/lib/connectivity', () => ({ checkInternetReachable: jest.fn(() => Promise.resolve(true)) }));
 
 const mockGetToken = jest.fn().mockResolvedValue('test-jwt');
 jest.mock('@/lib/auth', () => ({
@@ -52,8 +57,9 @@ describe('useProfile (signed out)', () => {
 });
 
 describe('useProfile (signed in)', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     jest.clearAllMocks();
+    await AsyncStorage.clear();
     useAuth.mockReturnValue({
       isLoaded: true,
       isSignedIn: true,
@@ -107,5 +113,62 @@ describe('useProfile (signed in)', () => {
     // Only the editor's save went to the server.
     await new Promise((resolve) => setTimeout(resolve, 900));
     expect(mockUpsert).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('useProfile offline', () => {
+  const saved = {
+    name: 'Arjun',
+    birth_dt: '01/01/2000, 9:00 AM',
+    birth_place: 'Mumbai, India',
+    gender: 'male',
+    language: 'English' as const,
+    region: 'India',
+    focus_area: '',
+  };
+
+  beforeEach(async () => {
+    jest.clearAllMocks();
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+    await AsyncStorage.clear();
+    useAuth.mockReturnValue({ isLoaded: true, isSignedIn: true, userId: 'user_123', getToken: mockGetToken });
+  });
+
+  afterEach(() => {
+    (console.error as jest.Mock).mockRestore();
+  });
+
+  it('shows the copy saved on the phone and no error toast when offline', async () => {
+    await saveCachedProfile({ userId: 'user_123', profile: saved, savedAt: '2026-12-01T00:00:00Z' });
+    mockUpsert.mockResolvedValueOnce({ error: { message: 'Load failed' } });
+    (checkInternetReachable as jest.Mock).mockResolvedValueOnce(false);
+
+    const { result } = renderHook(() => useProfile());
+    await waitFor(() => expect(result.current.profile.birth_place).toBe('Mumbai, India'));
+    await waitFor(() => expect(checkInternetReachable).toHaveBeenCalled());
+
+    expect(result.current.profile.birth_dt).toBe('01/01/2000, 9:00 AM');
+    expect(mockShowToast).not.toHaveBeenCalled();
+  });
+
+  it('still says so when the profile fails to load while online', async () => {
+    mockUpsert.mockResolvedValueOnce({ error: { message: 'permission denied' } });
+
+    renderHook(() => useProfile());
+    await waitFor(() =>
+      expect(mockShowToast).toHaveBeenCalledWith(expect.objectContaining({ title: 'Could not load profile' })),
+    );
+  });
+
+  it('keeps the saved copy up to date after a load and after a save', async () => {
+    mockSingle.mockResolvedValue({ data: { ...saved, name: 'Arjun' }, error: null });
+    const { result } = renderHook(() => useProfile());
+    await waitFor(() => expect(result.current.profile.name).toBe('Arjun'));
+    await waitFor(async () => expect((await getCachedProfile('user_123'))?.profile.birth_place).toBe('Mumbai, India'));
+
+    await act(async () => {
+      await result.current.saveField('birth_place', 'Pune, India');
+    });
+    await waitFor(async () => expect((await getCachedProfile('user_123'))?.profile.birth_place).toBe('Pune, India'));
   });
 });

@@ -20,6 +20,8 @@ import { analytics } from '@/lib/analytics';
 import { layout } from '@/lib/theme';
 import { useCalendarEventById } from '@/features/daily/useCalendarEvents';
 import { getCalendarImageUri } from '@/features/daily/calendarImageUrl';
+import { ErrorState } from '@/components/ui/ErrorState';
+import { useIsOffline } from '@/lib/connectivity';
 
 const { height: SCREEN_HEIGHT } = Dimensions.get('window');
 const IMAGE_CLEAR_HEIGHT = SCREEN_HEIGHT * 0.48;
@@ -30,7 +32,8 @@ export default function SacredDayDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   // Hand-entered rows have numeric ids; festival-engine days have ids like "diwali-2026-11-08".
   const eventId = !id ? null : /^\d+$/.test(id) ? parseInt(id, 10) : id;
-  const { event: day, isLoading, error } = useCalendarEventById(eventId);
+  const { event: day, isLoading, error, retry } = useCalendarEventById(eventId);
+  const isOffline = useIsOffline();
   const loadedDayId = day && !error ? String(day.id) : null;
   useEffect(() => {
     if (loadedDayId) analytics.sacredDayViewed({ sacred_day_id: loadedDayId });
@@ -44,6 +47,22 @@ export default function SacredDayDetailScreen() {
             size={180}
             message="Gathering the sacred details…"
             messageStyle={{ color: 'rgba(255,255,255,0.7)' }}
+          />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if ((!day || error) && isOffline) {
+    // Days opened before are saved on the phone; this one isn't.
+    return (
+      <SafeAreaView className="flex-1 bg-[#0a0a0a]">
+        <View className="flex-1 items-center justify-center px-8">
+          <ErrorState
+            kind="offline"
+            message="This sacred day isn’t saved on your phone yet. Connect once to open it."
+            onRetry={retry}
+            secondaryAction={{ label: 'Go back', onPress: () => router.back() }}
           />
         </View>
       </SafeAreaView>

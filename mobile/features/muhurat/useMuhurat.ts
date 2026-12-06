@@ -1,9 +1,10 @@
 // features/muhurat/useMuhurat.ts
-import { useState, useEffect } from 'react';
+import { useCallback, useState, useEffect } from 'react';
 import type { MuhuratWindow } from '@core/vedic/types';
 import { apiFetch } from '@/lib/apiFetch';
 import { getOptionalAuthHeaders } from '@/lib/authHeaders';
 import { readUsageLimit, UsageLimitError, type UsageLimitInfo } from '@/lib/usageClient';
+import { ApiError, resolveRequestErrorKind, type RequestErrorKind } from '@/lib/requestError';
 
 export interface MuhuratRequest {
   eventDescription: string;
@@ -11,7 +12,7 @@ export interface MuhuratRequest {
   endDate: string;
 }
 
-interface MuhuratState {
+interface MuhuratData {
   rankedWindows: MuhuratWindow[];
   recommendation: string | null;
   confidence: string | null;
@@ -21,22 +22,36 @@ interface MuhuratState {
   festivalNote: string | null;
   location: { label: string | null; timeZone: string; source: string } | null;
   isLoading: boolean;
-  error: string | null;
+  /** Why the search failed; null when it didn't. */
+  errorKind: RequestErrorKind | null;
   /** Set when the server refused the search with 429 (free limit reached). */
   limitReached: UsageLimitInfo | null;
 }
 
-export function useMuhurat(request: MuhuratRequest | null): MuhuratState {
-  const [state, setState] = useState<MuhuratState>({
+export interface MuhuratState extends MuhuratData {
+  /** Sends the same request again. */
+  retry: () => void;
+}
+
+export interface UseMuhuratOptions {
+  /** Injected in tests; defaults to checkInternetReachable. */
+  checkOnline?: () => Promise<boolean>;
+}
+
+export function useMuhurat(request: MuhuratRequest | null, options: UseMuhuratOptions = {}): MuhuratState {
+  const { checkOnline } = options;
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<MuhuratData>({
     rankedWindows: [], recommendation: null, confidence: null,
     suggestion: null, reasoning: null, warnings: null, festivalNote: null,
-    location: null, isLoading: false, error: null, limitReached: null,
+    location: null, isLoading: false, errorKind: null, limitReached: null,
   });
 
   useEffect(() => {
     if (!request) return;
+    let active = true;
 
-    setState(s => ({ ...s, isLoading: true, error: null, limitReached: null }));
+    setState(s => ({ ...s, isLoading: true, errorKind: null, limitReached: null }));
 
     // The signed-in token is sent when there is one (the server accepts requests without it).
     getOptionalAuthHeaders()
@@ -62,46 +77,51 @@ export function useMuhurat(request: MuhuratRequest | null): MuhuratState {
 
         if (!contentType.includes('application/json')) {
           const raw = await response.text();
-          throw new Error(
+          throw new ApiError(
             `Muhurat API returned ${contentType || 'non-JSON content'} (${response.status}). ` +
-            `Check Expo API routes config; response started with: ${raw.slice(0, 80)}`
+            `Check Expo API routes config; response started with: ${raw.slice(0, 80)}`,
+            response.status,
           );
         }
 
         const data = await response.json();
         if (!response.ok) {
-          throw new Error(data.error ?? `Muhurat API failed with status ${response.status}`);
+          throw new ApiError(data.error ?? `Muhurat API failed with status ${response.status}`, response.status);
         }
 
+        if (data.error) throw new ApiError(data.error, response.status);
         return data;
       })
       .then(data => {
-        if (data.error) {
-          setState(s => ({ ...s, isLoading: false, error: data.error }));
-        } else {
-          setState({
-            rankedWindows: data.rankedWindows ?? [],
-            recommendation: data.recommendation,
-            confidence: data.confidence ?? null,
-            suggestion: data.suggestion,
-            reasoning: data.reasoning,
-            warnings: data.warnings ?? null,
-            festivalNote: data.festivalNote ?? null,
-            location: data.location ?? null,
-            isLoading: false,
-            error: null,
-            limitReached: null,
-          });
-        }
+        if (!active) return;
+        setState({
+          rankedWindows: data.rankedWindows ?? [],
+          recommendation: data.recommendation,
+          confidence: data.confidence ?? null,
+          suggestion: data.suggestion,
+          reasoning: data.reasoning,
+          warnings: data.warnings ?? null,
+          festivalNote: data.festivalNote ?? null,
+          location: data.location ?? null,
+          isLoading: false,
+          errorKind: null,
+          limitReached: null,
+        });
       })
-      .catch((err: Error) => {
+      .catch(async (err: unknown) => {
         if (err instanceof UsageLimitError) {
-          setState(s => ({ ...s, isLoading: false, error: null, limitReached: err.info }));
+          if (active) setState(s => ({ ...s, isLoading: false, errorKind: null, limitReached: err.info }));
           return;
         }
-        setState(s => ({ ...s, isLoading: false, error: err.message }));
+        console.error('[useMuhurat] request failed:', err);
+        const errorKind = await resolveRequestErrorKind(err, checkOnline);
+        if (active) setState(s => ({ ...s, isLoading: false, errorKind }));
       });
-  }, [request]);
 
-  return state;
+    return () => { active = false; };
+  }, [request, attempt, checkOnline]);
+
+  const retry = useCallback(() => setAttempt((a) => a + 1), []);
+
+  return { ...state, retry };
 }

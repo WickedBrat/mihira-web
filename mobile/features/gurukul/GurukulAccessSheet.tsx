@@ -9,7 +9,8 @@ import { Lock, X } from 'lucide-react-native';
 import { Text } from '@/components/ui/Text';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { OAuthButton } from '@/features/auth/OAuthButton';
-import { useSignIn } from '@/features/auth/useSignIn';
+import { SIGN_IN_OFFLINE_MESSAGE, useSignIn } from '@/features/auth/useSignIn';
+import { OfflineNotice } from '@/components/ui/OfflineNotice';
 import { useTheme } from '@/lib/theme-context';
 import type { LockReason } from '@/features/gurukul/access';
 
@@ -36,7 +37,7 @@ const COPY: Record<LockReason, { title: (lesson?: string) => string; body: strin
 
 export function GurukulAccessSheet({ reason, lessonTitle, onClose }: Props) {
   const { colors } = useTheme();
-  const { signInWithGoogle, signInWithApple, isLoading, loadingProvider } = useSignIn(onClose);
+  const { signInWithGoogle, signInWithApple, isLoading, loadingProvider, isOffline } = useSignIn(onClose);
   const copy = reason ? COPY[reason] : null;
 
   return (
@@ -62,8 +63,9 @@ export function GurukulAccessSheet({ reason, lessonTitle, onClose }: Props) {
       ) : null}
       {reason === 'signin' ? (
         <View className="gap-3" testID="gurukul-signin">
-          <OAuthButton provider="google" onPress={() => void signInWithGoogle()} isDisabled={isLoading} isLoading={loadingProvider === 'google'} />
-          <OAuthButton provider="apple" onPress={() => void signInWithApple()} isDisabled={isLoading} isLoading={loadingProvider === 'apple'} />
+          {isOffline ? <OfflineNotice message={SIGN_IN_OFFLINE_MESSAGE} /> : null}
+          <OAuthButton provider="google" onPress={() => void signInWithGoogle()} isDisabled={isLoading || isOffline} isLoading={loadingProvider === 'google'} />
+          <OAuthButton provider="apple" onPress={() => void signInWithApple()} isDisabled={isLoading || isOffline} isLoading={loadingProvider === 'apple'} />
         </View>
       ) : (
         <Pressable className="items-center py-2.5" onPress={onClose}>

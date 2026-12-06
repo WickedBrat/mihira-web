@@ -10,7 +10,7 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { SacredButton } from '@/components/ui/SacredButton';
 import { useTheme } from '@/lib/theme-context';
 import type { Feature } from '@/lib/usage';
-import { LIMITS } from '@/lib/usage';
+import { paywallCopy, resolvePaywallUsage, type PaywallUsage } from './paywallUsage';
 
 interface PaywallSheetProps {
   visible: boolean;
@@ -21,6 +21,8 @@ interface PaywallSheetProps {
   onUpgrade: () => void;
   /** Called only in warning mode — user dismisses and proceeds */
   onProceed?: () => void;
+  /** The server's count and reset date (resolvePaywallUsage). Falls back to LIMITS when absent. */
+  usage?: PaywallUsage | null;
 }
 
 const FEATURE_LABEL: Record<Feature, string> = {
@@ -40,10 +42,13 @@ export function PaywallSheet({
   onClose,
   onUpgrade,
   onProceed,
+  usage,
 }: PaywallSheetProps) {
-  const limit = LIMITS[feature];
+  const resolved = usage ?? resolvePaywallUsage(feature);
+  const limit = resolved.limit;
   const label = FEATURE_LABEL[feature];
   const labelPlural = FEATURE_LABEL_PLURAL[feature];
+  const copy = paywallCopy(mode, resolved, label, labelPlural);
   const { colors } = useTheme();
 
   return (
@@ -65,14 +70,12 @@ export function PaywallSheet({
         </Pressable>
       </View>
 
+      <UsageBadge text={copy.badge} />
+      <Text className="mb-2.5 font-headline text-2xl tracking-[-0.3px] text-on-surface">{copy.title}</Text>
+      <Text className="mb-5 font-body text-sm leading-[23px] text-on-surface-variant">{copy.body}</Text>
+
       {mode === 'warning' ? (
         <>
-          <Text className="mb-2.5 font-headline text-2xl tracking-[-0.3px] text-on-surface">
-            1 free {label} left this month
-          </Text>
-          <Text className="mb-5 font-body text-sm leading-[23px] text-on-surface-variant">
-            Use your last free {label} now, or upgrade to Plus for unlimited access across Mihira.
-          </Text>
 
           <View className="mb-5 gap-2.5">
             <PlanFeatureRow label={`${limit} ${labelPlural}/month`} isFree />
@@ -86,13 +89,6 @@ export function PaywallSheet({
         </>
       ) : (
         <>
-          <Text className="mb-2.5 font-headline text-2xl tracking-[-0.3px] text-on-surface">
-            You’ve reached your monthly free limit
-          </Text>
-          <Text className="mb-5 font-body text-sm leading-[23px] text-on-surface-variant">
-            Upgrade to Mihira Plus for unlimited {labelPlural} and deeper guidance across the app.
-          </Text>
-
           <View className="mb-6 gap-3">
             <FeatureItem text={`Unlimited ${labelPlural}`} />
             <FeatureItem text="Daily alignment and sacred-day guidance" />
@@ -106,6 +102,14 @@ export function PaywallSheet({
         </>
       )}
     </BottomSheet>
+  );
+}
+
+function UsageBadge({ text }: { text: string }) {
+  return (
+    <View className="mb-3 self-start rounded-full bg-on-surface-variant/10 px-3 py-1">
+      <Text className="font-label text-[11px] uppercase tracking-[1.2px] text-on-surface-variant">{text}</Text>
+    </View>
   );
 }
 

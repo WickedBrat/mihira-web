@@ -7,9 +7,9 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { Session, User } from '@supabase/supabase-js';
+import { isAuthRetryableFetchError, type Session, type User } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
-import { getSupabaseClient } from '@/lib/supabase';
+import { getSupabaseClient, readStoredSession } from '@/lib/supabase';
 import { deleteAccountAndLocalData } from '@/lib/accountDeletion';
 import { clearDeviceStateAfterSignOut } from '@/lib/signOutCleanup';
 
@@ -158,6 +158,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const client = getSupabaseClient();
         const { data, error } = await client.auth.getSession();
+        if (error && isAuthRetryableFetchError(error)) {
+          // Offline with an expired access token: supabase-js could not refresh it, but the session
+          // is still saved on the phone (it is only dropped when the server rejects it). Keep the
+          // user signed in on what is saved; supabase-js refreshes it once the connection is back.
+          const stored = await readStoredSession();
+          if (isActive) setSession(stored);
+          return;
+        }
         if (error) throw error;
         if (isActive) setSession(data.session ?? null);
         if (data.session) void dropSessionIfAccountGone(data.session);
@@ -192,7 +200,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const client = getSupabaseClient();
       const {
         data: { subscription },
-      } = client.auth.onAuthStateChange((_event, nextSession) => {
+      } = client.auth.onAuthStateChange((event, nextSession) => {
+        // loadSession() owns the first read: when it is offline it keeps the saved session, which
+        // this empty INITIAL_SESSION (from the same failed refresh) must not undo.
+        if (event === 'INITIAL_SESSION' && !nextSession) return;
         setSession(nextSession);
         setIsLoaded(true);
       });

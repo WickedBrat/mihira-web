@@ -21,11 +21,18 @@ import { useTheme } from '@/lib/theme-context';
 
 type ToastType = 'success' | 'error' | 'info';
 
+export interface ToastAction {
+  label: string;
+  onPress: () => void;
+}
+
 interface ToastInput {
   type?: ToastType;
   title: string;
   message?: string;
   duration?: number;
+  /** Up to two buttons under the message ("Try again", "Contact support"). Pressing one closes the toast. */
+  actions?: ToastAction[];
 }
 
 interface ToastPayload extends ToastInput {
@@ -80,7 +87,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   }, [opacity, translateY]);
 
   const showToast = useCallback(
-    ({ type = 'info', title, message, duration = 2600 }: ToastInput) => {
+    ({ type = 'info', title, message, duration, actions }: ToastInput) => {
       if (hideTimeoutRef.current) {
         clearTimeout(hideTimeoutRef.current);
       }
@@ -90,7 +97,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         type,
         title,
         message,
-        duration,
+        // Give people time to read and reach the buttons.
+        duration: duration ?? (actions?.length ? 7000 : 2600),
+        actions: actions?.slice(0, 2),
       });
     },
     []
@@ -170,6 +179,24 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                     <Text className="font-body text-xs leading-[20px] text-on-surface-variant">
                       {toast.message}
                     </Text>
+                  ) : null}
+                  {toast.actions?.length ? (
+                    <View className="mt-2 flex-row flex-wrap gap-2">
+                      {toast.actions.map((action) => (
+                        <Pressable
+                          key={action.label}
+                          accessibilityRole="button"
+                          onPress={() => {
+                            hideToast();
+                            action.onPress();
+                          }}
+                          className="rounded-full border px-3.5 py-1.5 active:opacity-70"
+                          style={{ borderColor: `${toastAccents[toast.type]}66` }}
+                        >
+                          <Text className="font-label text-xs text-on-surface">{action.label}</Text>
+                        </Pressable>
+                      ))}
+                    </View>
                   ) : null}
                 </View>
               </View>

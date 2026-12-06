@@ -1,5 +1,5 @@
 import { serverErrorResponse } from '../errorResponse';
-import { getFestivalCalendar } from '../../vedic/festivals';
+import { cachedFestivalCalendar } from '../../vedic/calendarCache';
 import type { MonthConvention } from '../../vedic/panchang';
 import { timeZoneForCoordinates } from '../../vedic/timeZone';
 
@@ -19,6 +19,7 @@ function parseNumber(raw: string | null): number | null {
 }
 
 /**
+ * Cached per city (coordinates rounded to 0.1°) and year: see vedic/calendarCache.ts.
  * GET /api/wisdom/festivals?year=2026&latitude=28.61&longitude=77.21[&convention=amanta|purnimanta]
  * Festival dates, Ekadashis and pakshas for a civil year at a place, in the
  * place's own time zone (found offline from the coordinates).
@@ -58,7 +59,7 @@ export async function handleFestivalsRequest(request: Request): Promise<Response
     }
 
     const timeZone = timeZoneForCoordinates(latitude, longitude);
-    const calendar = getFestivalCalendar(year, { latitude, longitude, timeZone }, { convention });
+    const calendar = cachedFestivalCalendar(year, { latitude, longitude, timeZone }, convention);
     return Response.json(
       { ...calendar, location: { latitude, longitude, timeZone } },
       { headers: { 'Cache-Control': 'public, max-age=86400' } },
