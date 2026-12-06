@@ -1,0 +1,100 @@
+TITHI STARTS (IST):
+  Krishna Navami           starts Tue 01 Dec 23:14
+  Krishna Dashami          starts Wed 02 Dec 22:52
+  Krishna Ekadashi         starts Thu 03 Dec 23:04
+  Krishna Dwadashi         starts Fri 04 Dec 23:45
+  Krishna Trayodashi       starts Sun 06 Dec 00:52
+  Krishna Chaturdashi      starts Mon 07 Dec 02:22
+  Amavasya                 starts Tue 08 Dec 04:13
+  Shukla Pratipada         starts Wed 09 Dec 06:21
+  Shukla Dwitiya           starts Thu 10 Dec 08:46
+  Shukla Tritiya           starts Fri 11 Dec 11:23
+  Shukla Chaturthi         starts Sat 12 Dec 14:06
+  Shukla Panchami          starts Sun 13 Dec 16:48
+  Shukla Shashthi          starts Mon 14 Dec 19:16
+  Shukla Saptami           starts Tue 15 Dec 21:19
+  Shukla Ashtami           starts Wed 16 Dec 22:46
+  Shukla Navami            starts Thu 17 Dec 23:26
+  Shukla Dashami           starts Fri 18 Dec 23:14
+  Shukla Ekadashi          starts Sat 19 Dec 22:09
+  Shukla Dwadashi          starts Sun 20 Dec 20:15
+  Shukla Trayodashi        starts Mon 21 Dec 17:36
+  Shukla Chaturdashi       starts Tue 22 Dec 14:24
+  Purnima                  starts Wed 23 Dec 10:47
+  Krishna Pratipada        starts Thu 24 Dec 06:58
+  Krishna Dwitiya          starts Fri 25 Dec 03:07
+  Krishna Tritiya          starts Fri 25 Dec 23:26
+  Krishna Chaturthi        starts Sat 26 Dec 20:05
+  Krishna Panchami         starts Sun 27 Dec 17:13
+  Krishna Shashthi         starts Mon 28 Dec 14:58
+  Krishna Saptami          starts Tue 29 Dec 13:25
+  Krishna Ashtami          starts Wed 30 Dec 12:36
+  Krishna Navami           starts Thu 31 Dec 12:32
+  Krishna Dashami          starts Fri 01 Jan 13:10
+  Krishna Ekadashi         starts Sat 02 Jan 14:24
+  Krishna Dwadashi         starts Sun 03 Jan 16:08
+  Krishna Trayodashi       starts Mon 04 Jan 18:16
+  Krishna Chaturdashi      starts Tue 05 Jan 20:40
+  Amavasya                 starts Wed 06 Jan 23:14
+  Shukla Pratipada         starts Fri 08 Jan 01:54
+  Shukla Dwitiya           starts Sat 09 Jan 04:34
+  Shukla Tritiya           starts Sun 10 Jan 07:07
+  Shukla Chaturthi         starts Mon 11 Jan 09:28
+  Shukla Panchami          starts Tue 12 Jan 11:29
+  Shukla Shashthi          starts Wed 13 Jan 13:02
+  Shukla Saptami           starts Thu 14 Jan 13:59
+  Shukla Ashtami           starts Fri 15 Jan 14:13
+  Shukla Navami            starts Sat 16 Jan 13:43
+  Shukla Dashami           starts Sun 17 Jan 12:27
+  Shukla Ekadashi          starts Mon 18 Jan 10:27
+  Shukla Dwadashi          starts Tue 19 Jan 07:50
+  Shukla Trayodashi        starts Wed 20 Jan 04:41
+  Shukla Chaturdashi       starts Thu 21 Jan 01:12
+SANKRANTI:
+  Sun enters Dhanu Wed 16 Dec 2026 10:25
+  Sun enters Makara Thu 14 Jan 2027 21:10
+DAILY at New Delhi sunrise:
+  Fri 04 Dec  sunrise 06:59  Krishna Ekadashi       nak Hasta              moon Kanya
+  Sat 05 Dec  sunrise 07:00  Krishna Dwadashi       nak Chitra             moon Tula
+  Sun 06 Dec  sunrise 07:01  Krishna Trayodashi     nak Swati              moon Tula
+  Mon 07 Dec  sunrise 07:01  Krishna Chaturdashi    nak Vishakha           moon Tula
+  Tue 08 Dec  sunrise 07:02  Amavasya               nak Anuradha           moon Vrishchika
+  Wed 09 Dec  sunrise 07:03  Shukla Pratipada       nak Jyeshtha           moon Vrishchika
+  Thu 10 Dec  sunrise 07:03  Shukla Pratipada       nak Mula               moon Dhanu
+  Fri 11 Dec  sunrise 07:04  Shukla Dwitiya         nak Purva Ashadha      moon Dhanu
+  Sat 12 Dec  sunrise 07:05  Shukla Tritiya         nak Uttara Ashadha     moon Dhanu
+  Sun 13 Dec  sunrise 07:05  Shukla Chaturthi       nak Shravana           moon Makara
+  Mon 14 Dec  sunrise 07:06  Shukla Panchami        nak Shravana           moon Makara
+  Tue 15 Dec  sunrise 07:07  Shukla Shashthi        nak Dhanishta          moon Kumbha
+  Wed 16 Dec  sunrise 07:07  Shukla Saptami         nak Shatabhisha        moon Kumbha
+  Thu 17 Dec  sunrise 07:08  Shukla Ashtami         nak Purva Bhadrapada   moon Kumbha
+  Fri 18 Dec  sunrise 07:08  Shukla Navami          nak Uttara Bhadrapada  moon Meena
+  Sat 19 Dec  sunrise 07:09  Shukla Dashami         nak Revati             moon Meena
+  Sun 20 Dec  sunrise 07:10  Shukla Ekadashi        nak Ashwini            moon Mesha
+  Mon 21 Dec  sunrise 07:10  Shukla Dwadashi        nak Bharani            moon Mesha
+  Tue 22 Dec  sunrise 07:11  Shukla Trayodashi      nak Krittika           moon Vrishabha
+  Wed 23 Dec  sunrise 07:11  Shukla Chaturdashi     nak Rohini             moon Vrishabha
+  Thu 24 Dec  sunrise 07:12  Krishna Pratipada      nak Ardra              moon Mithuna
+  Fri 25 Dec  sunrise 07:12  Krishna Dwitiya        nak Punarvasu          moon Mithuna
+  Sat 26 Dec  sunrise 07:12  Krishna Tritiya        nak Pushya             moon Karka
+  Sun 27 Dec  sunrise 07:13  Krishna Chaturthi      nak Ashlesha           moon Karka
+  Mon 28 Dec  sunrise 07:13  Krishna Panchami       nak Magha              moon Simha
+  Tue 29 Dec  sunrise 07:14  Krishna Shashthi       nak Purva Phalguni     moon Simha
+  Wed 30 Dec  sunrise 07:14  Krishna Saptami        nak Uttara Phalguni    moon Kanya
+  Thu 31 Dec  sunrise 07:14  Krishna Ashtami        nak Hasta              moon Kanya
+  Fri 01 Jan  sunrise 07:14  Krishna Navami         nak Chitra             moon Tula
+  Sat 02 Jan  sunrise 07:15  Krishna Dashami        nak Swati              moon Tula
+  Sun 03 Jan  sunrise 07:15  Krishna Ekadashi       nak Vishakha           moon Tula
+  Mon 04 Jan  sunrise 07:15  Krishna Dwadashi       nak Anuradha           moon Vrishchika
+  Tue 05 Jan  sunrise 07:15  Krishna Trayodashi     nak Jyeshtha           moon Vrishchika
+  Wed 06 Jan  sunrise 07:15  Krishna Chaturdashi    nak Mula               moon Dhanu
+  Thu 07 Jan  sunrise 07:16  Amavasya               nak Purva Ashadha      moon Dhanu
+  Fri 08 Jan  sunrise 07:16  Shukla Pratipada       nak Purva Ashadha      moon Dhanu
+  Sat 09 Jan  sunrise 07:16  Shukla Dwitiya         nak Uttara Ashadha     moon Makara
+  Sun 10 Jan  sunrise 07:16  Shukla Tritiya         nak Shravana           moon Makara
+  Mon 11 Jan  sunrise 07:16  Shukla Tritiya         nak Dhanishta          moon Kumbha
+  Tue 12 Jan  sunrise 07:16  Shukla Chaturthi       nak Shatabhisha        moon Kumbha
+  Wed 13 Jan  sunrise 07:16  Shukla Panchami        nak Purva Bhadrapada   moon Kumbha
+  Thu 14 Jan  sunrise 07:16  Shukla Shashthi        nak Uttara Bhadrapada  moon Meena
+  Fri 15 Jan  sunrise 07:16  Shukla Saptami         nak Revati             moon Meena
+  Sat 16 Jan  sunrise 07:16  Shukla Ashtami         nak Ashwini            moon Mesha
