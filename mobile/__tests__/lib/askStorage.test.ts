@@ -43,6 +43,7 @@ describe('askStorage', () => {
       'ask_v2_mode',
       'ask_v2_saved_passages',
       'ask_v2_history',
+      'ask_v2_chats',
     ]);
   });
 

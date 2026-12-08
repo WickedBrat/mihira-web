@@ -9,11 +9,10 @@ import { SIGN_IN_OFFLINE_MESSAGE, useSignIn } from '@/features/auth/useSignIn';
 import { OfflineNotice } from '@/components/ui/OfflineNotice';
 import { useAuth } from '@/lib/auth';
 import { useProfile } from '@/features/profile/useProfile';
-import { formatBirthDateTime, mergeDateAndTime } from '@/features/profile/utils';
 import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
 import { ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { obnButtonShadow, obnPressedStyle } from '@/features/onboarding-new/styles';
-import { getFirstSelectedAche, getOnboardingNewData, saveOnboardingNewCompletion } from '@/lib/onboardingNewStore';
+import { getFirstSelectedAche, getOnboardingNewData, onboardingBirthDt, saveOnboardingNewCompletion } from '@/lib/onboardingNewStore';
 import { setOnboardingCompleted } from '@/lib/onboardingStatus';
 import { analytics } from '@/lib/analytics';
 
@@ -31,9 +30,8 @@ export default function OnboardingNewS22() {
     setIsCompleting(true);
 
     const latest = getOnboardingNewData();
-    const birthDateTime = !latest.unknownBirthTime
-      ? formatBirthDateTime(mergeDateAndTime(latest.birthDate, latest.birthTime))
-      : '';
+    // An unknown birth time is saved as midday, so the profile always has the birth date.
+    const birthDateTime = onboardingBirthDt(latest);
 
     if (isSignedIn) {
       await Promise.all([

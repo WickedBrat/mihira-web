@@ -79,7 +79,7 @@ export async function buildBirthChart(
   return { lagna, lagnaLongitude: ascSid, planets, nakshatra, currentDasha };
 }
 
-const NAKSHATRAS = [
+export const NAKSHATRAS = [
   'Ashwini','Bharani','Krittika','Rohini','Mrigashira','Ardra',
   'Punarvasu','Pushya','Ashlesha','Magha','Purva Phalguni','Uttara Phalguni',
   'Hasta','Chitra','Swati','Vishakha','Anuradha','Jyeshtha',

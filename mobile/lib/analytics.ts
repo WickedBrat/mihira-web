@@ -55,6 +55,23 @@ export const analytics = {
   askFollowUpPromptTapped: (props: { prompt_length: number }) =>
     posthog.capture('ask_follow_up_prompt_tapped', props),
 
+  // Guidance › Past chats. Never send question text.
+  askNewChat: (props: { had_messages: boolean }) =>
+    posthog.capture('ask_new_chat', props),
+
+  askPastChatOpened: (props: { question_count: number }) =>
+    posthog.capture('ask_past_chat_opened', props),
+
+  askPastChatContinued: (props: { message_count: number }) =>
+    posthog.capture('ask_past_chat_continued', props),
+
+  askPastChatDeleted: (props: { question_count: number }) =>
+    posthog.capture('ask_past_chat_deleted', props),
+
+  // Sacred Timing: the city timings are worked out for
+  timingPlaceChanged: (props: { place: string; time_zone: string | null; source: 'search' | 'recent' | 'popular' | 'auto'; segment: string }) =>
+    posthog.capture('timing_place_changed', props),
+
   // Muhurat
   muhuratQueried: (props: { event_description_length: number; date_range_days: number }) =>
     posthog.capture('muhurat_queried', props),
@@ -102,7 +119,7 @@ export const analytics = {
     posthog.capture('gurukul_ask_handoff', props),
 
   // Daily
-  dailyAlignmentViewed: (props: { focus_area_count: number; sacred_day_count: number; has_vow: boolean }) =>
+  dailyAlignmentViewed: (props: { focus_area_count: number; sacred_day_count: number; alignment_streak: number }) =>
     posthog.capture('daily_alignment_viewed', props),
 
   dailyAlignmentFailed: (props: { error_kind: string; showing_earlier: boolean }) =>

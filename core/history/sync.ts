@@ -2,7 +2,7 @@
 // merge on the server is the history_sync() database function; these mirror its rules so the
 // phone shows the same result offline.
 
-export const HISTORY_COLLECTIONS = ['ask_messages', 'ask_history', 'saved_passages', 'narad_messages', 'narad_history'] as const;
+export const HISTORY_COLLECTIONS = ['ask_messages', 'ask_history', 'saved_passages', 'narad_messages', 'narad_history', 'ask_chats'] as const;
 export type HistoryCollection = (typeof HISTORY_COLLECTIONS)[number];
 
 export const HISTORY_VALUE_KEYS = ['ask_context', 'ask_mode', 'narad_context', 'guide'] as const;
@@ -15,6 +15,8 @@ export const HISTORY_CAPS: Record<HistoryCollection, number | null> = {
   saved_passages: null,
   narad_messages: 60,
   narad_history: 5,
+  /** Guidance › Past chats: earlier conversations set aside with "New chat". */
+  ask_chats: 30,
 };
 
 export interface SyncItem<T = unknown> {

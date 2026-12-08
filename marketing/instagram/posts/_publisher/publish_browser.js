@@ -1,13 +1,30 @@
 // Mihira Instagram publisher, browser half.
 // Run with the built-in browser's javascript tool on a https://developers.facebook.com/ page:
-// the never-expiring Page token is stored in that origin's localStorage as "mihira_ig_page_token"
+// the never-expiring Page token is stored in that origin's IndexedDB (db mihira, store kv, key ig_page_token)
 // (graph.facebook.com is not reachable from the sandboxes, but it is from the browser).
 // Replace the MANIFEST placeholder below with the JSON printed by `publish.py prepare` (folder, files, caption).
 // A carousel takes longer than the javascript tool's 45 s limit, so the script starts the job and returns
 // "started"; poll `window.__mihira` until it is no longer {status: 'running'}. The final value is
 // {media_id, permalink} on success, {skipped, permalink} if already posted, or {error}.
 const M = __MANIFEST__;
-const T = localStorage.getItem('mihira_ig_page_token');
+// Token lives in IndexedDB (db "mihira", store "kv", key "ig_page_token"): Facebook's page clears unknown
+// localStorage keys within about a minute. localStorage is kept only as a fallback.
+let T = null;
+const readTok = () => new Promise(res => {
+  try {
+    const q = indexedDB.open('mihira', 1);
+    q.onupgradeneeded = () => q.result.createObjectStore('kv');
+    q.onerror = () => res(null);
+    q.onsuccess = () => {
+      const db = q.result;
+      try {
+        const g = db.transaction('kv').objectStore('kv').get('ig_page_token');
+        g.onsuccess = () => { db.close(); res(g.result || null); };
+        g.onerror = () => { db.close(); res(null); };
+      } catch (e) { db.close(); res(null); }
+    };
+  } catch (e) { res(null); }
+});
 const IG = '17841428326804476'; // @askmihira
 const G = 'https://graph.facebook.com/v27.0/';
 const base = 'https://raw.githubusercontent.com/WickedBrat/mihira-ig-media/master/' + encodeURIComponent(M.folder) + '/';
@@ -34,7 +51,8 @@ const wait = async id => {
 window.__mihira = { status: 'running' };
 (async () => {
   try {
-    if (!T) return { error: 'No token in localStorage (mihira_ig_page_token). Re-run token setup.' };
+    T = (await readTok()) || localStorage.getItem('mihira_ig_page_token');
+    if (!T) return { error: 'No token in IndexedDB (mihira/kv/ig_page_token) or localStorage. Re-run token setup.' };
     // Guard against double posting: if one of the last 5 posts starts with this caption, stop.
     const recent = await get(IG + '/media', 'caption,permalink&limit=5');
     const head = M.caption.slice(0, 80);

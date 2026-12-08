@@ -49,6 +49,7 @@ export const COLLECTION_STORAGE_KEYS: Record<HistoryCollection, string> = {
   saved_passages: 'ask_v2_saved_passages',
   narad_messages: 'narad_messages',
   narad_history: 'narad_history',
+  ask_chats: 'ask_v2_chats',
 };
 
 const VALUE_STORAGE: Record<HistoryValueKey, { key: string; json: boolean }> = {
@@ -82,7 +83,7 @@ export function contentId(payload: unknown): string {
 }
 
 function itemIdOf(collection: HistoryCollection, payload: Payload): string {
-  if (collection === 'ask_messages' || collection === 'narad_messages') {
+  if (collection === 'ask_messages' || collection === 'narad_messages' || collection === 'ask_chats') {
     if (typeof payload.id === 'string' && payload.id) return payload.id;
   }
   if (collection === 'saved_passages') {
@@ -100,6 +101,7 @@ function isoOrNull(value: unknown): string | null {
 
 function ownTimeOf(collection: HistoryCollection, payload: Payload): string | null {
   if (collection === 'saved_passages') return isoOrNull(payload.savedAt);
+  if (collection === 'ask_chats') return isoOrNull(payload.archivedAt);
   if (collection === 'ask_messages' || collection === 'narad_messages') return isoOrNull(payload.timestamp);
   return null;
 }
@@ -208,8 +210,8 @@ async function buildRequest(ledger: HistoryLedger, now: Date): Promise<{ request
     const toSend: SyncItem[] = items.filter((item) => !synced.has(item.id));
 
     const deletes = new Map((ledger.pendingDeletes[collection] ?? []).map((d) => [d.id, d.deletedAt]));
-    if (collection === 'saved_passages') {
-      // A saved passage the account has but the phone no longer has was removed here.
+    if (collection === 'saved_passages' || collection === 'ask_chats') {
+      // A saved passage or past chat the account has but the phone no longer has was removed here.
       const present = new Set(items.map((item) => item.id));
       for (const id of synced) if (!present.has(id) && !deletes.has(id)) deletes.set(id, now.toISOString());
     }

@@ -3,6 +3,7 @@ import type {
   AskChatItem,
   AskContextV2,
   AskHistoryTurn,
+  AskPastChat,
   AskResponseMode,
   AskSavedPassage,
 } from '@core/types/ask';
@@ -11,12 +12,14 @@ import {
   noteHistoryListChanged,
   noteHistoryValueChanged,
 } from '@/lib/historyLedger';
+import { buildPastChat, historyFromMessages, keepPastChats, restoreMessages } from '@/features/ask/pastChats';
 
 const ASK_CONTEXT_KEY = 'ask_v2_context';
 const ASK_MESSAGES_KEY = 'ask_v2_messages';
 const ASK_MODE_KEY = 'ask_v2_mode';
 const ASK_SAVED_PASSAGES_KEY = 'ask_v2_saved_passages';
 const ASK_HISTORY_KEY = 'ask_v2_history';
+const ASK_CHATS_KEY = 'ask_v2_chats';
 
 export const DEFAULT_ASK_CONTEXT: AskContextV2 = {
   userName: 'Seeker',
@@ -165,12 +168,105 @@ export async function clearAskState(): Promise<void> {
       ASK_MODE_KEY,
       ASK_SAVED_PASSAGES_KEY,
       ASK_HISTORY_KEY,
+      ASK_CHATS_KEY,
     ]);
     // Cleared here means cleared on the account too (Profile's "clear ask").
-    await noteHistoryCleared(['ask_messages', 'ask_history', 'saved_passages']);
+    await noteHistoryCleared(['ask_messages', 'ask_history', 'saved_passages', 'ask_chats']);
     await noteHistoryValueChanged('ask_context');
     await noteHistoryValueChanged('ask_mode');
   } catch (err) {
     console.error('[askStorage] clearAskState error', err);
   }
+}
+
+// ── Guidance › Past chats ──────────────────────────────────────────────────────────────────────
+
+function revivePastChat(raw: AskPastChat): AskPastChat {
+  const messages = Array.isArray(raw.messages)
+    ? (raw.messages as unknown as Array<Omit<AskChatItem, 'timestamp'> & { timestamp: string }>).map(reviveAskItem)
+    : [];
+  return { ...raw, messages };
+}
+
+/** Past chats, most recently active first. */
+export async function loadPastChats(): Promise<AskPastChat[]> {
+  try {
+    const raw = await AsyncStorage.getItem(ASK_CHATS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as unknown;
+    if (!Array.isArray(parsed)) return [];
+    return keepPastChats(
+      parsed.filter((c): c is AskPastChat => !!c && typeof c === 'object' && typeof (c as AskPastChat).id === 'string').map(revivePastChat)
+    );
+  } catch {
+    return [];
+  }
+}
+
+/** A chat left out here is deleted on the account too (the sync engine sees it missing). */
+export async function savePastChats(chats: AskPastChat[]): Promise<void> {
+  try {
+    const kept = keepPastChats(chats);
+    if (kept.length) await AsyncStorage.setItem(ASK_CHATS_KEY, JSON.stringify(kept));
+    else await AsyncStorage.removeItem(ASK_CHATS_KEY);
+    noteHistoryListChanged();
+  } catch (err) {
+    console.error('[askStorage] savePastChats error', err);
+  }
+}
+
+/** Empties the current chat and its context, here and on the account, from `at`. */
+async function clearCurrentChat(at: Date): Promise<void> {
+  await AsyncStorage.multiRemove([ASK_MESSAGES_KEY, ASK_HISTORY_KEY]);
+  await noteHistoryCleared(['ask_messages', 'ask_history'], at);
+}
+
+/**
+ * "New chat": the current conversation (if it has a question) becomes a past chat, and the current
+ * chat starts empty. Returns the past chats after the change.
+ */
+export async function startNewAskChat(current: AskChatItem[], now: Date = new Date()): Promise<AskPastChat[]> {
+  const chats = await loadPastChats();
+  const archived = buildPastChat(current, now);
+  const next = archived ? [archived, ...chats] : chats;
+  try {
+    if (archived) await savePastChats(next);
+    await clearCurrentChat(now);
+  } catch (err) {
+    console.error('[askStorage] startNewAskChat error', err);
+  }
+  return keepPastChats(next);
+}
+
+/**
+ * "Continue this chat": the current conversation is set aside as a past chat (if it has a question),
+ * and the chosen one becomes current again, with its context, so follow-ups make sense.
+ */
+export async function continuePastChat(
+  id: string,
+  current: AskChatItem[],
+  now: Date = new Date()
+): Promise<{ messages: AskChatItem[]; pastChats: AskPastChat[] } | null> {
+  const chats = await loadPastChats();
+  const chosen = chats.find((chat) => chat.id === id);
+  if (!chosen) return null;
+  const archived = buildPastChat(current, now);
+  const rest = chats.filter((chat) => chat.id !== id);
+  const next = archived ? [archived, ...rest] : rest;
+  const messages = restoreMessages(chosen, now);
+  try {
+    await savePastChats(next);
+    await clearCurrentChat(now);
+    await saveAskMessages(messages);
+    await saveAskHistory(historyFromMessages(messages));
+  } catch (err) {
+    console.error('[askStorage] continuePastChat error', err);
+  }
+  return { messages, pastChats: keepPastChats(next) };
+}
+
+export async function deletePastChat(id: string): Promise<AskPastChat[]> {
+  const next = (await loadPastChats()).filter((chat) => chat.id !== id);
+  await savePastChats(next);
+  return next;
 }

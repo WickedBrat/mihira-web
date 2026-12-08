@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useProfile } from '@/features/profile/useProfile';
 import type { BirthChart } from '@core/vedic/types';
 import type { DailyFocusArea } from '@core/types/dailyAlignment';
 import { apiFetch } from '@/lib/apiFetch';
+import { useDailyRefresh, type RefreshOutcome } from '@/lib/dailyRefresh';
 import {
   getCachedDailyAlignment,
   getDailyAlignmentProfileKey,
@@ -25,6 +26,11 @@ interface DailyAlignmentData {
 export interface DailyAlignmentState extends DailyAlignmentData {
   /** Asks for today's reading again. */
   retry: () => void;
+  /**
+   * Pull to refresh: shows today's saved reading, or asks for a new one if the one on screen has
+   * expired (it's from an earlier day). Resolves once that's done.
+   */
+  refresh: () => Promise<RefreshOutcome>;
   /** The birth detail still missing from the profile (nothing can be read without it). */
   missingBirthField: 'birth_dt' | 'birth_place' | null;
 }
@@ -41,9 +47,22 @@ export function useDailyAlignment(options: UseDailyAlignmentOptions = {}): Daily
   const [state, setState] = useState<DailyAlignmentData>({
     chart: null, focusAreas: [], gender: null, isLoading: false, errorKind: null, isShowingEarlier: false,
   });
+  // Pull-to-refresh promises waiting for the next load to finish.
+  const pendingRefresh = useRef<((outcome: RefreshOutcome) => void)[]>([]);
+  // How the last load went: today's saved reading (fresh), a new one (updated) or an error (failed).
+  const lastOutcome = useRef<RefreshOutcome>('fresh');
+  const settleRefresh = () => {
+    const waiting = pendingRefresh.current;
+    pendingRefresh.current = [];
+    waiting.forEach((resolve) => resolve(lastOutcome.current));
+  };
 
   useEffect(() => {
-    if (!profile.birth_dt || !profile.birth_place) return;
+    if (!profile.birth_dt || !profile.birth_place) {
+      lastOutcome.current = 'fresh';
+      settleRefresh();
+      return;
+    }
 
     const profileKey = getDailyAlignmentProfileKey(profile.birth_dt, profile.birth_place);
     let isCancelled = false;
@@ -51,6 +70,7 @@ export function useDailyAlignment(options: UseDailyAlignmentOptions = {}): Daily
     const loadDailyAlignment = async () => {
       const cached = await getCachedDailyAlignment(profileKey);
       if (cached) {
+        lastOutcome.current = 'fresh';
         if (!isCancelled) {
           setState({
             chart: cached.chart,
@@ -99,12 +119,14 @@ export function useDailyAlignment(options: UseDailyAlignmentOptions = {}): Daily
         };
 
         await saveCachedDailyAlignment(profileKey, nextState);
+        lastOutcome.current = 'updated';
 
         if (!isCancelled) {
           setState({ ...nextState, gender: profile.gender || null, isLoading: false, errorKind: null, isShowingEarlier: false });
         }
       } catch (err) {
         console.error('[useDailyAlignment] fetch failed:', err);
+        lastOutcome.current = 'failed';
         const [errorKind, earlier] = await Promise.all([
           resolveRequestErrorKind(err, checkOnline),
           getLastDailyAlignment(profileKey),
@@ -129,13 +151,26 @@ export function useDailyAlignment(options: UseDailyAlignmentOptions = {}): Daily
       }
     };
 
-    void loadDailyAlignment();
+    void loadDailyAlignment().finally(() => {
+      // A newer load (a later attempt) settles them instead.
+      if (!isCancelled) settleRefresh();
+    });
     return () => { isCancelled = true; };
   }, [profile.birth_dt, profile.birth_place, profile.gender, attempt, checkOnline]);
 
   const retry = useCallback(() => setAttempt((a) => a + 1), []);
+  const refresh = useCallback(
+    () => new Promise<RefreshOutcome>((resolve) => {
+      pendingRefresh.current.push(resolve);
+      setAttempt((a) => a + 1);
+    }),
+    []
+  );
+
+  // Pulled down on the Daily tab: today's saved reading, or a new one if this one has expired.
+  useDailyRefresh(refresh);
 
   const missingBirthField = !profile.birth_dt ? 'birth_dt' : !profile.birth_place ? 'birth_place' : null;
 
-  return { ...state, gender: profile.gender || state.gender, retry, missingBirthField };
+  return { ...state, gender: profile.gender || state.gender, retry, refresh, missingBirthField };
 }

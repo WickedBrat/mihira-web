@@ -21,7 +21,7 @@ import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { DailyReminderCard, DailyReminderTimeSheet } from '@/features/profile/components/DailyReminderCard';
 import { useDailyReminder } from '@/features/profile/useDailyReminder';
 import { useVow } from '@/features/vow/useVow';
-import { VowProfileCard } from '@/features/vow/VowProfileCard';
+import { StreaksCard } from '@/features/streaks/StreaksCard';
 import { GurukulBadgesCard } from '@/features/gurukul/GurukulBadgesCard';
 import { ProfileHeader } from '@/features/profile/components/ProfileHeader';
 import { ProfileHero } from '@/features/profile/components/ProfileHero';
@@ -193,7 +193,7 @@ export default function ProfileScreen() {
         />
 
         {vow.status ? (
-          <VowProfileCard status={vow.status} onChangeVow={(next) => void vow.changeVow(next)} />
+          <StreaksCard streaks={vow.status.streaks} unlocked={vow.status.everKept} />
         ) : null}
 
         <GurukulBadgesCard vowKept={Boolean(vow.status?.everKept)} />

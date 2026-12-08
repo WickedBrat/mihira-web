@@ -34,9 +34,9 @@ Each run publishes **one** post of its type: the oldest row of that type whose S
 | 2026-12-05 | 2026-12-05_ekadashi_parana/ | Learn | value | night | posted |
 | 2026-12-05 | 2026-12-05_how_mihira_works/ | see caption.md | | | posted |
 | 2026-12-06 | 2026-12-06_pradosh_tonight/ | Sacred calendar | value | night | approved |
-| 2026-12-06 | 2026-12-06_three_not_thirty/ | App offerings (Daily) | product | dark | approved |
+| 2026-12-06 | 2026-12-06_three_not_thirty/ | App offerings (Daily) | product | dark | posted |
 | 2026-12-07 | 2026-12-07_hard_conversation_timing/ | App offerings (Sacred Timing) | product | dark | approved |
-| 2026-12-07 | 2026-12-08_tomorrow_is_amavasya/ | see caption.md | | | approved |
+| 2026-12-07 | 2026-12-08_tomorrow_is_amavasya/ | see caption.md | | | posted |
 | 2026-12-08 | 2026-12-07_gita_3_35/ | see caption.md | | | approved |
 | 2026-12-08 | 2026-12-08_guidance_decision_fatigue/ | App offerings (Guidance) | product | dark | approved |
 | 2026-12-09 | 2026-12-09_shukla_krishna_paksha/ | Learn | value | night | approved |

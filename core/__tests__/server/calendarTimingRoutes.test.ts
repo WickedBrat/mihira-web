@@ -84,6 +84,17 @@ describe('GET /api/wisdom/calendar', () => {
     expectNoClaudeNoUsage();
   });
 
+  it('computes for a city the person chose, in its own zone, whatever the connection says', async () => {
+    const res = await calendar('?year=2026&lat=34.0522&lng=-118.2437&timeZone=America/Los_Angeles&label=Los%20Angeles%2C%20California', NY_IP);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body.location).toEqual(expect.objectContaining({ label: 'Los Angeles, California', timeZone: 'America/Los_Angeles', source: 'client' }));
+    const diwali = body.festivals.find((f: { id: string }) => f.id === 'diwali');
+    expect(diwali.date).toBe('2026-11-08');
+    expect(diwali.window.start).toBe('2026-11-08T17:15-08:00');
+    expectNoClaudeNoUsage();
+  });
+
   it('falls back to New Delhi without any location', async () => {
     const body = await (await calendar('?year=2026')).json();
     expect(body.location).toMatchObject({ label: 'New Delhi', source: 'default', timeZone: 'Asia/Kolkata' });

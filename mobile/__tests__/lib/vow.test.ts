@@ -72,11 +72,16 @@ describe('practice days', () => {
 });
 
 describe('counting, missing and keeping', () => {
-  it('Seed with practice days on 1, 2, 3 December: kept on 3 December, still kept on 10 December with no practice', () => {
-    const progress = days({ '2026-12-01': ['alignment'], '2026-12-02': ['alignment'], '2026-12-03': ['alignment'] });
-    const on3 = computeVowStatus(state('seed'), progress, ist('2026-12-03T20:00:00'));
-    expect(on3).toMatchObject({ kept: true, keptOn: '2026-12-03', count: 3, everKept: true });
-    expect(computeVowStatus(state('seed'), progress, ist('2026-12-10T12:00:00'))).toMatchObject({ kept: true, count: 3 });
+  it('kept once a streak reaches 7 days (1–7 December), and still kept on 20 December with no practice', () => {
+    const week = Object.fromEntries(Array.from({ length: 7 }, (_, i) => [`2026-12-0${i + 1}`, ['alignment'] as VowPart[]]));
+    const progress = days(week);
+    expect(computeVowStatus(state('seed'), progress, ist('2026-12-06T20:00:00'))).toMatchObject({ kept: false, everKept: false });
+    const on7 = computeVowStatus(state('seed'), progress, ist('2026-12-07T20:00:00'));
+    expect(on7).toMatchObject({ kept: true, keptOn: '2026-12-07', everKept: true });
+    expect(on7.streaks.alignment.count).toBe(7);
+    const later = computeVowStatus(state('seed'), progress, ist('2026-12-20T12:00:00'));
+    expect(later).toMatchObject({ kept: true, everKept: true });
+    expect(later.streaks.alignment.count).toBe(0);
   });
 
   it('Seed with practice on 1 and 2 December only: count 2 at 2026-12-03T23:59+05:30 and 0 at 2026-12-04T00:00+05:30', () => {
@@ -115,20 +120,16 @@ describe('counting, missing and keeping', () => {
     });
   });
 
-  it('after Seed was kept, changing to Growth: count 0 and still "ever kept"', async () => {
+  it('recording a 7th day in a row marks the account "ever kept", and it stays', async () => {
     await AsyncStorage.clear();
     await saveVowState(state('seed'));
-    for (const day of ['2026-12-01', '2026-12-02', '2026-12-03']) await recordVowPart('alignment', ist(`${day}T10:00:00`));
-    const on3 = ist('2026-12-03T20:00:00');
-    expect((await loadVowState(on3)).everKept).toBe(true);
-
-    await chooseVow('growth', on3);
-    expect(computeVowStatus(await loadVowState(on3), await loadVowProgress(), on3)).toMatchObject({
-      vow: 'growth',
-      count: 0,
-      kept: false,
-      everKept: true,
-    });
+    for (let d = 1; d <= 6; d++) await recordVowPart('saarthi', ist(`2026-12-0${d}T10:00:00`));
+    expect((await loadVowState(ist('2026-12-06T20:00:00'))).everKept).toBe(false);
+    await recordVowPart('saarthi', ist('2026-12-07T10:00:00'));
+    const on7 = ist('2026-12-07T20:00:00');
+    expect((await loadVowState(on7)).everKept).toBe(true);
+    const later = ist('2026-12-30T12:00:00');
+    expect(computeVowStatus(await loadVowState(later), await loadVowProgress(), later)).toMatchObject({ everKept: true });
   });
 
   it('defaults to Growth when no vow was chosen', async () => {

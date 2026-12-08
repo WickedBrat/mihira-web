@@ -6,6 +6,7 @@ import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetai
 import { withTimeout } from '@/lib/withTimeout';
 import { getCachedProfile, saveCachedProfile } from '@/lib/profileStorage';
 import { resolveRequestErrorKind } from '@/lib/requestError';
+import { savedOnboardingBirthDt } from '@/lib/onboardingNewStore';
 
 const SUPABASE_TIMEOUT_MS = 15000;
 
@@ -101,12 +102,17 @@ async function updateCachedProfile(userId: string, fields: Partial<ProfileData>)
 type ProfileSavedListener = (source: symbol, userId: string, fields: Partial<ProfileData>) => void;
 const profileSavedListeners = new Set<ProfileSavedListener>();
 
+/** Accounts whose missing birth_dt was already looked for in the saved onboarding answers. */
+const birthBackfillTried = new Set<string>();
+
 export function useProfile() {
   const instanceId = useRef(Symbol('useProfile')).current;
   const { isLoaded: isAuthLoaded, isSignedIn, userId } = useAuth();
   const { showToast } = useToast();
   const [profile, setProfile] = useState<ProfileData>(INITIAL_PROFILE);
   const [isSaving, setIsSaving] = useState(false);
+  // True once this phone's saved copy or the server's profile has been read (or there's no account).
+  const [isLoaded, setIsLoaded] = useState(false);
   const isLoadedFromDB = useRef(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const skipNextSave = useRef(false);
@@ -223,8 +229,10 @@ export function useProfile() {
     if (!isSignedIn || !userId) {
       setProfile(INITIAL_PROFILE);
       isLoadedFromDB.current = false;
+      setIsLoaded(true);
       return;
     }
+    setIsLoaded(false);
 
     let isActive = true;
 
@@ -234,6 +242,7 @@ export function useProfile() {
       if (cached && isActive) {
         skipNextSave.current = true;
         setProfile({ ...INITIAL_PROFILE, ...cached.profile });
+        setIsLoaded(true);
       }
 
       try {
@@ -274,6 +283,23 @@ export function useProfile() {
             region: nextProfile.region ?? 'India',
             focus_area: nextProfile.focus_area ?? '',
           };
+          // Accounts that skipped their birth time before it was saved as midday have no birth_dt;
+          // fill it from the answers saved on this phone, once per account per app session.
+          if (!loaded.birth_dt && !birthBackfillTried.has(userId)) {
+            birthBackfillTried.add(userId);
+            const backfilled = await savedOnboardingBirthDt();
+            if (backfilled && isActive) {
+              const { error: backfillError } = await client
+                .from(USER_DETAILS_TABLE)
+                .update({ birth_dt: backfilled, updated_at: new Date().toISOString() })
+                .eq(USER_DETAILS_USER_ID_COLUMN, userId);
+              if (!backfillError) {
+                loaded.birth_dt = backfilled;
+                profileSavedListeners.forEach((listener) => listener(instanceId, userId, { birth_dt: backfilled }));
+              }
+            }
+          }
+          if (!isActive) return;
           skipNextSave.current = true;
           setProfile(loaded);
           void saveCachedProfile({ userId, profile: loaded, savedAt: new Date().toISOString() });
@@ -291,6 +317,7 @@ export function useProfile() {
         }
       } finally {
         isLoadedFromDB.current = true;
+        if (isActive) setIsLoaded(true);
       }
     };
 
@@ -340,5 +367,5 @@ export function useProfile() {
     };
   }, [profile, isSignedIn, userId, persistFields]);
 
-  return { profile, updateField, saveField, isSaving };
+  return { profile, updateField, saveField, isSaving, isLoaded };
 }

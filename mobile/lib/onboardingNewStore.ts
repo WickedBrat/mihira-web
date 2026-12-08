@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getSupabaseClient } from '@/lib/supabase';
 import { USER_DETAILS_TABLE, USER_DETAILS_USER_ID_COLUMN } from '@/lib/userDetails';
 import { NAKSHATRA_INSIGHTS } from '@/lib/onboardingShared';
+import { formatBirthDateTime, mergeDateAndTime } from '@/features/profile/utils';
 import type { SignName } from '@core/vedic/types';
 import { Flower2, Leaf, Sprout, type LucideIcon } from 'lucide-react-native';
 
@@ -224,6 +225,35 @@ export function hydrateOnboardingNewData(): Promise<void> {
     })();
   }
   return _hydration;
+}
+
+/** Hour used when someone doesn't know their birth time: midday, the usual convention. */
+export const UNKNOWN_BIRTH_HOUR = 12;
+
+/** The profile's birth_dt for onboarding answers. An unknown time is read as midday. */
+export function onboardingBirthDt(data: Pick<OnboardingNewData, 'birthDate' | 'birthTime' | 'unknownBirthTime'>): string {
+  const time = data.unknownBirthTime ? new Date(2000, 0, 1, UNKNOWN_BIRTH_HOUR, 0) : data.birthTime;
+  return formatBirthDateTime(mergeDateAndTime(data.birthDate, time));
+}
+
+/**
+ * birth_dt from the onboarding answers saved on this phone, or '' if none were saved. For accounts
+ * that finished onboarding before an unknown time was saved as midday (no birth_dt was saved then).
+ */
+export async function savedOnboardingBirthDt(): Promise<string> {
+  let raw: string | null = null;
+  try {
+    raw = await AsyncStorage.getItem(ONBOARDING_NEW_DATA_KEY);
+  } catch {
+    return '';
+  }
+  const saved = fromStored(raw);
+  if (!saved.birthDate) return '';
+  return onboardingBirthDt({
+    birthDate: saved.birthDate,
+    birthTime: saved.birthTime ?? new Date(2000, 0, 1, UNKNOWN_BIRTH_HOUR, 0),
+    unknownBirthTime: saved.unknownBirthTime ?? !saved.birthTime,
+  });
 }
 
 export function resetOnboardingNewData(): Promise<void> {

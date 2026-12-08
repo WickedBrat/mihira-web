@@ -28,7 +28,7 @@ export default function GurukulLessonScreen() {
 
 const LOCKED_COPY = {
   signin: 'Sign in to continue this course.',
-  vow: 'This course opens when you keep your vow.',
+  vow: 'This course opens when any of your streaks reaches 7 days.',
   order: 'Finish the lesson before this one first.',
 } as const;
 

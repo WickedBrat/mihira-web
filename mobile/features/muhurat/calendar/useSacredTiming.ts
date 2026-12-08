@@ -1,6 +1,7 @@
 // Hooks for the Sacred Timing calendar and day view: show the phone's copy at once, then the
 // server's answer; on failure keep the phone's copy and report why.
 import { useCallback, useEffect, useState } from 'react';
+import { noteAutoLocation, placeKey, useTimingPlace } from '@/features/muhurat/place/timingPlace';
 import { resolveRequestErrorKind, type RequestErrorKind } from '@/lib/requestError';
 import {
   fetchDayTimings, fetchSacredCalendar, getRememberedCalendar, getRememberedDayTimings,
@@ -40,13 +41,28 @@ function useLoaded<T>(key: string | null, remembered: (k: string) => Promise<T |
   return { data: state.key === key ? state.data : null, isLoading: state.isLoading, errorKind: state.errorKind, retry };
 }
 
-const rememberCalendar = (k: string) => getRememberedCalendar(Number(k));
-const loadCalendar = (k: string) => fetchSacredCalendar(Number(k));
+// Keys carry the place ("2026|auto", "2026|34.05,-118.24") so a new place loads afresh.
 
+/** The year's calendar for the place chosen in Sacred Timing (waits until the choice is loaded). */
 export function useSacredCalendar(year: number): Loaded<SacredCalendar> {
-  return useLoaded(String(year), rememberCalendar, loadCalendar);
+  const { place, isLoaded } = useTimingPlace();
+  const remember = useCallback((k: string) => getRememberedCalendar(Number(k.split('|')[0]), place), [place]);
+  const load = useCallback(async (k: string) => {
+    const calendar = await fetchSacredCalendar(Number(k.split('|')[0]), place);
+    noteAutoLocation(calendar.location);
+    return calendar;
+  }, [place]);
+  return useLoaded(isLoaded ? `${year}|${placeKey(place)}` : null, remember, load);
 }
 
+/** One day's periods for the place chosen in Sacred Timing. */
 export function useDayTimings(date: string | null): Loaded<DayTimingsResponse> {
-  return useLoaded(date, getRememberedDayTimings, fetchDayTimings);
+  const { place, isLoaded } = useTimingPlace();
+  const remember = useCallback((k: string) => getRememberedDayTimings(k.split('|')[0], place), [place]);
+  const load = useCallback(async (k: string) => {
+    const timings = await fetchDayTimings(k.split('|')[0], place);
+    noteAutoLocation(timings.location);
+    return timings;
+  }, [place]);
+  return useLoaded(isLoaded && date ? `${date}|${placeKey(place)}` : null, remember, load);
 }

@@ -1,20 +1,37 @@
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import Animated, {
+  Easing,
+  cancelAnimation,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import {
   ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
   Platform,
+  ScrollView,
   TouchableOpacity,
   View,
+  type HostInstance,
 } from 'react-native';
 import { MoreVertical } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import { Text } from '@/components/ui/Text';
 import { PageHero } from '@/components/ui/PageHero';
-import { ClearChatSheet } from '@/features/ask/ClearChatSheet';
-import { EmptyAskState } from '@/features/ask/EmptyAskState';
-import { NaradIntro } from '@/features/ask/NaradIntro';
+import { ChatOptionsMenu } from '@/features/ask/ChatOptionsMenu';
+import { DeleteChatSheet } from '@/features/ask/DeleteChatSheet';
+import { PastChatsList } from '@/features/ask/PastChatsList';
+import { shownTime } from '@/features/ask/pastChats';
+import { SegmentedTabs, type SegmentedTab } from '@/components/ui/SegmentedTabs';
+import { hapticLight } from '@/lib/haptics';
+import { PromptCarousel } from '@/features/ask/PromptCarousel';
 import { ScriptureAnswerCard } from '@/features/ask/ScriptureAnswerCard';
 import { useAskState } from '@/features/ask/useAskState';
 import { ChatInput } from '@/features/chat/ChatInput';
@@ -32,13 +49,64 @@ import { useTheme } from '@/lib/theme-context';
 import { useUsage } from '@/lib/usage';
 import { scaleFont } from '@/lib/typography';
 
+type GuidanceSegment = 'seek' | 'past';
+
+const SEGMENTS: SegmentedTab<GuidanceSegment>[] = [
+  { key: 'seek', label: 'Seek Guidance' },
+  { key: 'past', label: 'Past chats' },
+];
+
+const DOT_STEP_MS = 160;
+const DOT_RISE_MS = 320;
+const DOT_CYCLE_MS = 1100;
+
+// One dot of the "Tracing the texts…" wave: it lifts and brightens, then settles,
+// each dot starting DOT_STEP_MS after the one before it.
+function TypingDot({ index }: { index: number }) {
+  const reduceMotion = useReducedMotion();
+  const progress = useSharedValue(0);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      progress.value = withRepeat(withTiming(1, { duration: 900, easing: Easing.inOut(Easing.ease) }), -1, true);
+      return () => cancelAnimation(progress);
+    }
+    const rest = DOT_CYCLE_MS - DOT_RISE_MS * 2;
+    progress.value = withDelay(
+      index * DOT_STEP_MS,
+      withRepeat(
+        withSequence(
+          withTiming(1, { duration: DOT_RISE_MS, easing: Easing.out(Easing.quad) }),
+          withTiming(0, { duration: DOT_RISE_MS, easing: Easing.in(Easing.quad) }),
+          withTiming(0, { duration: rest }),
+        ),
+        -1,
+      ),
+    );
+    return () => cancelAnimation(progress);
+  }, [index, progress, reduceMotion]);
+
+  const style = useAnimatedStyle(() => ({
+    opacity: 0.25 + progress.value * 0.75,
+    transform: reduceMotion
+      ? []
+      : [{ translateY: -3 * progress.value }, { scale: 1 + progress.value * 0.25 }],
+  }));
+
+  return (
+    <Animated.View style={style}>
+      <View className="h-[5px] w-[5px] rounded-full bg-secondary-dim" />
+    </Animated.View>
+  );
+}
+
 function TypingIndicator() {
   return (
     <View className="mt-2 self-start">
       <View className="flex-row items-center gap-1 rounded-full border border-black/[0.08] bg-[rgba(232,225,212,0.7)] px-3.5 py-2 dark:border-outline-variant/10 dark:bg-[rgba(37,38,38,0.7)]">
-        <View className="h-[5px] w-[5px] rounded-full bg-secondary-dim opacity-60" />
-        <View className="h-[5px] w-[5px] rounded-full bg-secondary-dim opacity-40" />
-        <View className="h-[5px] w-[5px] rounded-full bg-secondary-dim opacity-20" />
+        <TypingDot index={0} />
+        <TypingDot index={1} />
+        <TypingDot index={2} />
         <Text className="ml-1 font-body text-[12px] italic text-on-surface-variant">
           Tracing the texts…
         </Text>
@@ -73,8 +141,10 @@ export default function AskScreen() {
       }),
     [limitInfo, usageCount, usageLimit, usageRemaining, usageResetsAt],
   );
-  const [isClearSheetOpen, setIsClearSheetOpen] = React.useState(false);
-  const [shouldClearHistory, setShouldClearHistory] = React.useState(true);
+  const [segment, setSegment] = React.useState<GuidanceSegment>('seek');
+  const [menuAt, setMenuAt] = React.useState<{ top: number; right: number } | null>(null);
+  const [isDeleteSheetOpen, setIsDeleteSheetOpen] = React.useState(false);
+  const menuButtonRef = useRef<HostInstance>(null);
   const {
     messages,
     hasMoreMessages,
@@ -84,13 +154,17 @@ export default function AskScreen() {
     setInputText,
     sendMessage,
     clearChat,
-    askContext,
     isContextLoaded,
     savedPassages,
     toggleSavedPassage,
     setFollowUpPrompt,
     sendError,
     dismissSendError,
+    pastChats,
+    currentChat,
+    refreshPastChats,
+    startNewChat,
+    continueChat,
   } = useAskState({
     // The server counts free asks; when it says the limit is reached, show the paywall.
     onUsageLimit: (info) => {
@@ -100,27 +174,30 @@ export default function AskScreen() {
       void refreshUsage();
     },
   });
-  const [hasEnteredChat, setHasEnteredChat] = React.useState(false);
-  const showIntro = isContextLoaded && askContext.interactionCount === 0 && !hasEnteredChat;
   const flatListRef = useRef<FlatList>(null);
   const isLoadingMoreRef = useRef(false);
   const { colors } = useTheme();
   const savedSourceIds = useMemo(() => new Set(savedPassages.map((entry) => entry.source.id)), [savedPassages]);
   const hasMessages = messages.length > 0;
-  // Gurukul hands off a question with ?prompt=…: pre-fill the input (not sent) and skip the intro.
-  const { prompt: handoffPrompt } = useLocalSearchParams<{ prompt?: string }>();
+  // Gurukul hands off a question with ?prompt=…: pre-fill the input (not sent).
+  // A past chat hands back ?continueChat=<id> (and maybe a follow-up ?prompt=…) to make it current.
+  const { prompt: handoffPrompt, continueChat: continueId } = useLocalSearchParams<{ prompt?: string; continueChat?: string }>();
 
   React.useEffect(() => {
-    if (!handoffPrompt || !isContextLoaded) return;
-    setInputText(handoffPrompt);
-    setHasEnteredChat(true);
-    router.setParams({ prompt: undefined });
-  }, [handoffPrompt, isContextLoaded, setInputText]);
+    if ((!handoffPrompt && !continueId) || !isContextLoaded) return;
+    router.setParams({ prompt: undefined, continueChat: undefined });
+    void (async () => {
+      if (continueId) await continueChat(continueId);
+      if (handoffPrompt) setInputText(handoffPrompt);
+      setSegment('seek');
+    })();
+  }, [continueChat, continueId, handoffPrompt, isContextLoaded, setInputText]);
 
   useFocusEffect(
     useCallback(() => {
       void refreshSubscription();
-    }, [refreshSubscription])
+      void refreshPastChats();
+    }, [refreshPastChats, refreshSubscription])
   );
 
   const handleScroll = useCallback(
@@ -136,19 +213,46 @@ export default function AskScreen() {
     [hasMoreMessages, loadMoreMessages],
   );
 
-  const openClearSheet = () => {
-    setShouldClearHistory(true);
-    setIsClearSheetOpen(true);
+  const openMenu = () => {
+    hapticLight();
+    menuButtonRef.current?.measureInWindow((x, y, width, height) => {
+      setMenuAt({ top: y + height + 8, right: Math.max(12, layout.screenPaddingX) });
+    });
   };
 
-  const handleConfirmClear = async () => {
-    await clearChat({ clearHistory: shouldClearHistory });
-    setIsClearSheetOpen(false);
+  const handleConfirmDelete = async () => {
+    setIsDeleteSheetOpen(false);
+    await clearChat({ clearHistory: true });
   };
 
-  const handleEnter = () => {
-    setHasEnteredChat(true);
+  const handleNewChat = async () => {
+    await startNewChat();
+    setSegment('seek');
   };
+
+  const openPastChat = (id: string) => {
+    hapticLight();
+    analytics.askPastChatOpened({ question_count: pastChats.find((chat) => chat.id === id)?.questionCount ?? 0 });
+    // Cast until expo-router regenerates its typed-routes file (it does on the next `expo start`).
+    router.push(`/past-chat/${encodeURIComponent(id)}` as Href);
+  };
+
+  const segmentSwitch = <SegmentedTabs tabs={SEGMENTS} value={segment} onChange={setSegment} testIDPrefix="guidance-segment" />;
+
+  // The same header on Seek Guidance (before the first question) and on Past chats.
+  const guidanceHeader = (
+    <View className="gap-5">
+      <PageHero
+        meta="Grounded in Scripture"
+        title="Guidance"
+        subtitle="Start with what’s weighing on you. Mihira will interpret your problem, search the texts, cite the passages that speak to it, and turn them into guidance you can use today."
+        style={{ paddingBottom: 8 }}
+        titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(44) }}
+        subtitleStyle={{ maxWidth: 340 }}
+      />
+      {segmentSwitch}
+    </View>
+  );
 
   // text: resend a question that failed (Retry); otherwise send what is in the input.
   const handleSend = useCallback(async (text?: string) => {
@@ -172,11 +276,24 @@ export default function AskScreen() {
 
   if (!isContextLoaded) return <View className="flex-1" />;
 
-  if (showIntro) {
+  if (segment === 'past') {
     return (
-      <>
-        <NaradIntro onEnter={handleEnter} />
-      </>
+      <View className="flex-1">
+        <ScrollView
+          testID="past-chats-screen"
+          contentContainerStyle={{ paddingTop: 28, paddingHorizontal: layout.screenPaddingX, paddingBottom: 140, gap: 24 }}
+          showsVerticalScrollIndicator={false}
+        >
+          <SafeAreaView edges={['top']}>{guidanceHeader}</SafeAreaView>
+          <PastChatsList
+            pastChats={pastChats}
+            current={currentChat}
+            onOpenCurrent={() => setSegment('seek')}
+            onOpen={(chat) => openPastChat(chat.id)}
+            onNewChat={() => setSegment('seek')}
+          />
+        </ScrollView>
+      </View>
     );
   }
 
@@ -198,7 +315,10 @@ export default function AskScreen() {
             gap: 28,
           }}
           showsVerticalScrollIndicator={false}
-          onContentSizeChange={() => flatListRef.current?.scrollToEnd({ animated: true })}
+          // Only follow the conversation down; the empty state (hero + prompt cards) stays at the top.
+          onContentSizeChange={() => {
+            if (hasMessages) flatListRef.current?.scrollToEnd({ animated: true });
+          }}
           maintainVisibleContentPosition={{ minIndexForVisible: 0 }}
           onScroll={handleScroll}
           scrollEventThrottle={200}
@@ -210,7 +330,7 @@ export default function AskScreen() {
                     id: item.id,
                     role: item.role,
                     text: item.text,
-                    timestamp: item.timestamp,
+                    timestamp: shownTime(item),
                   }}
                   senderName="Mihira"
                 />
@@ -226,7 +346,7 @@ export default function AskScreen() {
               />
             );
           }}
-          ListEmptyComponent={!isTyping ? <EmptyAskState onSelectPrompt={setInputText} /> : undefined}
+          ListEmptyComponent={!isTyping ? <PromptCarousel onSelectPrompt={setInputText} bleed={layout.screenPaddingX} /> : undefined}
           ListHeaderComponent={(
             <SafeAreaView edges={['top']} className="relative mb-5">
               {hasMoreMessages ? (
@@ -247,36 +367,24 @@ export default function AskScreen() {
                       <Text className="mt-1 font-headline text-4xl leading-9 text-on-surface">
                         Guidance
                       </Text>
-                      <Text className="mt-1 font-body leading-5 text-on-surface-variant">
-                        Guidance, citations, interpretation, and practice in one clear flow.
-                      </Text>
                     </View>
-                    <TouchableOpacity
-                      onPress={openClearSheet}
-                      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                      className="rounded-full border border-black/[0.06] bg-black/[0.03] p-3 dark:border-white/[0.06] dark:bg-white/[0.03]"
-                    >
-                      <MoreVertical color={colors.onSurfaceVariant} size={20} />
-                    </TouchableOpacity>
+                    <View ref={menuButtonRef} collapsable={false}>
+                      <TouchableOpacity
+                        testID="chat-options-button"
+                        accessibilityRole="button"
+                        accessibilityLabel="Chat options"
+                        onPress={openMenu}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                        className="rounded-full border border-black/[0.06] bg-black/[0.03] p-3 dark:border-white/[0.06] dark:bg-white/[0.03]"
+                      >
+                        <MoreVertical color={colors.onSurfaceVariant} size={20} />
+                      </TouchableOpacity>
+                    </View>
                   </View>
+                  {segmentSwitch}
                 </>
               ) : (
-                <View className="gap-5">
-                  <PageHero
-                    meta="Grounded in Scripture"
-                    title="Guidance"
-                    subtitle="Bring a real-life question. Receive guidance rooted in sacred texts and made usable today."
-                    style={{ paddingBottom: 8 }}
-                    titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(44) }}
-                    subtitleStyle={{ maxWidth: 340 }}
-                  />
-
-                  <View className="flex-row flex-wrap items-center justify-center gap-2 px-1">
-                    <TrustChip label="Cited passages" />
-                    <TrustChip label="Practical next step" />
-                    <TrustChip label="Mordern Interpretation" />
-                  </View>
-                </View>
+                guidanceHeader
               )}
             </SafeAreaView>
           )}
@@ -326,12 +434,20 @@ export default function AskScreen() {
 
       <View className="h-24" />
 
-      <ClearChatSheet
-        visible={isClearSheetOpen}
-        clearHistory={shouldClearHistory}
-        onClose={() => setIsClearSheetOpen(false)}
-        onToggleClearHistory={() => setShouldClearHistory((value) => !value)}
-        onConfirm={handleConfirmClear}
+      <ChatOptionsMenu
+        visible={menuAt !== null}
+        top={menuAt?.top ?? 0}
+        right={menuAt?.right ?? 0}
+        onClose={() => setMenuAt(null)}
+        onNewChat={() => { void handleNewChat(); }}
+        onSeePastChats={() => setSegment('past')}
+        onDeleteChat={() => setIsDeleteSheetOpen(true)}
+      />
+
+      <DeleteChatSheet
+        visible={isDeleteSheetOpen}
+        onClose={() => setIsDeleteSheetOpen(false)}
+        onConfirm={() => { void handleConfirmDelete(); }}
       />
 
       <PaywallSheet
@@ -349,16 +465,6 @@ export default function AskScreen() {
           openCheckout('ask');
         }}
       />
-    </View>
-  );
-}
-
-function TrustChip({ label }: { label: string }) {
-  return (
-    <View className="rounded-full border border-black/[0.06] bg-black/[0.03] px-3 py-2 dark:border-white/[0.06] dark:bg-white/[0.04]">
-      <Text className="font-label text-[12px] uppercase tracking-[1px] text-secondary-dim">
-        {label}
-      </Text>
     </View>
   );
 }

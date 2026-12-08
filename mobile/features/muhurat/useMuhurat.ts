@@ -5,11 +5,14 @@ import { apiFetch } from '@/lib/apiFetch';
 import { getOptionalAuthHeaders } from '@/lib/authHeaders';
 import { readUsageLimit, UsageLimitError, type UsageLimitInfo } from '@/lib/usageClient';
 import { ApiError, resolveRequestErrorKind, type RequestErrorKind } from '@/lib/requestError';
+import { noteAutoLocation, placeLabel, type TimingPlace } from '@/features/muhurat/place/timingPlace';
 
 export interface MuhuratRequest {
   eventDescription: string;
   startDate: string;
   endDate: string;
+  /** The city chosen in Sacred Timing; null or missing: where the person is. */
+  place?: TimingPlace | null;
 }
 
 interface MuhuratData {
@@ -63,9 +66,18 @@ export function useMuhurat(request: MuhuratRequest | null, options: UseMuhuratOp
             eventDescription: request.eventDescription,
             startDate: request.startDate,
             endDate: request.endDate,
-            // Lets the server compute for the user's own zone; coordinates come
-            // from IP geolocation server-side when the app doesn't send them.
-            timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            ...(request.place
+              ? {
+                  // The chosen city, in its own time zone.
+                  lat: request.place.latitude,
+                  lng: request.place.longitude,
+                  timeZone: request.place.timeZone,
+                  locationLabel: placeLabel(request.place),
+                }
+              : {
+                  // The user's own zone; coordinates come from IP geolocation server-side.
+                  timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+                }),
           }),
         })
       )
@@ -94,6 +106,7 @@ export function useMuhurat(request: MuhuratRequest | null, options: UseMuhuratOp
       })
       .then(data => {
         if (!active) return;
+        noteAutoLocation(data.location);
         setState({
           rankedWindows: data.rankedWindows ?? [],
           recommendation: data.recommendation,

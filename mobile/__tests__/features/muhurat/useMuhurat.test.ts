@@ -123,3 +123,29 @@ describe('useMuhurat errors and retry', () => {
     expect(bodies[1]).toEqual(bodies[0]);
   });
 });
+
+describe('useMuhurat place', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (apiFetch as jest.Mock).mockResolvedValue(okResponse());
+    mockSession(jest.fn().mockResolvedValue({ data: { session: null } }));
+  });
+
+  it('sends a chosen city with its own time zone', async () => {
+    const place = { name: 'Toronto', detail: 'Ontario, Canada', latitude: 43.6532, longitude: -79.3832, timeZone: 'America/Toronto' };
+    const withPlace = { ...request, place };
+    const { result } = renderHook(() => useMuhurat(withPlace));
+    await waitFor(() => expect(result.current.recommendation).toBe('Go'));
+    expect(JSON.parse((apiFetch as jest.Mock).mock.calls[0][1].body)).toMatchObject({
+      lat: 43.6532, lng: -79.3832, timeZone: 'America/Toronto', locationLabel: 'Toronto, Ontario',
+    });
+  });
+
+  it('sends only the phone\'s time zone for "where I am"', async () => {
+    const { result } = renderHook(() => useMuhurat(request));
+    await waitFor(() => expect(result.current.recommendation).toBe('Go'));
+    const body = JSON.parse((apiFetch as jest.Mock).mock.calls[0][1].body);
+    expect(body.lat).toBeUndefined();
+    expect(typeof body.timeZone).toBe('string');
+  });
+});

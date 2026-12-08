@@ -7,6 +7,7 @@ import {
   saveCachedDailyAlignment,
 } from '@/lib/dailyAlignmentStorage';
 import { useDailyAlignment } from '@/features/horoscope/useDailyAlignment';
+import { refreshDaily } from '@/lib/dailyRefresh';
 
 jest.mock('@/lib/apiFetch', () => ({ apiFetch: jest.fn() }));
 jest.mock('@/features/profile/useProfile', () => ({ useProfile: jest.fn() }));
@@ -36,6 +37,16 @@ function jsonResponse(status: number, body: unknown) {
 
 function setProfile(profile: Record<string, string>) {
   (useProfile as jest.Mock).mockReturnValue({ profile });
+}
+
+// Pulls down and waits for every daily piece to finish (state updates apply as they happen).
+async function pull() {
+  let outcome: string | null = null;
+  act(() => {
+    void refreshDaily().then((o) => { outcome = o; });
+  });
+  await waitFor(() => expect(outcome).not.toBeNull());
+  return outcome;
 }
 
 describe('useDailyAlignment', () => {
@@ -97,5 +108,37 @@ describe('useDailyAlignment', () => {
 
     expect(result.current.missingBirthField).toBe('birth_place');
     expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it('pulling down shows today’s saved reading without asking again', async () => {
+    (getCachedDailyAlignment as jest.Mock).mockResolvedValue({ chart: null, focusAreas: [todayArea] });
+    const { result } = renderHook(() => useDailyAlignment({ checkOnline: online }));
+    await waitFor(() => expect(result.current.focusAreas).toEqual([todayArea]));
+
+    expect(await pull()).toBe('fresh');
+    expect(apiFetch).not.toHaveBeenCalled();
+    expect(result.current.focusAreas).toEqual([todayArea]);
+  });
+
+  it('pulling down after the reading expired asks for today’s', async () => {
+    (getCachedDailyAlignment as jest.Mock).mockResolvedValueOnce({ chart: null, focusAreas: [earlierArea] });
+    const { result } = renderHook(() => useDailyAlignment({ checkOnline: online }));
+    await waitFor(() => expect(result.current.focusAreas).toEqual([earlierArea]));
+
+    // Past midnight: nothing saved for the new day.
+    (getCachedDailyAlignment as jest.Mock).mockResolvedValue(null);
+    (apiFetch as jest.Mock).mockResolvedValue(jsonResponse(200, { chart: null, focusAreas: [todayArea] }));
+    expect(await pull()).toBe('updated');
+    expect(apiFetch).toHaveBeenCalledTimes(1);
+    expect(result.current.focusAreas).toEqual([todayArea]);
+  });
+
+  it('pulling down says so when today’s reading can’t be fetched', async () => {
+    (getCachedDailyAlignment as jest.Mock).mockResolvedValueOnce({ chart: null, focusAreas: [earlierArea] });
+    const { result } = renderHook(() => useDailyAlignment({ checkOnline: offline }));
+    await waitFor(() => expect(result.current.focusAreas).toEqual([earlierArea]));
+    (apiFetch as jest.Mock).mockRejectedValue(new TypeError('Network request failed'));
+    expect(await pull()).toBe('failed');
+    expect(result.current.focusAreas).toEqual([earlierArea]);
   });
 });
