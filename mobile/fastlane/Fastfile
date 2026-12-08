@@ -1,0 +1,81 @@
+Encoding.default_external = Encoding::UTF_8   # listing text includes Hindi
+
+
+# Store listings only: text, screenshots, feature graphic, icon. No builds are uploaded and
+# nothing is submitted for review. Run from mobile/:
+#
+#   fastlane android listing
+#   fastlane ios listing            (App Store version 1.1.3; override with APP_VERSION=x.y.z)
+#
+# Files come from assets/playstore and assets/appstore (rebuild images with
+# scripts/playstore-listing/build.mjs). Keys live in credentials/, see credentials/README.md.
+
+platform :android do
+  desc "Upload the Google Play store listing (all languages in assets/playstore)"
+  lane :listing do
+    # The listing is app-wide, but supply only uploads it alongside an existing release. Use the
+    # newest release on the most public track; the release itself is left unchanged.
+    track, code = %w[production beta alpha internal].lazy.map { |t|
+      [t, google_play_track_version_codes(track: t).max]
+    }.find { |_, c| c }
+    UI.user_error!("No release on any Play track yet") unless code
+    upload_to_play_store(
+      track: track,
+      version_code: code,
+      metadata_path: "assets/playstore",
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      skip_upload_metadata: false,
+      skip_upload_images: false,
+      skip_upload_screenshots: false,
+      sync_image_upload: true,   # only upload images that changed
+    )
+  end
+end
+
+platform :ios do
+  # credentials/app-store-connect-api-key.json holds key_id, issuer_id and key_filepath (the .p8),
+  # paths relative to mobile/.
+  private_lane :asc_key do
+    root = File.expand_path("..", FastlaneCore::FastlaneFolder.path)
+    cfg = JSON.parse(File.read(File.join(root, "credentials/app-store-connect-api-key.json")))
+    app_store_connect_api_key(
+      key_id: cfg["key_id"],
+      issuer_id: cfg["issuer_id"],
+      key_filepath: File.join(root, cfg["key_filepath"]),
+      in_house: cfg["in_house"] || false,
+    )
+  end
+
+  desc "Upload an .ipa (IPA=path), attach it to version 1.1.3 (or APP_VERSION) and submit for review"
+  lane :release do
+    UI.user_error!("Set IPA to the .ipa path") if ENV["IPA"].to_s.empty?
+    upload_to_app_store(
+      api_key: asc_key,
+      ipa: ENV["IPA"],
+      app_version: ENV.fetch("APP_VERSION", "1.1.3"),
+      skip_metadata: true,
+      skip_screenshots: true,
+      submit_for_review: true,
+      run_precheck_before_submit: false,
+      force: true,
+      submission_information: { add_id_info_uses_idfa: false },
+    )
+  end
+
+  desc "Upload App Store metadata and screenshots to version 1.1.3 (or APP_VERSION)"
+  lane :listing do
+    upload_to_app_store(
+      api_key: asc_key,
+      app_version: ENV.fetch("APP_VERSION", "1.1.3"),   # edits this version, creating it if needed
+      metadata_path: "assets/appstore/metadata",
+      screenshots_path: "assets/appstore/screenshots",
+      skip_binary_upload: true,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      run_precheck_before_submit: false,
+      force: true,                       # no HTML preview prompt
+    )
+  end
+end

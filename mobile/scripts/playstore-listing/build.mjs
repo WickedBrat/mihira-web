@@ -106,11 +106,18 @@ html,body{width:${w}px;height:${h}px;background:#050505;overflow:hidden;-webkit-
 }
 
 // ---------- layouts ----------
-const W = 1080, H = 1920;
+// Screenshots are laid out on a 1080px-wide canvas. Play: 1080x1920. App Store: drawn at 1080x2347 and
+// rendered at 1.2222x, which gives the 6.9" iPhone size 1320x2868; the taller canvas shows the whole phone.
+const W = 1080;
+const TARGETS = {
+  play: { h: 1920, scale: 1, phoneTop: 660, phoneH: 1720, brandPhoneTop: 1170 },
+  appstore: { h: 2347, scale: 1320 / 1080, phoneTop: 620, phoneH: 1683, brandPhoneTop: 1240, out: [1320, 2868] },
+};
 
-function featureShot(shot, c, hi) {
-  const ph = phone(shot.src).replace('style="', 'style="left:140px;top:660px;');
-  return page(W, H, `${background(W, H, 540, 1260)}
+function featureShot(shot, c, hi, t) {
+  const H = t.h;
+  const ph = phone(shot.src, { height: t.phoneH }).replace('style="', `style="left:140px;top:${t.phoneTop}px;`);
+  return page(W, H, `${background(W, H, 540, t.phoneTop + 600)}
   <div style="position:absolute;left:96px;right:96px;top:140px">
     <div class="rule" style="margin-bottom:40px"></div>
     <div class="h" style="font-size:${hi ? 86 : 96}px;line-height:${hi ? 1.3 : 1.04};letter-spacing:${hi ? 0 : -1}px">${c.head}</div>
@@ -118,9 +125,10 @@ function featureShot(shot, c, hi) {
   </div>${ph}`, { hi });
 }
 
-function brandShot(shot, c, hi) {
+function brandShot(shot, c, hi, t) {
+  const H = t.h;
   const pills = c.pills.map((p) => `<span style="padding:16px 30px;border-radius:999px;border:1.5px solid rgba(246,190,110,.35);background:rgba(246,168,64,.08);color:#f3c27a">${p}</span>`).join('');
-  const ph = phone('IMG_1997').replace('style="', 'style="left:140px;top:1170px;');
+  const ph = phone('IMG_1997', { height: t.phoneH }).replace('style="', `style="left:140px;top:${t.brandPhoneTop}px;`);
   return page(W, H, `${background(W, H, 540, 470, { rings: 10, gap: 110, start: 230, topFade: false })}
   <div style="position:absolute;left:0;right:0;top:170px;display:flex;flex-direction:column;align-items:center;text-align:center">
     ${logo(300)}
@@ -145,13 +153,15 @@ function featureGraphic(c, hi) {
 
 // ---------- render ----------
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'playstore-'));
-function render(html, out, w, h) {
+function render(html, out, w, h, scale = 1, exact = null) {
   const file = path.join(work, path.basename(out) + '.html');
   fs.writeFileSync(file, html);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  execFileSync(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+  execFileSync(CHROME, ['--headless', '--disable-gpu', '--hide-scrollbars', `--force-device-scale-factor=${scale}`,
     '--allow-file-access-from-files', '--virtual-time-budget=3000', `--window-size=${w},${h}`,
     `--screenshot=${out}`, `file://${file}`], { stdio: 'ignore' });
+  // Scaled renders can land a pixel off; crop to the exact store size.
+  if (exact) execFileSync('sips', ['-c', String(exact[1]), String(exact[0]), out], { stdio: 'ignore' });
   // Play wants 24-bit PNG (no alpha); a lossless BMP round trip drops the alpha channel for the feature graphic and screenshots.
   execFileSync('sips', ['-s', 'format', 'bmp', out, '--out', out + '.bmp'], { stdio: 'ignore' });
   execFileSync('sips', ['-s', 'format', 'png', out + '.bmp', '--out', out], { stdio: 'ignore' });
@@ -165,10 +175,14 @@ for (const file of fs.readdirSync(HERE).filter((f) => /^copy\..+\.json$/.test(f)
   const hi = locale.startsWith('hi');
   const dir = path.join(OUT_ROOT, locale, 'images');
   fs.rmSync(path.join(dir, 'phoneScreenshots'), { recursive: true, force: true });
+  const asDir = path.join(MOBILE, 'assets/appstore/screenshots', locale);
+  fs.rmSync(asDir, { recursive: true, force: true });
   for (const shot of SHOTS) {
     const c = copy.screens[shot.id];
-    const html = shot.layout === 'brand' ? brandShot(shot, c, hi) : featureShot(shot, c, hi);
-    render(html, path.join(dir, 'phoneScreenshots', `${shot.id}.png`), W, H);
+    const make = (t) => (shot.layout === 'brand' ? brandShot(shot, c, hi, t) : featureShot(shot, c, hi, t));
+    render(make(TARGETS.play), path.join(dir, 'phoneScreenshots', `${shot.id}.png`), W, TARGETS.play.h);
+    const a = TARGETS.appstore;
+    render(make(a), path.join(asDir, `${shot.id}.png`), W, a.h, a.scale, a.out);
   }
   render(featureGraphic(copy.featureGraphic, hi), path.join(dir, 'featureGraphic.png'), 1024, 500);
   // 512x512 hi-res icon from the app icon.

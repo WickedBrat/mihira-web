@@ -13,3 +13,7 @@ coverage/
 builds/
 expo-env.d.ts
 # @end expo-cli
+# fastlane run output
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/README.md

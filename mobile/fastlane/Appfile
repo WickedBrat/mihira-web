@@ -1,0 +1,3 @@
+app_identifier("com.mihira.app")                                   # iOS bundle id
+package_name("com.mihiralabs.app")                                 # Android package
+json_key_file("credentials/google-play-service-account.json")     # Play service account (git-ignored)
