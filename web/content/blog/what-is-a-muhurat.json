@@ -1,0 +1,96 @@
+{
+  "slug": "what-is-a-muhurat",
+  "title": "What Is a Muhurat, and Why Timing Still Matters",
+  "seoTitle": "What Is a Muhurat? Vedic Timing Explained",
+  "description": "A muhurat is a Vedic auspicious-timing window for starting something important. Here is what it actually means, how it is chosen, and why timing still matters today.",
+  "kicker": "Sacred Timing",
+  "category": "jyotish",
+  "publishedAt": "2026-06-02",
+  "readTime": "7 min read",
+  "excerpt": "A muhurat is not superstition — it is a structured way of asking \"is this a good moment to begin?\" Here is what the tradition actually says, and how to use it without an astrologer on call.",
+  "relatedFeatures": [
+    {
+      "href": "/muhurat-finder",
+      "label": "Try the Muhurat Finder"
+    },
+    {
+      "href": "/ask-mihira",
+      "label": "Ask Mihira a related question"
+    },
+    {
+      "href": "/daily-alignment",
+      "label": "Start a Daily Alignment reading"
+    }
+  ],
+  "content": [
+    {
+      "type": "p",
+      "text": "If you grew up around Indian weddings, you have probably heard someone say the ceremony has to start at a specific, oddly precise time — 10:47 in the morning, not 11:00. That instruction almost always traces back to a muhurat: a window of time considered favorable for beginning something significant. Weddings are the most visible example, but the same logic has traditionally been applied to housewarmings, launching a business, signing a contract, starting a journey, or even having a difficult conversation."
+    },
+    {
+      "type": "p",
+      "text": "For a lot of people outside that tradition — and for a lot of people raised inside it but now living away from the family members who used to handle this — the whole idea can feel like an opaque ritual performed by someone else on your behalf. You get a date and a time. Nobody tells you why. This piece is about the \"why,\" and about what it actually takes to find a good window yourself."
+    },
+    {
+      "type": "h2",
+      "text": "The idea underneath the ritual"
+    },
+    {
+      "type": "p",
+      "text": "Vedic timekeeping treats time as textured, not uniform. A minute at dawn is not treated as functionally identical to a minute at midnight, and a day influenced by a particular lunar phase is not treated as identical to a day a few weeks later. Muhurat calculation looks at several layers at once: the tithi (lunar day), the nakshatra (the lunar mansion the moon is transiting), the yoga and karana (combined solar-lunar factors), and the vara (weekday), along with planetary positions relevant to the specific undertaking. A 'good' muhurat is a window where enough of these layers align in a supportive direction for what you are about to do."
+    },
+    {
+      "type": "p",
+      "text": "This is a different claim than 'the stars control your fate.' The traditional framing is closer to: some conditions make an undertaking easier to sustain, and some make it harder, and paying attention to timing is one input among several — alongside preparation, intention, and effort — not a replacement for any of them."
+    },
+    {
+      "type": "h2",
+      "text": "Why timing advice used to be easy to get, and now is not"
+    },
+    {
+      "type": "p",
+      "text": "For most of this tradition's history, you did not calculate a muhurat yourself. A family priest or a trusted local astrologer did it, using a printed panchang (a Vedic almanac) and their own training. That worked well when the person doing the calculation lived down the street, knew your family, and could be asked a follow-up question over tea."
+    },
+    {
+      "type": "p",
+      "text": "That arrangement breaks down for a lot of people today — not because the tradition stopped mattering to them, but because the infrastructure around it did not travel. If you moved from Chennai to Toronto, or from Delhi to the Bay Area, the priest who used to handle this for your family is not a phone call away, and the panchang itself is dense enough that reading one cold is genuinely difficult without training."
+    },
+    {
+      "type": "quote",
+      "text": "The tradition did not get less relevant when people moved. The support system around it just did not come with them."
+    },
+    {
+      "type": "h2",
+      "text": "What actually goes into a good muhurat check"
+    },
+    {
+      "type": "p",
+      "text": "A useful timing check for a real decision — not a wedding requiring a priest and a full ceremony calendar, but something like \"should I sign this lease Thursday or Friday,\" or \"is this a good week to have this conversation\" — generally wants to look at a few things in combination rather than any single factor in isolation:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The category of the undertaking (travel, contracts, relationships, and health each have somewhat different traditional emphases)",
+        "The lunar day and whether it favors beginnings or completions",
+        "Whether any widely avoided periods fall in the window (certain inauspicious intervals are avoided by convention across most regional traditions)",
+        "The broader astrological picture for the days under consideration, not just the single moment"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "This is precisely the kind of layered lookup that is easy for a trained astrologer and difficult for almost everyone else — which is the gap Mihira's Sacred Timing tool is built to close. You describe what you are planning and the date range you are working with, and it scans for the most supportive windows and shows the reasoning behind the recommendation, rather than handing you a time with no explanation."
+    },
+    {
+      "type": "h2",
+      "text": "Timing is an input, not a substitute for judgment"
+    },
+    {
+      "type": "p",
+      "text": "It is worth being direct about what this is not. A supportive muhurat does not guarantee a good outcome, and an inconvenient one does not doom an undertaking. The traditional view has always paired timing with effort, preparation, and right conduct — it was never meant to stand in for any of those. Treat it the way you would treat any other input to a decision: useful context, not an oracle."
+    },
+    {
+      "type": "p",
+      "text": "If this is the first time you have looked closely at how muhurat calculation actually works, the practical next step is simple: pick something you are already planning — a move, a launch, a hard conversation — and run it through Mihira's Muhurat Finder to see the reasoning for yourself, alongside a daily reading in Daily Alignment and scripture-grounded guidance in Ask Mihira for the decision itself, not just its timing."
+    }
+  ]
+}
