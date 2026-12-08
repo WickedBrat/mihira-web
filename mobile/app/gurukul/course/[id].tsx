@@ -30,7 +30,7 @@ export default function GurukulCourseScreen() {
   const open = isCourseOpen(course, vowKept);
   const next = firstUnfinishedLesson(course, progress);
   const { done, total } = courseProgress(course, progress);
-  const ctaLabel = !open ? 'Opens with a kept vow' : done === 0 ? 'Start course' : next ? 'Continue' : 'Read the first lesson again';
+  const ctaLabel = !open ? 'Opens with a 7-day streak' : done === 0 ? 'Start course' : next ? 'Continue' : 'Read the first lesson again';
   const ctaLessonId = next?.id ?? course.lesson_ids[0];
 
   const statusOf = (lessonId: string): LessonStatus => {
@@ -72,7 +72,7 @@ export default function GurukulCourseScreen() {
       </View>
       <Text testID="course-access-note" className="mt-4 font-body text-xs text-on-surface-variant">
         {course.unlock === 'vow'
-          ? 'Opened by keeping your vow. Finish every lesson for the course badge.'
+          ? 'Opened by your 7-day streak. Finish every lesson for the course badge.'
           : signedIn
             ? 'Lessons are taken in order. Finish every lesson for the course badge.'
             : 'The first lesson is free. Sign in to continue and keep your badges.'}

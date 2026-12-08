@@ -1,7 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
 import { ThemeProvider } from '@/lib/theme-context';
-import { MuhuratCard } from '@/features/muhurat/MuhuratCard';
+import { MuhuratCard, phoneClockOf, windowTime } from '@/features/muhurat/MuhuratCard';
 
 jest.mock('nativewind', () => ({
   ...jest.requireActual('nativewind'),
@@ -39,5 +39,22 @@ describe('MuhuratCard saved label', () => {
       </ThemeProvider>
     );
     expect(queryByText(/^Saved /)).toBeNull();
+  });
+});
+
+describe('MuhuratCard on the place\'s clock', () => {
+  const start = '2026-11-20T19:14:34.144Z';
+  const end = '2026-11-20T20:02:34.144Z';
+
+  it('formats a window in the place\'s zone', () => {
+    expect(windowTime(start, 'America/Los_Angeles')).toMatch(/11:14/);
+    expect(windowTime(start, 'Asia/Kolkata')).toMatch(/12:44/);
+  });
+
+  it('gives the phone\'s time only when the place keeps a different clock', () => {
+    expect(phoneClockOf(start, end, 'America/Los_Angeles', 'Asia/Kolkata')).toMatch(/^12:44.*1:32.*Sat 21 Nov$/);
+    expect(phoneClockOf(start, end, 'America/Los_Angeles', 'America/Los_Angeles')).toBeNull();
+    expect(phoneClockOf(start, end, 'Asia/Calcutta', 'Asia/Kolkata')).toBeNull();
+    expect(phoneClockOf(start, end, null, 'Asia/Kolkata')).toBeNull();
   });
 });

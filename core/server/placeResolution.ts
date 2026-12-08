@@ -30,7 +30,9 @@ export function resolvePlace(params: URLSearchParams, headers: Headers): Resolve
   if ((params.get('lat') !== null || params.get('lng') !== null) && (lat === undefined || lng === undefined || Math.abs(lat) > 90 || Math.abs(lng) > 180)) {
     return { error: 'lat and lng must both be numbers (lat −90 to 90, lng −180 to 180)' };
   }
-  const resolved = resolveLocation({ lat, lng, timeZone: hintZone || undefined }, headers);
+  // label: the city the person chose, shown back to them (only used with lat and lng).
+  const label = params.get('label')?.trim() || undefined;
+  const resolved = resolveLocation({ lat, lng, timeZone: hintZone || undefined, locationLabel: label }, headers);
   // resolveLocation drops coordinates beyond ±66°; don't let those fall back to New Delhi.
   const sentLat = lat !== undefined ? lat : resolved?.lat;
   if (sentLat !== undefined && Math.abs(sentLat) > MAX_ABS_LATITUDE) {

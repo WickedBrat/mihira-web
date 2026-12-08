@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, Platform, View } from 'react-native';
 import { Stack, SplashScreen, router, usePathname, useGlobalSearchParams, type Href } from 'expo-router';
 import * as Notifications from 'expo-notifications';
@@ -27,9 +27,11 @@ import {
   Manrope_600SemiBold,
   Manrope_700Bold,
 } from '@expo-google-fonts/manrope';
+import { Charmonman_400Regular } from '@expo-google-fonts/charmonman';
 import { PostHogProvider } from 'posthog-react-native';
 import { vars } from 'nativewind';
 import { ToastProvider } from '@/components/ui/ToastProvider';
+import { Preloader } from '@/components/ui/Preloader';
 import { posthog } from '@/lib/posthog';
 import { analytics } from '@/lib/analytics';
 import { AuthProvider, useAuth, useUser } from '@/lib/auth';
@@ -299,6 +301,7 @@ function ThemedStack() {
         <Stack.Screen name="daily-arth/reflect" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="sacred-day/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="timing-day/[date]" options={{ animation: 'slide_from_right' }} />
+        <Stack.Screen name="past-chat/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="gurukul/course/[id]" options={{ animation: 'slide_from_right' }} />
         <Stack.Screen name="gurukul/lesson/[id]" options={{ animation: 'slide_from_bottom', gestureEnabled: false }} />
         <Stack.Screen name="gurukul/gita/index" options={{ animation: 'slide_from_right' }} />
@@ -309,6 +312,22 @@ function ThemedStack() {
       </Stack>
     </>
   );
+}
+
+/**
+ * Takes over from the native splash with the animated launch screen, and holds it
+ * over the app until auth has restored the session (and the first redirect has run).
+ */
+function LaunchPreloader() {
+  const { isLoaded } = useAuth();
+  const [visible, setVisible] = useState(true);
+  const hideNativeSplash = useCallback(() => {
+    void SplashScreen.hideAsync();
+  }, []);
+  const finish = useCallback(() => setVisible(false), []);
+
+  if (!visible) return null;
+  return <Preloader ready={isLoaded} onShown={hideNativeSplash} onFinished={finish} />;
 }
 
 function ThemedAppShell({ children }: { children: React.ReactNode }) {
@@ -348,13 +367,8 @@ export default function RootLayout() {
     Manrope_500Medium,
     Manrope_600SemiBold,
     Manrope_700Bold,
+    Charmonman_400Regular,
   });
-
-  useEffect(() => {
-    if (fontsLoaded || fontError) {
-      SplashScreen.hideAsync();
-    }
-  }, [fontsLoaded, fontError]);
 
   if (!fontsLoaded && !fontError) return null;
 
@@ -386,6 +400,7 @@ export default function RootLayout() {
                 </ConnectivityProvider>
               </ToastProvider>
             </PostHogProvider>
+            <LaunchPreloader />
           </SafeAreaProvider>
         </ThemedAppShell>
       </AuthProvider>

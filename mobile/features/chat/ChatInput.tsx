@@ -30,7 +30,7 @@ export function ChatInput({
   return (
     <View className="p-3 pt-2">
       <View
-        className="flex-row items-end gap-2 rounded-[28px] border bg-[rgba(255,255,255,0.12)] pl-5 pr-2.5 dark:bg-[rgba(255,255,255,0.05)]"
+        className="flex-row items-center gap-2 rounded-[28px] border bg-[rgba(255,255,255,0.12)] pl-5 pr-2.5 dark:bg-[rgba(255,255,255,0.05)]"
         style={{
           borderColor: 'rgba(255,255,255,0.10)',
           shadowColor: colors.primary,
@@ -55,7 +55,7 @@ export function ChatInput({
         <Pressable
           onPress={handleSend}
           disabled={isSendDisabled}
-          style={({ pressed }) => [{ opacity: isSendDisabled ? 0.45 : 1 }, pressed && !isSendDisabled && { opacity: 0.8 }]}
+          style={({ pressed }) => [{ alignSelf: 'center', opacity: isSendDisabled ? 0.45 : 1 }, pressed && !isSendDisabled && { opacity: 0.8 }]}
         >
           <LinearGradient
             colors={gradients.primaryToContainer}

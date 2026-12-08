@@ -14,8 +14,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
 import { ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
-import { MAPPING_CRUMBS, buildChartResult, getOnboardingNewData, setOnboardingNewData } from '@/lib/onboardingNewStore';
-import { formatBirthDateTime, mergeDateAndTime } from '@/features/profile/utils';
+import { MAPPING_CRUMBS, buildChartResult, getOnboardingNewData, onboardingBirthDt, setOnboardingNewData } from '@/lib/onboardingNewStore';
 import { geocode } from '@core/vedic/geocode';
 import { buildBirthChart } from '@core/vedic/chart';
 
@@ -27,7 +26,8 @@ async function computeRealChart(): Promise<void> {
 
   try {
     const { lat, lng } = await geocode(stored.birthPlace);
-    const birthDt = formatBirthDateTime(mergeDateAndTime(stored.birthDate, stored.birthTime));
+    // Same reading the profile gets: an unknown time is midday.
+    const birthDt = onboardingBirthDt(stored);
     const chart = await buildBirthChart(birthDt, lat, lng);
     const moon = chart.planets.find((p) => p.name === 'Moon');
     setOnboardingNewData({

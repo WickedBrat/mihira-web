@@ -1,0 +1,32 @@
+{
+  "screens": {
+    "1-brand": {
+      "sub": "Scripture-grounded guidance and sacred timing for the decisions that matter most.",
+      "pills": ["Guidance", "Daily Alignment", "Sacred Timing", "Gurukul"]
+    },
+    "2-guidance": {
+      "head": "Ask with clarity",
+      "sub": "Bring a real question. Get guidance grounded in scripture, with steps you can take today."
+    },
+    "3-daily-alignment": {
+      "head": "Your day, read<br>with intention",
+      "sub": "A verse, a reflection and guidance on where to place your energy today."
+    },
+    "4-sacred-calendar": {
+      "head": "Never miss<br>a sacred day",
+      "sub": "Festivals, Ekadashi, eclipses and the days that favour you, for your city."
+    },
+    "5-find-the-moment": {
+      "head": "Find the<br>right moment",
+      "sub": "Describe what you are planning. Mihira scans the dates for the most supportive windows."
+    },
+    "6-gurukul": {
+      "head": "Learn from<br>the sages",
+      "sub": "Short lessons retold from the epics, for your words, relationships and choices."
+    }
+  },
+  "featureGraphic": {
+    "head": "Ancient wisdom for<br>the choices you face",
+    "sub": "Gita guidance, sacred timing and a daily alignment made for you."
+  }
+}

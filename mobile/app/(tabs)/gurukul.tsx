@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { Image, Pressable, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
-import { ChevronRight, Flame } from 'lucide-react-native';
+import { BookOpen, ChevronRight } from 'lucide-react-native';
 import type { AskTopic } from '@core/types/ask';
 import { recommendCourses } from '@core/gurukul/recommend';
 import { Text } from '@/components/ui/Text';
@@ -14,7 +14,6 @@ import { FeaturedCard } from '@/features/gurukul/FeaturedCard';
 import { ForYouCard } from '@/features/gurukul/ForYouCard';
 import { GurukulAccessSheet } from '@/features/gurukul/GurukulAccessSheet';
 import { GurukulScreenShell, SectionLabel, useGurukulPalette } from '@/features/gurukul/GurukulScreenShell';
-import { VowStrip } from '@/features/gurukul/VowStrip';
 import { continueLesson, courseProgress, getCourse, gurukul } from '@/features/gurukul/content';
 import { isCourseOpen } from '@/features/gurukul/access';
 import { CourseIcon, GITA_ICON_URI, courseAccent } from '@/features/gurukul/courseStyle';
@@ -30,7 +29,7 @@ async function loadRecentAskTopics(): Promise<AskTopic[]> {
 
 export default function GurukulScreen() {
   const { badge, body, colors } = useGurukulPalette();
-  const { progress, completedCount, streak, isLoaded } = useGurukulProgress();
+  const { progress, completedCount, isLoaded } = useGurukulProgress();
   const { status: vowStatus } = useVow();
   const { vowKept, signedIn, openLesson, accessSheet } = useLessonAccess();
   const [recentTopics, setRecentTopics] = useState<AskTopic[]>([]);
@@ -46,7 +45,7 @@ export default function GurukulScreen() {
 
   useFocusEffect(
     useCallback(() => {
-      if (isLoaded) analytics.gurukulViewed({ completed_count: completedCount, streak, badge_count: badges.length });
+      if (isLoaded) analytics.gurukulViewed({ completed_count: completedCount, streak: vowStatus?.streaks.gurukul.count ?? 0, badge_count: badges.length });
       // Once per focus, after progress has loaded.
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isLoaded])
@@ -71,13 +70,12 @@ export default function GurukulScreen() {
         Wisdom for your life
       </Text>
       <View className="mt-3 flex-row items-center gap-2" testID="gurukul-stats">
-        <Flame size={14} color={badge} />
+        <BookOpen size={14} color={badge} />
         <Text className="font-body text-sm" style={{ color: body }}>
-          {completedCount} {completedCount === 1 ? 'lesson' : 'lessons'} · {streak}-day streak · {badges.length} {badges.length === 1 ? 'badge' : 'badges'}
+          {completedCount} {completedCount === 1 ? 'lesson' : 'lessons'} · {badges.length} {badges.length === 1 ? 'badge' : 'badges'}
         </Text>
       </View>
 
-      {vowStatus ? <VowStrip status={vowStatus} /> : null}
 
       {next ? (
         <View className="mt-6">
@@ -116,7 +114,7 @@ export default function GurukulScreen() {
                   testID={`course-card-${c.id}`}
                   icon={<CourseIcon courseId={c.id} size={84} />}
                   title={c.title}
-                  sessionCount={open ? `${done}/${total} lessons` : 'Opens with a kept vow'}
+                  sessionCount={open ? `${done}/${total} lessons` : 'Opens with a 7-day streak'}
                   progress={total ? done / total : 0}
                   accentColor={courseAccent(c.id)}
                   locked={!open}

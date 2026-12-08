@@ -22,7 +22,7 @@ import { useMuhurat, type MuhuratRequest } from '@/features/muhurat/useMuhurat';
 import { SacredButton } from '@/components/ui/SacredButton';
 import { useToast } from '@/components/ui/ToastProvider';
 import { PageHero } from '@/components/ui/PageHero';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { layout } from '@/lib/theme';
 import { useTheme } from '@/lib/theme-context';
 import { useUsage } from '@/lib/usage';
@@ -34,7 +34,10 @@ import { useIsOffline } from '@/lib/connectivity';
 import { analytics } from '@/lib/analytics';
 import { scaleFont } from '@/lib/typography';
 import { CalendarSegment } from '@/features/muhurat/calendar/CalendarSegment';
-import { ForYouPlaceholder, TimingSegments, type TimingSegment } from '@/features/muhurat/components/TimingSegments';
+import { TimingSegments, type TimingSegment } from '@/features/muhurat/components/TimingSegments';
+import { PlaceChip } from '@/features/muhurat/place/PlaceChip';
+import { PlacePickerSheet, type PlacePickSource } from '@/features/muhurat/place/PlacePickerSheet';
+import { placeLabel, setTimingPlace, useTimingPlace, type TimingPlace } from '@/features/muhurat/place/timingPlace';
 
 type DateField = 'start' | 'end';
 
@@ -89,6 +92,9 @@ export default function MuhuratScreen() {
   // Past searches: a saved result opened from the list replaces the live one until the next search.
   const { items: savedSearches, refresh: refreshSavedSearches, prepend: prependSavedSearch } = useMuhuratHistory();
   const [viewingSaved, setViewingSaved] = useState<SavedMuhurat | null>(null);
+  // The city timings are worked out for (Calendar, day view and Plan); null: where the person is.
+  const timingPlace = useTimingPlace();
+  const [isPlaceSheetOpen, setIsPlaceSheetOpen] = useState(false);
   const scrollRef = useRef<ScrollViewInstance>(null);
   const resultY = useRef(0);
   const { user } = useUser();
@@ -101,6 +107,25 @@ export default function MuhuratScreen() {
   useEffect(() => {
     setViewingSaved(null);
   }, [user?.id]);
+
+  // A plan marked on the Calendar (or in a day view) opens as a saved result in Plan.
+  const openSavedPlan = useCallback((item: SavedMuhurat) => {
+    setIsOfflineFind(false);
+    setSegment('plan');
+    setViewingSaved(item);
+    // After Plan has laid out its result card.
+    setTimeout(() => scrollRef.current?.scrollTo({ y: Math.max(resultY.current - 16, 0), animated: true }), 250);
+  }, []);
+
+  // /muhurat?saved=<id>, from a day view's plan.
+  const { saved: savedParam } = useLocalSearchParams<{ saved?: string }>();
+  useEffect(() => {
+    if (!savedParam) return;
+    const item = savedSearches.find((s) => s.id === savedParam);
+    if (!item) return;
+    openSavedPlan(item);
+    router.setParams({ saved: undefined });
+  }, [openSavedPlan, savedParam, savedSearches]);
 
   useEffect(() => {
     if (isLoading) {
@@ -208,7 +233,19 @@ export default function MuhuratScreen() {
       eventDescription: trimmedEvent,
       startDate: toApiDate(startDate),
       endDate: toApiDate(endDate),
+      place: timingPlace.place,
     });
+  };
+
+  const pickPlace = (place: TimingPlace | null, source: PlacePickSource) => {
+    setIsPlaceSheetOpen(false);
+    analytics.timingPlaceChanged({
+      place: place ? placeLabel(place) : 'where_i_am',
+      time_zone: place?.timeZone ?? null,
+      source,
+      segment,
+    });
+    void setTimingPlace(place);
   };
 
   const handleFindMuhurat = async () => {
@@ -257,10 +294,8 @@ export default function MuhuratScreen() {
           title="Sacred Timing"
           subtitle={
             segment === 'calendar'
-              ? 'Festivals, vrats and the day’s timings for your city.'
-              : segment === 'forYou'
-                ? 'The day’s timings, read for your birth chart.'
-                : 'Describe what you’re planning and scan a date range for the most supportive windows.'
+              ? 'Festivals, vrats and the days that favour you, for the city you choose.'
+              : 'Describe what you’re planning and scan a date range for the most supportive windows.'
           }
           style={{ paddingBottom: 24 }}
           titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(44) }}
@@ -268,10 +303,14 @@ export default function MuhuratScreen() {
           subtitleMaxWidth={360}
         />
 
+        {/* Pulled up into the hero so it reads as part of the subtitle, not its own block. */}
+        <View style={{ marginTop: -30 }}>
+          <PlaceChip place={timingPlace.place} auto={timingPlace.auto} onPress={() => setIsPlaceSheetOpen(true)} />
+        </View>
+
         <TimingSegments value={segment} onChange={setSegment} />
 
-        {segment === 'calendar' ? <CalendarSegment /> : null}
-        {segment === 'forYou' ? <ForYouPlaceholder /> : null}
+        {segment === 'calendar' ? <CalendarSegment plans={savedSearches} onOpenPlan={(plan) => openSavedPlan(plan.item)} /> : null}
 
         {segment === 'plan' ? (
         <>
@@ -342,6 +381,7 @@ export default function MuhuratScreen() {
               warnings={viewingSaved.result.warnings ?? null}
               festivalNote={viewingSaved.result.festivalNote ?? null}
               locationLabel={viewingSaved.result.location?.label ?? null}
+              timeZone={viewingSaved.result.location?.timeZone ?? null}
               rankedWindows={viewingSaved.result.rankedWindows ?? []}
               isLoading={false}
               errorKind={null}
@@ -358,6 +398,7 @@ export default function MuhuratScreen() {
               warnings={warnings}
               festivalNote={festivalNote}
               locationLabel={location?.label ?? null}
+              timeZone={location?.timeZone ?? null}
               rankedWindows={rankedWindows}
               isLoading={isLoading && !isOfflineFind}
               errorKind={isOfflineFind ? 'offline' : errorKind}
@@ -383,6 +424,15 @@ export default function MuhuratScreen() {
         </>
         ) : null}
       </ScrollView>
+
+      <PlacePickerSheet
+        visible={isPlaceSheetOpen}
+        current={timingPlace.place}
+        recent={timingPlace.recent}
+        auto={timingPlace.auto}
+        onClose={() => setIsPlaceSheetOpen(false)}
+        onPick={pickPlace}
+      />
 
       <MuhuratDateSheet
         visible={isIosDateSheetOpen}

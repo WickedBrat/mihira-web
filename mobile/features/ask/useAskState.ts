@@ -1,11 +1,10 @@
 import { useUser } from '@/lib/auth';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   AskChatItem,
   AskContextV2,
-  AskHistoryTurn,
+  AskPastChat,
   AskSavedPassage,
-  AskTopic,
   ScriptureGuideResponse,
   ScriptureSource,
 } from '@core/types/ask';
@@ -19,15 +18,19 @@ import { analytics } from '@/lib/analytics';
 import {
   DEFAULT_ASK_CONTEXT,
   clearAskConversation,
+  continuePastChat,
+  deletePastChat as removePastChat,
   loadAskContext,
-  loadAskHistory,
   loadAskMessages,
+  loadPastChats,
   loadSavedPassages,
+  startNewAskChat,
   saveAskContext,
   saveAskHistory,
   saveAskMessages,
   saveSavedPassages,
 } from '@/lib/askStorage';
+import { historyFromMessages, summarizeChat } from '@/features/ask/pastChats';
 
 const PAGE_SIZE = 12;
 
@@ -47,6 +50,14 @@ export interface UseAskStateOptions {
   checkOnline?: () => Promise<boolean>;
 }
 
+/** Whether this app run has already set aside the chat left open last time (once per app start). */
+let hasStartedFresh = false;
+
+/** Tests: behave as if the app had just started. */
+export function resetAppStartForTests() {
+  hasStartedFresh = false;
+}
+
 export function useAskState(options: UseAskStateOptions = {}) {
   const onUsageLimitRef = useRef(options.onUsageLimit);
   onUsageLimitRef.current = options.onUsageLimit;
@@ -60,6 +71,7 @@ export function useAskState(options: UseAskStateOptions = {}) {
   const [isTyping, setIsTyping] = useState(false);
   const [inputText, setInputText] = useState('');
   const [savedPassages, setSavedPassages] = useState<AskSavedPassage[]>([]);
+  const [pastChats, setPastChats] = useState<AskPastChat[]>([]);
   const [askContext, setAskContext] = useState<AskContextV2>({ ...DEFAULT_ASK_CONTEXT });
   const [isContextLoaded, setIsContextLoaded] = useState(false);
   const askContextRef = useRef<AskContextV2>({ ...DEFAULT_ASK_CONTEXT });
@@ -67,23 +79,36 @@ export function useAskState(options: UseAskStateOptions = {}) {
 
   useEffect(() => {
     const load = async () => {
-      const [context, loadedMessages, storedPassages] = await Promise.all([
+      const [context, loadedMessages, storedPassages, storedChats] = await Promise.all([
         loadAskContext(),
         loadAskMessages(),
         loadSavedPassages(),
+        loadPastChats(),
       ]);
       const storedMessages = loadedMessages.filter((item) => !item.id.startsWith(LEGACY_ERROR_ID_PREFIX));
       if (storedMessages.length !== loadedMessages.length) {
         saveAskMessages(storedMessages).catch(() => {});
       }
 
+      // Each app start opens on a fresh Seek Guidance: the chat left open last time moves to Past chats.
+      let currentMessages = storedMessages;
+      let currentChats = storedChats;
+      if (!hasStartedFresh) {
+        hasStartedFresh = true;
+        if (storedMessages.some((item) => item.kind === 'user_message')) {
+          currentChats = await startNewAskChat(storedMessages);
+          currentMessages = [];
+        }
+      }
+
       setAskContext(context);
       askContextRef.current = context;
       setSavedPassages(storedPassages);
-      allMessagesRef.current = storedMessages;
-      const slice = storedMessages.slice(Math.max(0, storedMessages.length - PAGE_SIZE));
+      setPastChats(currentChats);
+      allMessagesRef.current = currentMessages;
+      const slice = currentMessages.slice(Math.max(0, currentMessages.length - PAGE_SIZE));
       setMessages(slice);
-      setHasMoreMessages(storedMessages.length > PAGE_SIZE);
+      setHasMoreMessages(currentMessages.length > PAGE_SIZE);
       setIsContextLoaded(true);
     };
 
@@ -146,6 +171,8 @@ export function useAskState(options: UseAskStateOptions = {}) {
       timestamp: new Date(),
     };
 
+    // The chat's own earlier answers go with the question, so each chat keeps its own context.
+    const history = historyFromMessages(allMessagesRef.current);
     const nextAllMessages = [...allMessagesRef.current, userMessage];
     allMessagesRef.current = nextAllMessages;
     setMessages((prev) => [...prev, userMessage]);
@@ -155,7 +182,6 @@ export function useAskState(options: UseAskStateOptions = {}) {
     let answered = false;
 
     try {
-      const history = await loadAskHistory();
       analytics.askSubmitted({
         mode,
         message_length: trimmed.length,
@@ -223,17 +249,8 @@ export function useAskState(options: UseAskStateOptions = {}) {
       setAskContext(nextContext);
       await saveAskContext(nextContext);
 
-      const nextHistory: AskHistoryTurn[] = [
-        ...history,
-        {
-          question: trimmed,
-          summary: parsed.answer.summary,
-          mode,
-          topic: parsed.topic as AskTopic,
-          sourceIds: parsed.sources.map((source) => source.id),
-        },
-      ];
-      await saveAskHistory(nextHistory);
+      // Kept for builds that still read the stored history.
+      await saveAskHistory(historyFromMessages(fullHistory));
     } catch (err) {
       if (err instanceof UsageLimitError) {
         // Not an error to show in the chat: take the question back out (it was not answered) and
@@ -270,6 +287,48 @@ export function useAskState(options: UseAskStateOptions = {}) {
     await clearAskConversation(options);
   }, []);
 
+  const showMessages = useCallback((all: AskChatItem[]) => {
+    allMessagesRef.current = all;
+    setMessages(all.slice(Math.max(0, all.length - PAGE_SIZE)));
+    setHasMoreMessages(all.length > PAGE_SIZE);
+  }, []);
+
+  /** "New chat": the current conversation moves to Past chats and an empty one opens. */
+  const startNewChat = useCallback(async () => {
+    if (isTyping) return;
+    setSendError(null);
+    const current = allMessagesRef.current;
+    showMessages([]);
+    setInputText('');
+    setPastChats(await startNewAskChat(current));
+    analytics.askNewChat({ had_messages: current.length > 0 });
+  }, [isTyping, showMessages]);
+
+  /** "Continue this chat": it becomes the current chat again; the current one moves to Past chats. */
+  const continueChat = useCallback(async (id: string) => {
+    if (isTyping) return false;
+    setSendError(null);
+    const result = await continuePastChat(id, allMessagesRef.current);
+    if (!result) return false;
+    showMessages(result.messages);
+    setPastChats(result.pastChats);
+    analytics.askPastChatContinued({ message_count: result.messages.length });
+    return true;
+  }, [isTyping, showMessages]);
+
+  /** Past chats may change on the past-chat screen (deleted there). */
+  const refreshPastChats = useCallback(async () => {
+    setPastChats(await loadPastChats());
+  }, []);
+
+  // `messages` changes whenever the whole chat does (paging aside), so this stays current.
+  const currentChat = useMemo(() => summarizeChat(allMessagesRef.current), [messages]);
+
+  const deletePastChat = useCallback(async (id: string) => {
+    setPastChats((prev) => prev.filter((chat) => chat.id !== id));
+    setPastChats(await removePastChat(id));
+  }, []);
+
   const setFollowUpPrompt = useCallback((prompt: string) => {
     analytics.askFollowUpPromptTapped({ prompt_length: prompt.length });
     setInputText(prompt);
@@ -288,6 +347,12 @@ export function useAskState(options: UseAskStateOptions = {}) {
     isContextLoaded,
     savedPassages,
     toggleSavedPassage,
+    pastChats,
+    currentChat,
+    refreshPastChats,
+    startNewChat,
+    continueChat,
+    deletePastChat,
     setFollowUpPrompt,
     sendError,
     dismissSendError,

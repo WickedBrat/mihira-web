@@ -46,6 +46,46 @@ export async function searchBirthPlaces(query: string): Promise<PlaceSuggestion[
   }));
 }
 
+export interface PlaceResult {
+  id: string;
+  /** The town or city, e.g. "Los Angeles". */
+  name: string;
+  /** Where it is, e.g. "California, United States". */
+  detail: string;
+  latitude: number;
+  longitude: number;
+}
+
+/** Cities and towns matching a search, with their coordinates (for Sacred Timing's place picker). */
+export async function searchPlaces(query: string, signal?: AbortSignal): Promise<PlaceResult[]> {
+  const trimmed = query.trim();
+  if (trimmed.length < 2) return [];
+
+  const url =
+    `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(trimmed)}` +
+    '&format=jsonv2&addressdetails=1&limit=6&accept-language=en&featureType=settlement';
+
+  const res = await fetch(url, { headers: { 'User-Agent': 'aksha-app/1.0' }, signal });
+  if (!res.ok) throw new Error(`place search ${res.status}`);
+  const data: NominatimResult[] = await res.json();
+
+  const seen = new Set<string>();
+  const results: PlaceResult[] = [];
+  for (const item of data) {
+    const latitude = parseFloat(item.lat);
+    const longitude = parseFloat(item.lon);
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
+    const name =
+      item.address?.city ?? item.address?.town ?? item.address?.village ?? item.address?.county ?? item.display_name.split(',')[0];
+    const detail = [item.address?.state, item.address?.country].filter(Boolean).join(', ');
+    const key = `${name}|${detail}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    results.push({ id: String(item.place_id), name, detail, latitude, longitude });
+  }
+  return results;
+}
+
 export async function geocode(place: string): Promise<{ lat: number; lng: number }> {
   const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(place)}&format=json&limit=1`;
   const res = await fetch(url, { headers: { 'User-Agent': 'aksha-app/1.0' } });

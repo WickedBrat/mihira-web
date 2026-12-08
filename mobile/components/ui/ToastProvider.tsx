@@ -163,7 +163,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <Pressable onPress={hideToast} className="overflow-hidden rounded-[22px]">
               <AppBlurView intensity={42} tint={isDark ? 'dark' : 'light'} className="absolute inset-0" />
               <View
-                className="flex-row items-start gap-3 border rounded-[22px] bg-[rgba(250,247,242,0.95)] px-4 py-3.5 dark:bg-[rgba(25,26,26,0.9)]"
+                // A title alone sits centred on the icon; with more under it, it lines up with the icon's top.
+                className={`flex-row ${toast.message || toast.actions?.length ? 'items-start' : 'items-center'} gap-3 border rounded-[22px] bg-[rgba(250,247,242,0.95)] px-4 py-3.5 dark:bg-[rgba(25,26,26,0.9)]`}
                 style={{ borderColor: `${toastAccents[toast.type]}55` }}
               >
                 <View

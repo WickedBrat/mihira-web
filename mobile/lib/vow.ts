@@ -1,4 +1,9 @@
-// Vow tracking (F6). Everyone keeps a vow; it defaults to Growth (onboarding no longer asks), or the
+// Practice tracking. The vow itself is retired: what shows now are three streaks (lib/streaks.ts),
+// counted from the parts recorded here, and "kept" means some streak reached 7 days (it opens
+// Gurukul's extras and stays). The storage, sync and vow fields below are kept so accounts and
+// phones carry on unchanged.
+//
+// Original notes (F6). Everyone keeps a vow; it defaults to Growth (onboarding no longer asks), or the
 // vow chosen in onboarding by people who saw that screen. Profile can change it.
 //
 // A practice day is a local calendar day on which every part of the vow was done:
@@ -15,6 +20,7 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getOnboardingNewData, getVow } from '@/lib/onboardingNewStore';
+import { computeStreaks, reachedUnlock, type Streak, type StreakId } from '@/lib/streaks';
 
 export type VowId = 'seed' | 'growth' | 'mastery';
 export type VowPart = 'alignment' | 'reflection' | 'timing' | 'saarthi' | 'study';
@@ -92,6 +98,8 @@ export interface VowStatus {
   todayDone: VowPart[];
   todayRemaining: VowPart[];
   isPracticeDayToday: boolean;
+  /** The three streaks (Daily alignment, Guidance, Gurukul). */
+  streaks: Record<StreakId, Streak>;
 }
 
 export function computeVowStatus(state: VowState, progress: Pick<VowProgress, 'days'>, now: Date = new Date()): VowStatus {
@@ -113,7 +121,11 @@ export function computeVowStatus(state: VowState, progress: Pick<VowProgress, 'd
   }
 
   const todayDone = (progress.days[today] ?? []).filter((part) => VOW_PARTS[state.vow].includes(part));
-  const kept = keptOn !== null;
+  const streaks = computeStreaks(progress.days, now);
+  // Kept: a streak reached 7 days (the old vow's own count no longer decides it).
+  const kept = reachedUnlock(streaks);
+  // The old vow count's date no longer applies: when it was marked kept, else today.
+  keptOn = kept ? (state.keptAt ? localDateKey(new Date(state.keptAt)) : today) : null;
   return {
     vow: state.vow,
     length,
@@ -124,6 +136,7 @@ export function computeVowStatus(state: VowState, progress: Pick<VowProgress, 'd
     todayDone,
     todayRemaining: VOW_PARTS[state.vow].filter((part) => !todayDone.includes(part)),
     isPracticeDayToday: isPracticeDay(state.vow, progress.days[today]),
+    streaks,
   };
 }
 
@@ -188,9 +201,9 @@ export async function loadVowProgress(): Promise<VowProgress> {
 }
 
 export async function saveVowProgress(progress: VowProgress): Promise<void> {
-  // Keep about four months of days; older ones no longer affect any count.
+  // Keep about three years of recorded days, so long streaks and best runs count in full.
   const keys = Object.keys(progress.days).sort();
-  const keep = new Set(keys.slice(-130));
+  const keep = new Set(keys.slice(-1100));
   const days = Object.fromEntries(Object.entries(progress.days).filter(([day]) => keep.has(day)));
   await AsyncStorage.setItem(VOW_PROGRESS_KEY, JSON.stringify({ days, unsent: progress.unsent }));
 }

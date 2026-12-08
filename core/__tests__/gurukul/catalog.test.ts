@@ -90,7 +90,7 @@ describe('Gurukul catalog (F7)', () => {
 
   it('names badges for display', () => {
     expect(badgeTitle('course:food')).toBe('Food complete');
-    expect(badgeTitle(VOW_BADGE_ID)).toBe('Vow kept');
+    expect(badgeTitle(VOW_BADGE_ID)).toBe('7-day streak');
     expect(badgeTitle('lesson:food-1')).toBe(gurukulBundle.lessons['food-1'].title);
   });
 

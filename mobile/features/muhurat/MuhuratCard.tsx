@@ -11,6 +11,8 @@ import { VedicReasoningAccordion } from '@/features/horoscope/VedicReasoningAcco
 import { useTheme } from '@/lib/theme-context';
 import type { MuhuratWindow } from '@core/vedic/types';
 import { formatSavedDate } from './components/MuhuratHistoryList';
+import { deviceTimeZone, timeZoneAbbreviation } from './place/timingPlace';
+import { utcOffsetMinutes } from '@core/vedic/localTime';
 
 interface Props {
   hasRequested: boolean;
@@ -21,6 +23,8 @@ interface Props {
   warnings: string | null;
   festivalNote: string | null;
   locationLabel?: string | null;
+  /** The place's time zone: times are shown on its clock. Missing: the phone's. */
+  timeZone?: string | null;
   rankedWindows: MuhuratWindow[];
   isLoading: boolean;
   errorKind: RequestErrorKind | null;
@@ -28,6 +32,31 @@ interface Props {
   onRetry: () => void;
   /** Set when showing a saved result from Past searches: when it was saved (ISO). */
   savedAt?: string | null;
+}
+
+function inZone(timeZone: string | null | undefined) {
+  return timeZone ? { timeZone } : {};
+}
+
+export function windowDate(iso: string, timeZone?: string | null): string {
+  return new Date(iso).toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric', ...inZone(timeZone) });
+}
+
+export function windowTime(iso: string, timeZone?: string | null): string {
+  return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', ...inZone(timeZone) });
+}
+
+/** "12:44 AM – 1:32 AM, Sat 21 Nov" on the phone's clock, when the place keeps a different time; else null. */
+export function phoneClockOf(start: string, end: string, timeZone: string | null | undefined, phoneZone: string | null = deviceTimeZone()): string | null {
+  if (!timeZone || !phoneZone || timeZone === phoneZone) return null;
+  const ms = new Date(start).getTime();
+  try {
+    if (utcOffsetMinutes(ms, timeZone) === utcOffsetMinutes(ms, phoneZone)) return null;
+  } catch {
+    return null;
+  }
+  const day = new Date(start).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: phoneZone });
+  return `${windowTime(start, phoneZone)} – ${windowTime(end, phoneZone)}, ${day}`;
 }
 
 function scoreOpacity(score: number): number {
@@ -46,6 +75,7 @@ export function MuhuratCard({
   warnings,
   festivalNote,
   locationLabel,
+  timeZone,
   rankedWindows,
   isLoading,
   errorKind,
@@ -53,6 +83,7 @@ export function MuhuratCard({
   savedAt,
 }: Props) {
   const { colors } = useTheme();
+  const phoneClock = rankedWindows[0] ? phoneClockOf(rankedWindows[0].start, rankedWindows[0].end, timeZone) : null;
 
   if (isLoading) {
     return (
@@ -153,18 +184,20 @@ export function MuhuratCard({
             >
               <View className="flex-1 gap-1">
                 <Text className="font-label text-[10px] uppercase tracking-[1.1px] text-secondary-fixed">
-                  {new Date(w.start).toLocaleDateString([], {
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric',
-                  })}
+                  {windowDate(w.start, timeZone)}
                 </Text>
                 <Text className="font-body text-sm text-on-surface">
-                  {new Date(w.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {windowTime(w.start, timeZone)}
                   {' – '}
-                  {new Date(w.end).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  {windowTime(w.end, timeZone)}
+                  {timeZone ? <Text className="font-label text-xs text-secondary-fixed">{` ${timeZoneAbbreviation(timeZone, new Date(w.start))}`}</Text> : null}
                 </Text>
                 <Text className="font-label text-[10px] tracking-[1px] text-on-surface-variant">{w.quality}</Text>
+                {i === 0 && phoneClock ? (
+                  <Text testID="muhurat-phone-clock" className="font-body text-xs leading-[17px] text-on-surface-variant">
+                    {`On your phone’s clock that’s ${phoneClock}.`}
+                  </Text>
+                ) : null}
               </View>
               {w.score != null && (
                 <View

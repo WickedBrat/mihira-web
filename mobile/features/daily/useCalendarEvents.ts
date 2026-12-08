@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
+import { useDailyRefresh } from '@/lib/dailyRefresh';
 import { getSupabaseClient } from '@/lib/supabase';
 import { withTimeout } from '@/lib/withTimeout';
 import {
@@ -50,54 +51,70 @@ export function useCalendarEvents(dateOverride?: string) {
   const [events, setEvents] = useState<CalendarEvent[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // The date the events on screen are for, and whether that load failed (both decide a refresh).
+  const loadedFor = useRef<string | null>(null);
+  const failed = useRef(false);
+  // Only the newest load may update state (and none after unmount).
+  const run = useRef(0);
 
-  const getClient = useCallback(async () => {
-    return getSupabaseClient();
-  }, []);
+  const load = useCallback(async () => {
+    const id = ++run.current;
+    const today = dateOverride ?? getLocalCalendarDateKey();
+    try {
+      const client = getSupabaseClient();
+      const [table, engine] = await Promise.allSettled([
+        withTimeout(
+          client
+            .from('aksha_calendar')
+            .select('*')
+            .eq('date', today),
+          SUPABASE_TIMEOUT_MS,
+          'Calendar request timed out. Check Supabase connectivity.'
+        ).then(({ data, error: err }) => {
+          if (err) throw err;
+          return (data ?? []) as CalendarEvent[];
+        }),
+        // Offline (or the engine is down): today's days saved on the phone, if any were fetched.
+        fetchEngineSacredDays(today, 1).catch(async (engineError) => {
+          const remembered = await getRememberedSacredDaysOn(today);
+          if (remembered.length) return remembered;
+          throw engineError;
+        }),
+      ]);
+
+      if (table.status === 'rejected' && engine.status === 'rejected') throw table.reason;
+      const merged = mergeCalendarEvents(
+        table.status === 'fulfilled' ? table.value : [],
+        engine.status === 'fulfilled' ? engine.value : [],
+      );
+      if (id !== run.current) return;
+      setEvents(merged);
+      setError(null);
+      loadedFor.current = today;
+      failed.current = false;
+    } catch (e) {
+      if (id !== run.current) return;
+      setError(e instanceof Error ? e.message : 'Failed to fetch events');
+      failed.current = true;
+    } finally {
+      if (id === run.current) setIsLoading(false);
+    }
+  }, [dateOverride]);
 
   useEffect(() => {
-    let isCancelled = false;
-
-    const fetch = async () => {
-      try {
-        const today = dateOverride ?? getLocalCalendarDateKey();
-        const client = await getClient();
-        const [table, engine] = await Promise.allSettled([
-          withTimeout(
-            client
-              .from('aksha_calendar')
-              .select('*')
-              .eq('date', today),
-            SUPABASE_TIMEOUT_MS,
-            'Calendar request timed out. Check Supabase connectivity.'
-          ).then(({ data, error: err }) => {
-            if (err) throw err;
-            return (data ?? []) as CalendarEvent[];
-          }),
-          // Offline (or the engine is down): today's days saved on the phone, if any were fetched.
-          fetchEngineSacredDays(today, 1).catch(async (engineError) => {
-            const remembered = await getRememberedSacredDaysOn(today);
-            if (remembered.length) return remembered;
-            throw engineError;
-          }),
-        ]);
-
-        if (table.status === 'rejected' && engine.status === 'rejected') throw table.reason;
-        const merged = mergeCalendarEvents(
-          table.status === 'fulfilled' ? table.value : [],
-          engine.status === 'fulfilled' ? engine.value : [],
-        );
-        if (!isCancelled) setEvents(merged);
-      } catch (e) {
-        if (!isCancelled) setError(e instanceof Error ? e.message : 'Failed to fetch events');
-      } finally {
-        if (!isCancelled) setIsLoading(false);
-      }
+    void load();
+    return () => {
+      run.current++;
     };
+  }, [load]);
 
-    void fetch();
-    return () => { isCancelled = true; };
-  }, [getClient, dateOverride]);
+  // Pulled down: load again if these are an earlier day's events or the last load failed.
+  useDailyRefresh(async () => {
+    const today = dateOverride ?? getLocalCalendarDateKey();
+    if (loadedFor.current === today && !failed.current) return 'fresh';
+    await load();
+    return failed.current ? 'failed' : 'updated';
+  });
 
   return { events, isLoading, error };
 }

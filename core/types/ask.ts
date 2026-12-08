@@ -107,6 +107,8 @@ export interface AskUserMessage {
   role: 'user';
   text: string;
   timestamp: Date;
+  /** When the message was first sent, if it came back from a past chat (timestamp is then when it came back). */
+  originalTimestamp?: string;
 }
 
 export interface AskAssistantMessage {
@@ -115,10 +117,28 @@ export interface AskAssistantMessage {
   role: 'ai';
   prompt: string;
   timestamp: Date;
+  /** When the answer was first given, if it came back from a past chat. */
+  originalTimestamp?: string;
   response: ScriptureGuideResponse;
 }
 
 export type AskChatItem = AskUserMessage | AskAssistantMessage;
+
+/** Guidance › Past chats: an earlier conversation, set aside with "New chat". */
+export interface AskPastChat {
+  id: string;
+  /** The chat's first question. */
+  title: string;
+  /** Topic of the chat's first answer. */
+  topic: AskTopic | null;
+  startedAt: string;
+  lastActiveAt: string;
+  /** When it was set aside; the account keeps the newest 30 by this. */
+  archivedAt: string;
+  questionCount: number;
+  /** Up to the last 40 messages, oldest first. */
+  messages: AskChatItem[];
+}
 
 // Legacy Ask/Narad types kept for compatibility during the transition.
 

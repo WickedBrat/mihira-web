@@ -9,7 +9,10 @@ jest.mock('nativewind', () => ({
   ...jest.requireActual('nativewind'),
   useColorScheme: () => ({ setColorScheme: jest.fn() }),
 }));
-jest.mock('expo-router', () => ({ router: { back: jest.fn() }, useLocalSearchParams: () => ({ date: '2026-12-06' }) }));
+jest.mock('expo-router', () => ({ router: { back: jest.fn(), navigate: jest.fn(), push: jest.fn() }, useLocalSearchParams: () => ({ date: '2026-12-06' }) }));
+// Rohini, Taurus.
+jest.mock('@/features/muhurat/personal/useBirthMoon', () => ({ useBirthMoon: () => ({ birth: { nakshatra: 3, sign: 1 }, missing: false }) }));
+jest.mock('@/features/muhurat/useMuhuratHistory', () => ({ useMuhuratHistory: () => ({ items: [] }) }));
 jest.mock('@/lib/haptics', () => ({ hapticLight: jest.fn() }));
 jest.mock('@/components/ui/ConstellationLoader', () => ({ ConstellationLoader: () => null }));
 jest.mock('@/components/ui/BottomSheet', () => ({
@@ -44,7 +47,7 @@ describe('TimingDayScreen', () => {
     expect(queryByText('Hora of Sun')).toBeNull();
     fireEvent.press(getByText('Hora'));
     expect(getByText('Hora of Sun')).toBeTruthy();
-    expect(mockFetch).toHaveBeenCalledWith('2026-12-06');
+    expect(mockFetch).toHaveBeenCalledWith('2026-12-06', null);
   });
 
   it('opens a sheet with the period\'s reason and source', async () => {
@@ -54,5 +57,17 @@ describe('TimingDayScreen', () => {
     expect(getByText('Rahu Kaal reason text')).toBeTruthy();
     expect(getByText('Rahu Kaal source text')).toBeTruthy();
     expect(getByText('4:06 PM – 5:24 PM')).toBeTruthy();
+  });
+
+  it('reads the day for the person, with the time the Moon moves on', async () => {
+    const { findByTestId, getByText } = renderScreen();
+    expect(await findByTestId('day-for-you-reading')).toBeTruthy();
+    // 6 Dec 2026, 6 AM IST: Moon in Swati (Libra), the 12th from Rohini: Vipat, so a day to go gently.
+    expect(getByText('A day to go gently')).toBeTruthy();
+    expect(getByText('Moon in Swati, your Vipat tara: the star of obstacles.')).toBeTruthy();
+    expect(getByText('Moon in Libra, 6th from your Moon sign Taurus, which supports you.')).toBeTruthy();
+    // Vishakha begins at 1:39 PM IST (the timing engine's own nakshatra change): Kshema with the Moon still in the 6th, strong.
+    expect(getByText('From 1:39 PM: strong day for you')).toBeTruthy();
+    expect(getByText('Moon in Vishakha, your Kshema tara: the star of wellbeing.')).toBeTruthy();
   });
 });

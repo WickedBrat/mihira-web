@@ -79,6 +79,6 @@ describe('Gurukul lesson screen', () => {
     mockParams = { id: 'the-steady-mind-1' };
     mockSignedIn = true;
     const screen = renderScreen();
-    await waitFor(() => expect(screen.getByText('This course opens when you keep your vow.')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('This course opens when any of your streaks reaches 7 days.')).toBeTruthy());
   });
 });

@@ -2,11 +2,12 @@
 // Sacred Timing day view: one vertical timeline of Rahu Kaal, Yamaganda, Gulika, Durmuhurta,
 // Abhijit, Brahma muhurta, Bhadra, tithi/nakshatra/yoga changes, Chaughadiya and Hora for the
 // user's city. On today it scrolls to the period running now. Tap a period for its reason and
-// source.
+// source. Above the timeline, "For you": how the day sits with the person's birth Moon and any plan they saved for it.
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
+import { personalSpans } from '@core/vedic/personalDay';
 import { ChevronLeft, MapPin, Sunrise, Sunset } from 'lucide-react-native';
 import type { DayPeriod, PeriodQuality } from '@core/vedic/timing';
 import { Text } from '@/components/ui/Text';
@@ -17,6 +18,10 @@ import { useTheme } from '@/lib/theme-context';
 import { hapticLight } from '@/lib/haptics';
 import { layout } from '@/lib/theme';
 import { useDayTimings } from '@/features/muhurat/calendar/useSacredTiming';
+import { ForYouCard } from '@/features/muhurat/personal/ForYouCard';
+import { useBirthMoon } from '@/features/muhurat/personal/useBirthMoon';
+import { plansByDate } from '@/features/muhurat/personal/personalModel';
+import { useMuhuratHistory } from '@/features/muhurat/useMuhuratHistory';
 import {
   clockOf, currentIndex, filterOf, instantOf, isRunning, shortDate, todayIn, MONTH_NAMES,
   type TimelineFilter,
@@ -56,6 +61,10 @@ export default function TimingDayScreen() {
   const { colors } = useTheme();
   const qualityColors = useQualityColors();
   const { data, isLoading, errorKind, retry } = useDayTimings(date);
+  const { birth, missing: missingBirth } = useBirthMoon();
+  const { items: savedSearches } = useMuhuratHistory();
+  const spans = useMemo(() => (data && birth ? personalSpans(data.date, data.timeZone, birth) : null), [birth, data]);
+  const dayPlans = useMemo(() => (data ? plansByDate(savedSearches).get(data.date) ?? [] : []), [data, savedSearches]);
   const [filters, setFilters] = useState<Set<TimelineFilter>>(() => new Set<TimelineFilter>(['key', 'chaughadiya']));
   const [selected, setSelected] = useState<DayPeriod | null>(null);
   const [now, setNow] = useState(() => Date.now());
@@ -124,6 +133,18 @@ export default function TimingDayScreen() {
               </View>
             </View>
           </View>
+        ) : null}
+
+        {data ? (
+          <ForYouCard
+            spans={spans}
+            birth={birth}
+            timeZone={data.timeZone}
+            missingBirth={missingBirth}
+            plans={dayPlans}
+            onOpenPlan={(plan) => router.navigate(`/(tabs)/muhurat?saved=${encodeURIComponent(plan.item.id)}` as Href)}
+            testID="day-for-you"
+          />
         ) : null}
 
         <View className="flex-row flex-wrap gap-2">

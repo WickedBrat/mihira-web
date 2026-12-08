@@ -1,7 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   ScrollView,
+  RefreshControl,
+  ActivityIndicator,
 } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { GlowCard } from '@/components/ui/GlowCard';
@@ -14,13 +16,47 @@ import { useDailyAlignment } from '@/features/horoscope/useDailyAlignment';
 import { useCalendarEvents } from '@/features/daily/useCalendarEvents';
 import { layout } from '@/lib/theme';
 import { useUser } from '@/lib/auth';
+import { useTheme } from '@/lib/theme-context';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
+import { refreshDaily } from '@/lib/dailyRefresh';
+import { useToast } from '@/components/ui/ToastProvider';
+import { useIsOffline } from '@/lib/connectivity';
 import { recordVowPart } from '@/lib/vow';
 import { analytics } from '@/lib/analytics';
 import { useVow } from '@/features/vow/useVow';
-import { VowProgressCard } from '@/features/vow/VowProgressCard';
+import { StreaksPanel } from '@/features/streaks/StreaksPanel';
+
+/** How long the pull-to-refresh spinner shows at least, so a quick check is still seen. */
+const MIN_REFRESH_MS = 900;
 
 export default function HomeScreen() {
   const { chart, focusAreas, gender, isLoading, errorKind, isShowingEarlier, missingBirthField, retry } = useDailyAlignment();
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  // Pull down: the alignment, Sacred Today and the quote each load again if theirs has expired
+  // (an earlier day's) or failed.
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { showToast } = useToast();
+  const isOffline = useIsOffline();
+  const onRefresh = useCallback(() => {
+    setIsRefreshing(true);
+    // The spinner stays at least a moment, even when everything was already today's.
+    const minimum = new Promise((resolve) => setTimeout(resolve, MIN_REFRESH_MS));
+    void Promise.all([refreshDaily(), minimum])
+      .then(([outcome]) => {
+        if (outcome === 'fresh') showToast({ type: 'success', title: 'You’re up to date for today' });
+        else if (outcome === 'updated') showToast({ type: 'success', title: 'Updated for today' });
+        else {
+          showToast({
+            type: 'error',
+            title: 'Couldn’t refresh',
+            message: isOffline ? 'You’re offline. Showing what’s saved on your phone.' : 'Showing what’s saved. Try again in a moment.',
+          });
+        }
+      })
+      .finally(() => setIsRefreshing(false));
+  }, [isOffline, showToast]);
   const { events: todayEvents } = useCalendarEvents();
   const { user } = useUser();
   const { status: vowStatus } = useVow();
@@ -40,7 +76,7 @@ export default function HomeScreen() {
       analytics.dailyAlignmentViewed({
         focus_area_count: focusAreas.length,
         sacred_day_count: todayEvents.length,
-        has_vow: Boolean(vowStatus),
+        alignment_streak: vowStatus?.streaks.alignment.count ?? 0,
       });
     } else if (errorKind) {
       reportedAlignment.current = true;
@@ -54,6 +90,10 @@ export default function HomeScreen() {
         className="flex-1"
         contentContainerStyle={{ paddingTop: 64, paddingBottom: 176, alignItems: 'center' }}
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          // The native spinner doesn't show reliably here; the small loader below the status bar shows instead.
+          <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor="transparent" colors={[colors.secondaryFixed]} progressBackgroundColor={colors.surface} />
+        }
       >
         <PageHero
           meta="Daily Alignment"
@@ -68,8 +108,8 @@ export default function HomeScreen() {
         </GlowCard>
 
         {vowStatus ? (
-          <View className="mt-10 max-w-[480px] self-stretch" style={{ paddingHorizontal: layout.screenPaddingX }}>
-            <VowProgressCard status={vowStatus} />
+          <View className="mt-8 max-w-[480px] self-stretch" style={{ paddingHorizontal: layout.screenPaddingX }}>
+            <StreaksPanel streaks={vowStatus.streaks} unlocked={vowStatus.everKept} />
           </View>
         ) : null}
 
@@ -110,6 +150,24 @@ export default function HomeScreen() {
 
         <PageFooter />
       </ScrollView>
+
+      {isRefreshing ? (
+        <Animated.View
+          entering={FadeIn.duration(160)}
+          exiting={FadeOut.duration(200)}
+          pointerEvents="none"
+          testID="daily-refresh-loader"
+          className="absolute left-0 right-0 items-center"
+          style={{ top: insets.top + 10 }}
+        >
+          <View
+            className="h-9 w-9 items-center justify-center rounded-full border"
+            style={{ backgroundColor: colors.surface, borderColor: `${colors.secondaryFixed}55` }}
+          >
+            <ActivityIndicator size="small" color={colors.secondaryFixed} />
+          </View>
+        </Animated.View>
+      ) : null}
     </View>
   );
 }

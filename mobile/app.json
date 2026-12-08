@@ -9,11 +9,11 @@
     "splash": {
       "image": "./assets/splash-logo.png",
       "resizeMode": "contain",
-      "backgroundColor": "#191C20",
+      "backgroundColor": "#0E0E0E",
       "dark": {
         "image": "./assets/splash-logo.png",
         "resizeMode": "contain",
-        "backgroundColor": "#191C20"
+        "backgroundColor": "#0E0E0E"
       }
     },
     "ios": {
@@ -31,11 +31,11 @@
       "splash": {
         "image": "./assets/splash-logo.png",
         "resizeMode": "contain",
-        "backgroundColor": "#191C20",
+        "backgroundColor": "#0E0E0E",
         "dark": {
           "image": "./assets/splash-logo.png",
           "resizeMode": "contain",
-          "backgroundColor": "#191C20"
+          "backgroundColor": "#0E0E0E"
         }
       }
     },

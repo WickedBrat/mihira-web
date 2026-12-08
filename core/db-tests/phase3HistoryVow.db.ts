@@ -208,7 +208,7 @@ describe('history_sync()', () => {
     expect(kept[79]).toBe('a85');
   });
 
-  it('caps per list: ask history 8, narad messages 60, narad history 5, saved passages uncapped', async () => {
+  it('caps per list: ask history 8, narad messages 60, narad history 5, past chats 30, saved passages uncapped', async () => {
     const many = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => item(`${prefix}${i}`, i));
     const snap = await sync({
       items: {
@@ -216,12 +216,16 @@ describe('history_sync()', () => {
         narad_messages: many('n', 70),
         narad_history: many('d', 9),
         saved_passages: many('p', 120),
+        ask_chats: many('c', 34),
       },
     });
     expect(ids(snap, 'ask_history')).toHaveLength(8);
     expect(ids(snap, 'narad_messages')).toHaveLength(60);
     expect(ids(snap, 'narad_history')).toHaveLength(5);
     expect(ids(snap, 'saved_passages')).toHaveLength(120);
+    // Guidance › Past chats: the newest 30.
+    expect(ids(snap, 'ask_chats')).toHaveLength(30);
+    expect(ids(snap, 'ask_chats')[0]).toBe('c4');
   });
 
   it('guide set at 10:00 on the phone and 10:05 on the server: 10:05 wins', async () => {

@@ -51,7 +51,7 @@ export function badgesEarned(completedLessonIds: Iterable<string>, vowKept: bool
 
 /** A badge's title for display. */
 export function badgeTitle(badgeId: string, bundle: GurukulBundle = gurukulBundle): string {
-  if (badgeId === VOW_BADGE_ID) return 'Vow kept';
+  if (badgeId === VOW_BADGE_ID) return '7-day streak';
   const [kind, id] = [badgeId.slice(0, badgeId.indexOf(':')), badgeId.slice(badgeId.indexOf(':') + 1)];
   if (kind === 'course') return `${getCourse(id, bundle)?.title ?? 'Course'} complete`;
   return getLesson(id, bundle)?.title ?? 'Lesson';

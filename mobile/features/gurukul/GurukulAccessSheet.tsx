@@ -1,6 +1,6 @@
 // Shown when a lesson isn't open yet (replaces the Plus paywall; F7 decisions 7 and 8):
 //   signin: continuing past a course's first lesson, and keeping badges, needs sign-in
-//   vow:    the extra course opens when a vow is kept
+//   vow:    the extra course opens when a streak reaches 7 days (still called "vow" in the data)
 //   order:  lessons in a course are taken in order
 
 import React from 'react';
@@ -26,8 +26,8 @@ const COPY: Record<LockReason, { title: (lesson?: string) => string; body: strin
     body: 'The first lesson of every course is free. Sign in to keep going and to keep the badges you earn. Anything you did before signing in moves into your account.',
   },
   vow: {
-    title: () => 'Opened by a kept vow',
-    body: 'The Steady Mind opens when you keep your vow. Keep your practice days in a row until the count is complete; the course and a special badge are yours for good.',
+    title: () => 'Opens with a 7-day streak',
+    body: 'The Steady Mind opens when any of your streaks (Daily alignment, Guidance or Gurukul) reaches 7 days. One missed day a week is forgiven. The course and a special badge are yours for good.',
   },
   order: {
     title: (lesson) => (lesson ? `“${lesson}” comes later` : 'Take the lessons in order'),

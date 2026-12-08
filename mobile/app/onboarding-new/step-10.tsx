@@ -79,7 +79,7 @@ export default function OnboardingNewS10() {
           {unknownTime ? (
             <Animated.View entering={FadeInDown.duration(400)} className="w-full rounded-[18px] border border-obn-gold-border bg-obn-gold-dim px-5 py-4">
               <Text className="font-manrope text-[15px] leading-[23px] text-obn-text-soft">
-                Even the sun without the minute still tells us plenty. We'll read a reliable solar chart instead.
+                That's common. We'll read your chart for midday, and most of it holds true. You can add the exact time in your profile later.
               </Text>
             </Animated.View>
           ) : null}
