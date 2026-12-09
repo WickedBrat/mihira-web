@@ -48,6 +48,16 @@ Both must pass. `next build` cannot run in a sandbox that blocks Google Fonts, s
 
 Pick the category that has gone longest without a post (look at `category` and `publishedAt` across this folder). A dated `timing` post jumps the queue when a widely searched sacred day (see "Search demand" below) is 7 to 21 days away and has no post yet.
 
+The blog is not a festival calendar. Most posts should be the other four categories: decisions and family life through scripture, plain explainers, how-to guides and stories. `timing` is at most one post in any four consecutive posts, even when several widely searched days fall close together; in that case cover the nearest one and leave the rest.
+
+| Category | What it is |
+|---|---|
+| `timing` | An upcoming sacred day with dates and windows for US cities. |
+| `scripture` | An essay bringing a specific passage to a real decision: duty, work, family, grief. |
+| `jyotish` | A short explainer answering one search question: tithi, nakshatra, Rahu Kaal, panchang parts, dasha. |
+| `guide` | How to do one concrete thing with Daily Alignment, Muhurat Finder, Ask Mihira or Gurukul. |
+| `story` | One story from the epics or Puranas, retold, with what it is usually taken to teach. |
+
 ## Search demand comes first
 
 Only write a post that people in the US are already searching for. A topic with little or no search interest is skipped, however well it fits the rotation.
@@ -57,14 +67,6 @@ Only write a post that people in the US are already searching for. A topic with 
 - **If no widely searched day is in the window, do not write a timing post.** Take the next category in the rotation instead.
 - **Every other category**: the post must answer a question people type into search ("what is rahu kaal", "griha pravesh muhurat 2027", "can I do puja at home without a pandit"). Before writing, run a few web searches for the exact question. Go ahead only if several established sites have pages aimed at that same question; that is the sign of demand. If the search turns up nothing aimed at it, pick another topic.
 - Put the phrase people search in `title`, `seoTitle` and the first paragraph, in plain words, with the year and "USA" where they apply.
-
-| Category | What it is |
-|---|---|
-| `timing` | An upcoming sacred day with dates and windows for US cities. |
-| `scripture` | An essay bringing a specific passage to a real decision: duty, work, family, grief. |
-| `jyotish` | A short explainer answering one search question: tithi, nakshatra, Rahu Kaal, panchang parts, dasha. |
-| `guide` | How to do one concrete thing with Daily Alignment, Muhurat Finder, Ask Mihira or Gurukul. |
-| `story` | One story from the epics or Puranas, retold, with what it is usually taken to teach. |
 
 ## Accuracy rules
 
