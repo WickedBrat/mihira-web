@@ -46,7 +46,17 @@ Both must pass. `next build` cannot run in a sandbox that blocks Google Fonts, s
 
 ## Categories, in rotation
 
-Pick the category that has gone longest without a post (look at `category` and `publishedAt` across this folder). A dated `timing` post jumps the queue when a festival, Ekadashi, Purnima, Amavasya, Sankranti or eclipse is 7 to 21 days away and has no post yet.
+Pick the category that has gone longest without a post (look at `category` and `publishedAt` across this folder). A dated `timing` post jumps the queue when a widely searched sacred day (see "Search demand" below) is 7 to 21 days away and has no post yet.
+
+## Search demand comes first
+
+Only write a post that people in the US are already searching for. A topic with little or no search interest is skipped, however well it fits the rotation.
+
+- **Timing posts are for widely searched days only**: Makar Sankranti / Pongal / Lohri, Vasant Panchami, Maha Shivaratri, Holi, Ugadi / Gudi Padwa, Chaitra Navratri, Ram Navami, Hanuman Jayanti, Akshaya Tritiya, Guru Purnima, Raksha Bandhan, Janmashtami, Ganesh Chaturthi, Pitru Paksha, Sharad Navratri / Durga Puja, Dussehra, Karva Chauth, Dhanteras, Diwali, Bhai Dooj, Chhath, and eclipses visible from the US.
+- **Do not write timing posts for routine Ekadashis, Purnimas, Amavasyas or Sankrantis**, or for low-interest observances such as Mokshada Ekadashi or Gita Jayanti. The few with real search interest are the exceptions: Vaikuntha Ekadashi, Nirjala Ekadashi, Devshayani Ekadashi, Sharad Purnima, Kartik Purnima, Mahalaya Amavasya.
+- **If no widely searched day is in the window, do not write a timing post.** Take the next category in the rotation instead.
+- **Every other category**: the post must answer a question people type into search ("what is rahu kaal", "griha pravesh muhurat 2027", "can I do puja at home without a pandit"). Before writing, run a few web searches for the exact question. Go ahead only if several established sites have pages aimed at that same question; that is the sign of demand. If the search turns up nothing aimed at it, pick another topic.
+- Put the phrase people search in `title`, `seoTitle` and the first paragraph, in plain words, with the year and "USA" where they apply.
 
 | Category | What it is |
 |---|---|
