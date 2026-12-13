@@ -1,17 +1,9 @@
-# A sankalpa for 2027
+# What do you want to live by?
 
-- Date: 2026-12-28
-- Pillar: Learn
-- Type: value
-- Visual theme: Dawn (navy-to-saffron horizon, diagrams)
+Type: LEARN · MIHIRA
+Slides: 4 (preserved)
+Palette: black; topic-specific photography and app-style clay artwork with varied compositions.
 
-## Brief
+Jost headings, Google Sans body, official Mihira logo and wordmark. Concise copy; full updated screenshots in iPhone frames at natural aspect ratio where used. Longer explanations remain in caption.md.
 
-How a sankalpa differs from a resolution: present tense, rooted in values, said with intention. Fill-in template slide.
-
-## Guardrails
-
-- Official Mihira logo + Charmonman wordmark, 1080x1350.
-- Public-domain translations only (Swarupananda for the Gita).
-- No outcome promises, invented testimonials, identifiable faces or film/TV characters.
-- Verify every date and time for the city you name.
+Source: `_generator/calendar_copy.py` and `_generator/calendar_build.py`.

@@ -10,7 +10,7 @@ A resolution usually starts from a flaw: "I will stop…", "I will lose…". A s
 
 Three parts: rooted in a value, short enough to say in one breath, and said with intention. Many people say theirs at sunrise, three times, hand on heart.
 
-Swipe for the difference, the three parts and a fill-in template for 2027.
+Swipe for a simple way to shape your intention and give it an action today.
 
 Write your sankalpa in one line below. 👇
 

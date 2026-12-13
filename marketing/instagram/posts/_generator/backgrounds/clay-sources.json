@@ -1,0 +1,25 @@
+{
+  "generation_tool": "built-in image_gen",
+  "style_reference": "output/imagegen/calendar-refined-2026-12-13/images/gita-jayanti.webp",
+  "new_assets": [
+    {
+      "file": "clay_journal.png",
+      "original": "/Users/Apple/.codex/generated_images/01a27073-9f0c-7362-b681-b0f4cf0f5e78/exec-fd8fbf9b-4f86-44db-ba93-f860562b7696.png"
+    },
+    {
+      "file": "clay_diya.png",
+      "original": "/Users/Apple/.codex/generated_images/01a27073-9f0c-7362-b681-b0f4cf0f5e78/exec-53ac5d9b-a7ce-444e-935b-8f3ab4dbf229.png"
+    },
+    {
+      "file": "clay_moon.png",
+      "original": "/Users/Apple/.codex/generated_images/01a27073-9f0c-7362-b681-b0f4cf0f5e78/exec-45b60b25-698c-4954-87c1-6ea425645844.png"
+    }
+  ],
+  "reused_app_art": [
+    "gita-jayanti",
+    "mokshada-ekadashi",
+    "winter-solstice",
+    "new-years-eve"
+  ],
+  "style": "Refined realistic claymorphism: warm luminous lighting, tactile sculpted materials, rich indigo, gold, terracotta and peach; no lettering or UI."
+}

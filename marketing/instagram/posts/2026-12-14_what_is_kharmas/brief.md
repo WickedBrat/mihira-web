@@ -1,17 +1,9 @@
-# What is Kharmas and why families wait
+# Why does the wedding wait?
 
-- Date: 2026-12-14
-- Pillar: Learn
-- Type: value
-- Visual theme: Night sky (navy, stars, gold moon/constellation)
+Type: LEARN · MIHIRA
+Slides: 5 (preserved)
+Palette: indigo; topic-specific photography and app-style clay artwork with varied compositions.
 
-## Brief
+Jost headings, Google Sans body, official Mihira logo and wordmark. Concise copy; full updated screenshots in iPhone frames at natural aspect ratio where used. Longer explanations remain in caption.md.
 
-Sun enters Dhanu on Wed 16 Dec (Dhanu Sankranti); Kharmas runs to Makar Sankranti (15 Jan 2027). Explain: Sun in Jupiter's sign, new beginnings (weddings, griha pravesh) paused, worship continues. Myth vs fact slide: puja and vrats go on. Close: 'auspicious work resumes 15 Jan'.
-
-## Guardrails
-
-- Official Mihira logo + Charmonman wordmark, 1080x1350.
-- Public-domain translations only (Swarupananda for the Gita).
-- No outcome promises, invented testimonials, identifiable faces or film/TV characters.
-- Verify every date and time for the city you name.
+Source: `_generator/calendar_copy.py` and `_generator/calendar_build.py`.

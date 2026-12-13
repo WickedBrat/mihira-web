@@ -1,17 +1,9 @@
-# Nakshatra 06/27: Ardra
+# Ardra. The storm and what follows.
 
-- Date: 2026-12-18
-- Pillar: Learn
-- Type: value
-- Visual theme: Night sky (navy, stars, gold moon/constellation)
+Type: LEARN · MIHIRA
+Slides: 5 (preserved)
+Palette: gold; topic-specific photography and app-style clay artwork with varied compositions.
 
-## Brief
+Jost headings, Google Sans body, official Mihira logo and wordmark. Concise copy; full updated screenshots in iPhone frames at natural aspect ratio where used. Longer explanations remain in caption.md.
 
-Ardra: 6°40' to 20°00' Mithuna, ruler Rahu, deity Rudra, symbol teardrop/diamond, star Betelgeuse in Orion. Constellation cover like Mrigashira.
-
-## Guardrails
-
-- Official Mihira logo + Charmonman wordmark, 1080x1350.
-- Public-domain translations only (Swarupananda for the Gita).
-- No outcome promises, invented testimonials, identifiable faces or film/TV characters.
-- Verify every date and time for the city you name.
+Source: `_generator/calendar_copy.py` and `_generator/calendar_build.py`.

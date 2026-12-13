@@ -13,7 +13,7 @@ Krishna says this to an Arjuna sunk in grief at Kurukshetra. It's where his teac
 
 The verse doesn't ask you to stop missing someone. It offers a wider view of who they were.
 
-Swipe for the verse word by word, the context, and a reflection for anyone carrying a loss this season.
+Swipe for the teaching in brief, three key words, and a reflection on loss.
 
 Who are you carrying with you? 👇
 

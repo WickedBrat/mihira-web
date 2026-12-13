@@ -12,7 +12,7 @@ It ends when the Sun enters Makara on Thu 14 Jan (9:10 PM IST). Makar Sankranti 
 
 What doesn't stop: puja, japa, vrats, charity, pilgrimage. It's a pause, not a bad month. Customs vary by region, so ask your family pandit about your own tradition.
 
-Swipe for the dates, the reason, and what pauses vs carries on.
+Swipe for the meaning of Kharmas and what pauses or continues.
 
 Save this for the family calendar 👇
 

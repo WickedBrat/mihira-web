@@ -1,0 +1,15 @@
+# New Instagram backgrounds
+
+Generated with the built-in image generation tool. Style reference: `output/imagegen/calendar-refined-2026-12-13/images/gita-jayanti.webp`.
+
+## clay_journal.png
+
+Create a portrait background image for Mihira Instagram, matching the supplied app artwork's refined realistic claymorphism: tactile softly sculpted forms, warm luminous lighting, rich but restrained colors, natural proportions and intricate material detail. Subject: a quiet Indian home writing corner at sunrise, a blank open journal and a fountain pen on a dark indigo wooden table, terracotta tea cup, soft apricot window light, a small marigold flower. No people. Upper 45% is softly shaded midnight blue wall with breathing room for later typography; still life sits in lower half. Sophisticated warm colorful handcrafted 3D clay realism, not plastic or childish cartoon, not flat vector. No text, no lettering, no logos, no UI, no watermark. Portrait 2:3 composition. Use supplied image only as style/material/lighting reference, do not copy its characters or religious scene.
+
+## clay_diya.png
+
+Portrait background for Mihira Instagram in the same refined realistic claymorphism as the supplied app illustration: softly sculpted tactile surfaces, sophisticated detailed craftsmanship, natural proportions, warm cinematic light and colorful depth. Scene: a single handmade terracotta diya with one gently burning wick on an aged stone courtyard ledge at twilight, a few fresh marigold petals and pale pink lotus petals, carved Indian temple columns suggested in the distance, rich sapphire dusk sky and warm gold lamplight. Lamp and foreground details occupy lower third, upper half is quiet deep indigo atmospheric space for later typography. Make this feel like an elegant hand-sculpted miniature photographed with real light, not a cartoon, plastic toy, glittery fantasy or crowded religious poster. No figures, no extra floating lamps, no text, no logo, no watermark. Portrait 2:3. Reference is for style and craftsmanship only.
+
+## clay_moon.png
+
+Create a portrait background for Mihira's lunar calendar educational posts. Match the supplied app artwork's refined realistic claymorphism: a sophisticated hand-sculpted miniature photographed with warm light, subtle tactile ceramic texture, elegant natural shapes. Scene: a softly glowing ivory full Moon above deep cobalt and indigo night sky, lower half shows layered sculpted midnight-blue hills, still teal water and a small warm sandstone pavilion in the far distance. Warm amber light touches edges of the clay landscape, dusty peach clouds near horizon, small restrained stars. Moon placed upper right; generous dark quiet space across upper left and center for later typography. No faces, no deity, no floating objects, no zodiac symbols or lettering. Colorful but restful, adult editorial art, not childish cartoon, not shiny plastic. No text, no logo, no watermark. Portrait 2:3. Reference is solely for material quality, warmth and style.

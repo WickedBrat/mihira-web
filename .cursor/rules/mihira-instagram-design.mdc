@@ -1,0 +1,40 @@
+---
+description: Generate Mihira Instagram artwork and carousels using the approved brand direction.
+globs: "marketing/instagram/**,output/instagram-reflect-refinement/**"
+alwaysApply: false
+---
+# Mihira Instagram design
+
+## Brand and content
+- Distinguish informational posts (one useful idea, explanation or reference) from app feature/promotional posts (a concrete benefit, real app screen, restrained invitation).
+- Use mature, editorial composition and concise, engaging copy. One main idea per slide; put detailed explanation in the caption. Example: “A still flame. A steady gaze.” with one short supporting line.
+- Preserve existing carousel slide counts and scheduled dates unless explicitly asked to change them. Shorter copy does not mean fewer slides. Keep captions accurate when slide references change.
+- Use Jost for headings, Google Sans for body copy, and the official Mihira logo with Charmonman wordmark. Do not introduce Times New Roman–style headings. Existing type within app screenshots stays authentic.
+
+## Backgrounds and visual variety
+- Anchor dark/product compositions in Mihira’s app: predominantly near-black (roughly 70% on dark layouts), restrained blue/indigo and warm gold glows. Do not let gradients wash out the black.
+- Vary the feed intentionally: indigo, warm gold, umber and darker compositions, with full-image, lower-image, split, light, reference and product layouts. Do not force one identical background/theme across all posts.
+- Use meaningful background imagery wherever appropriate, across the carousel; avoid decoration unrelated to the topic. Mix photography, existing app illustrations and generated artwork. Quiet backgrounds are appropriate for dense reference slides or screenshots.
+- Art direction: realistic, tactile claymorphism; warm colourful Indian settings, softly sculpted forms, terracotta, marigold, gold, peach, teal and indigo, believable materials, dimensional lighting and considered detail.
+- Match actual app artwork before generating: inspect `_generator/backgrounds/app_gita.webp`, `app_vishnu.webp`, `app_winter.webp`, and `app_newyear.webp` under `marketing/instagram/posts/`. Use the relevant image as a visual reference, not merely a text description of the style.
+- Avoid generic AI-looking templates, plastic toy aesthetics, unrelated mystical symbols, excessive sparkles, random celestial decoration, muddy gradients, malformed anatomy and repeated compositions across the feed.
+- Treat sacred subjects respectfully; verify relevant iconography and the depicted event. Do not use unrelated deity imagery merely for atmosphere.
+
+## Image generation
+- Use the image-generation tool for new art or image edits. Generate background artwork only; compose typography, logos and screenshots separately in HTML/CSS for reliable rendering.
+- Prompt with: exact subject and context; app reference; tactile material and realism; warm palette and lighting; portrait composition; subject placement; intentional negative space for the planned headline; no lettering, watermarks, UI or logos.
+- Example: “Portrait background for a reflection post: a realistic sculpted-clay Indian writing nook, blank journal, terracotta tea and marigold, warm golden window light, indigo shadows. Match the supplied Mihira app artwork. Keep the upper-left area quiet for a headline. No lettering, logos or UI.”
+- Use `_generator/backgrounds/clay-prompts.md` for proven full prompts; retain exact prompts and provenance in `clay-prompts.md` and `clay-sources.json`. Record stock sources in `sources.json`.
+- Inspect each generated asset before use. Make sure overlays preserve both artwork and legible text; do not hide the subject beneath the headline.
+
+## App screenshots
+- Use the newest verified app captures available. The current approved baseline is `screens/2026-12-09/`; check for newer captures before a future refresh. Do not silently substitute old `ss_*.png` captures.
+- Show the full screen at its natural aspect ratio inside an iPhone frame, including multi-screen layouts. Do not crop, stretch, fabricate UI, or replace screenshot content with generated imagery.
+- Use `_generator/iphone_frame.py`; verify bezel, rounded corners and Dynamic Island do not obscure meaningful content. Keep screens large enough to understand.
+
+## Production and checks
+- Canonical implementation: `_generator/calendar_build.py`, `calendar_copy.py`, `calendar_photography.py`, `posts_refined.py`, `iphone_frame.py`, and `selected.json`. Historical post modules are not the current production design.
+- Build review HTML, render 1080 × 1350 exports at 100% browser zoom, and inspect both individual slides and a feed grid. Use the approved browser workflow for rendering.
+- Check font loading, all images, text overflow, footer clearance, screenshot completeness, iPhone frames, export dimensions, preserved slide counts and dates. Compare installed assets with reviewed exports.
+- Save validation and source assets; install only reviewed exports into the selected queue folders. Keep unrelated app work and other calendar entries untouched. Local asset installation does not update Instagram’s remote scheduler.
+- For a new design direction, refine one representative carousel first, then apply the approved direction to the full requested scope.

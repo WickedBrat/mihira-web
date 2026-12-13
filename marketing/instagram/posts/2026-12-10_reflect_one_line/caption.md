@@ -4,17 +4,12 @@ Type: product · App offerings (Daily)
 
 ---
 
-One line a day. ✍️
+Your notifications can wait a moment.
 
-Not pages. Not a perfect notebook. One honest sentence.
+Gita 2.47 asks us to focus on our actions without clinging to their results. What outcome could you loosen your grip on today?
 
-It takes a minute, so you never skip it. It adds up: 365 lines is a year you can actually reread. And knowing you'll write a line makes you notice more.
+Find a daily verse and a Reflect prompt in Mihira’s Daily Alignment.
 
-Rotate three prompts:
-Notice something.
-Thank someone.
-Intend one thing.
+Explore Mihira. Link in bio.
 
-Each morning, Daily in Mihira opens with a verse from the Gita and a Reflect prompt, so your line has somewhere to start. Link in bio.
-
-#Journaling #OneLineADay #Reflection #Gratitude #DailyRitual #BhagavadGita #MorningRoutine #MihiraApp
+#MihiraApp #BhagavadGita #DailyReflection

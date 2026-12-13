@@ -1,18 +1,35 @@
 """Render Mihira Instagram slides (1080x1350) from HTML snippets with Playwright."""
 import base64, pathlib, sys, importlib
-from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).parent
+PROJECT = ROOT.resolve().parents[3]
 FONTS = ROOT / "fonts/node_modules/@fontsource"
-SCREENS = pathlib.Path("/mnt/user-data/uploads/mihira/screens")
-LOGO = (ROOT / "logo.svg").read_text()
+SCREENS = PROJECT / "screens"
+LOGO = (ROOT / "logo.svg" if (ROOT / "logo.svg").exists() else PROJECT / "web/app/logo.svg").read_text()
 LOGO_URI = "data:image/svg+xml;base64," + base64.b64encode(LOGO.encode()).decode()
 
 
 def ff(family, path, weight, style="normal", rng=None):
-    u = (FONTS / path).as_uri()
+    font = FONTS / path
+    fmt = "woff2"
+    if not font.exists():
+        installed = PROJECT / "mobile/node_modules/@expo-google-fonts"
+        names = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
+        suffix = f"{weight}{names[weight]}" + ("_Italic" if style == "italic" else "")
+        if family == "Cormorant":
+            font = installed / f"cormorant-garamond/{suffix}/CormorantGaramond_{suffix}.ttf"
+        elif family == "Charmonman":
+            font = installed / f"charmonman/{suffix}/Charmonman_{suffix}.ttf"
+        elif family == "Inter":
+            font = PROJECT / f"web/public/fonts/google-sans/GoogleSans_{suffix}.ttf"
+        elif family == "NotoDeva":
+            return f"@font-face{{font-family:NotoDeva;src:local('Devanagari Sangam MN');font-weight:{weight};}}"
+        fmt = "truetype"
+    if not font.exists():
+        raise FileNotFoundError(f"Required Mihira font missing: {font}")
+    u = font.resolve().as_uri()
     r = f"unicode-range:{rng};" if rng else ""
-    return f"@font-face{{font-family:'{family}';src:url('{u}') format('woff2');font-weight:{weight};font-style:{style};{r}}}"
+    return f"@font-face{{font-family:'{family}';src:url('{u}') format('{fmt}');font-weight:{weight};font-style:{style};{r}}}"
 
 
 LATIN = "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
@@ -25,6 +42,8 @@ for w in (400, 500, 600):
 faces.append(ff("Charmonman", "charmonman/files/charmonman-latin-700-normal.woff2", 700))
 for w in (400, 500):
     faces.append(ff("NotoDeva", f"noto-serif-devanagari/files/noto-serif-devanagari-devanagari-{w}-normal.woff2", w))
+for w in (400, 500, 600):
+    faces.append(ff("Inter", f"google-sans/files/google-sans-latin-{w}-normal.woff2", w))
 
 CSS = "\n".join(faces) + """
 *{box-sizing:border-box;margin:0;padding:0;font-variant-numeric:lining-nums}
@@ -168,6 +187,7 @@ def page(inner, idx, total, glow="glow-top", motif="", cta=None, counter=True, e
 
 
 def render(post, outdir):
+    from playwright.sync_api import sync_playwright
     outdir = pathlib.Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
     slides = post["slides"]
     with sync_playwright() as p:

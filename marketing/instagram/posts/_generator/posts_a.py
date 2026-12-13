@@ -418,3 +418,7 @@ POSTS["2026-12-13_what_brings_you"] = {"end_cta": "LINK IN BIO", "slides": [
    '<div class="body">Tell us in the comments. Then bring it to Guidance, where answers come from the sacred texts and end in one practice for today.</div>'
    '<div class="serif-i">Link in bio.</div>')},
 ]}
+
+# Single-post revision. Other calendar entries retain their original designs.
+from posts_refined import POSTS as REFINED_POSTS
+POSTS.update(REFINED_POSTS)

@@ -13,7 +13,7 @@ How to read, in about ten minutes:
 2. Read the meaning. One translation is enough.
 3. Write one line: "What does this ask of me today?"
 
-Swipe for all 18 weeks, chapter by chapter. Save it and tick them off.
+Follow the three reading blocks on slide 3, one chapter each week.
 
 Stuck on a verse? Ask Guidance in Mihira what it means for your life. It draws on the sacred texts, shows its sources, and ends with one practice for today. Link in bio.
 

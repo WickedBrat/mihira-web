@@ -196,6 +196,10 @@ Which one brought you here? Tell us below, then bring it to Guidance in Mihira, 
 #BhagavadGita #Purpose #Burnout #Mindfulness #SpiritualGrowth #VedicWisdom #KrishnaWisdom #MihiraApp
 """)
 
+from posts_refined import KEY as REFINED_KEY, CAPTION as REFINED_CAPTION
+C[REFINED_KEY]["cap"] = REFINED_CAPTION
+C[REFINED_KEY]["title"] = "Before you check your notifications."
+
 for k, v in C.items():
     d = pathlib.Path("out", k); assert d.exists(), k
     head = f"Type: {v['type']} · {v['pillar']}"
