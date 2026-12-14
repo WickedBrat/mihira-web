@@ -1,0 +1,626 @@
+[
+  {
+    "key": "2026-12-06_pradosh_tonight",
+    "title": "A pause at dusk.",
+    "count": 5,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_diya",
+      "temple"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-09_shukla_krishna_paksha",
+    "title": "One Moon. Two halves.",
+    "count": 5,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_moon",
+      "moon"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-10_reflect_one_line",
+    "title": "Before you check your notifications.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "notebook"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-11_panchang_quiz",
+    "title": "Five questions. No searching.",
+    "count": 5,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "moon",
+      "dawn"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-11_rahu_kaal_week",
+    "title": "Rahu Kaal moves.",
+    "count": 4,
+    "palette": "gold",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "dawn",
+      "horizon"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-12_dinacharya_morning",
+    "title": "A morning you can return to.",
+    "count": 5,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "sunrise"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-12_same_tithi_different_city",
+    "title": "Same tithi. Different date?",
+    "count": 5,
+    "palette": "umber",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_moon",
+      "moon_horizon"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-13_what_brings_you",
+    "title": "What brought you here?",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "forest",
+      "journal"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-14_what_is_kharmas",
+    "title": "Why does the wedding wait?",
+    "count": 5,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "temple",
+      "diya"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-14_plan_around_kharmas",
+    "title": "The ceremony can wait. The planning needn\u2019t.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "notebook",
+      "temple"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-15_family_whatsapp_6am",
+    "title": "The sun isn\u2019t up. The family group is.",
+    "count": 1,
+    "palette": "gold",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "desk",
+      "tea"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-15_guidance_career_burnout",
+    "title": "When work feels too heavy.",
+    "count": 5,
+    "palette": "umber",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "rain",
+      "notebook"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-16_sun_into_dhanu_rashis",
+    "title": "One reflection for your rashi.",
+    "count": 5,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "app_winter",
+      "dawn"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-16_gita_in_18_weeks",
+    "title": "One chapter a week.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "app_gita",
+      "clay_journal"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-17_gita_2_20",
+    "title": "Never born. Never dies.",
+    "count": 6,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "app_gita",
+      "candle"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-17_holiday_travel_muhurat",
+    "title": "Before you leave home.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "road",
+      "dawn"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-18_nakshatra_ardra",
+    "title": "Ardra. The storm and what follows.",
+    "count": 5,
+    "palette": "gold",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "rain_green",
+      "rain"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-18_daily_where_energy_goes",
+    "title": "Where did your energy go today?",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "forest"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-19_mokshada_ekadashi_story",
+    "title": "An observance of remembrance.",
+    "count": 5,
+    "palette": "umber",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "app_vishnu",
+      "clay_diya"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-19_guidance_ask_the_gita",
+    "title": "Bring the question you actually have.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "app_gita"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-20_gita_jayanti",
+    "title": "A conversation that still speaks.",
+    "count": 6,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "app_gita",
+      "clay_diya"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-20_daily_verse",
+    "title": "One verse is enough to begin.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "tea",
+      "journal"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-21_tratak_how_to",
+    "title": "A still flame. A steady gaze.",
+    "count": 5,
+    "palette": "gold",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_diya",
+      "flame"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-21_guidance_restless_mind",
+    "title": "Your mind wandered again.",
+    "count": 5,
+    "palette": "umber",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "rain",
+      "forest"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-22_kharmas_new_car_waits",
+    "title": "\u201cThe offer ends in December.\u201d \u201cWe\u2019ll talk after Sankranti.\u201d",
+    "count": 1,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "road",
+      "notebook"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-22_weekday_lords",
+    "title": "The planet is in the name.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "dawn",
+      "horizon"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-23_dattatreya_24_gurus",
+    "title": "A teacher doesn\u2019t always know they\u2019re teaching.",
+    "count": 5,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "forest",
+      "roots"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-23_muhurat_griha_pravesh",
+    "title": "A new home. A considered beginning.",
+    "count": 5,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "temple",
+      "notebook"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-24_gita_6_35",
+    "title": "A restless mind isn\u2019t a new problem.",
+    "count": 5,
+    "palette": "gold",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "app_gita",
+      "forest"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-24_holiday_calm_daily",
+    "title": "The house is full. Take a moment.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "app_winter",
+      "tea"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-25_myth_vs_fact_kharmas",
+    "title": "Does everything stop in Kharmas?",
+    "count": 6,
+    "palette": "umber",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_diya",
+      "temple"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-25_guidance_disconnected_roots",
+    "title": "Far from home. Still connected.",
+    "count": 5,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "roots",
+      "temple"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-26_chaughadiya",
+    "title": "A day in eight parts.",
+    "count": 5,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_moon",
+      "dawn"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-26_panchang_reading_habit",
+    "title": "Five words. A different view of the day.",
+    "count": 5,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_moon",
+      "notebook"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-27_navagraha",
+    "title": "Nine grahas. More than planets.",
+    "count": 4,
+    "palette": "gold",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "moon",
+      "horizon"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-27_year_review_guidance",
+    "title": "Before you close the year.",
+    "count": 4,
+    "palette": "umber",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "app_newyear",
+      "journal"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-28_sankalpa_2027",
+    "title": "What do you want to live by?",
+    "count": 4,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "dawn"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2026-12-28_sankalpa_to_daily",
+    "title": "Give your intention a place in the day.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "journal",
+      "forest"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-29_nri_festival_googling",
+    "title": "You searched three sites. Then called Mum.",
+    "count": 1,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "desk",
+      "temple"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-29_city_time_sacred_timing",
+    "title": "A Delhi time isn\u2019t a London time.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "moon_horizon",
+      "road"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2026-12-30_sandhya_three_junctions",
+    "title": "The day has three turning points.",
+    "count": 4,
+    "palette": "gold",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_diya",
+      "dawn"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2026-12-30_daily_new_year_habit",
+    "title": "Start with one morning.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "horizon"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-31_kabir_doha",
+    "title": "What keeps getting postponed?",
+    "count": 5,
+    "palette": "umber",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "candle"
+    ],
+    "cover_composition": "light"
+  },
+  {
+    "key": "2026-12-31_mihira_in_one_minute",
+    "title": "A place to begin each day.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "temple",
+      "dawn"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2027-01-01_this_or_that_practice",
+    "title": "What practice fits your life?",
+    "count": 4,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "forest",
+      "journal"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2027-01-01_first_morning_2027",
+    "title": "The first morning needs no grand promise.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "app_winter",
+      "tea"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2027-01-02_saphala_ekadashi",
+    "title": "The first Ekadashi of the year.",
+    "count": 4,
+    "palette": "gold",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "app_vishnu",
+      "clay_diya"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2027-01-02_guidance_new_year",
+    "title": "One question for the new year.",
+    "count": 5,
+    "palette": "umber",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_journal",
+      "horizon"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2027-01-03_vimshottari_dasha",
+    "title": "What is a dasha?",
+    "count": 5,
+    "palette": "black",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "clay_moon",
+      "horizon"
+    ],
+    "cover_composition": "full"
+  },
+  {
+    "key": "2027-01-03_ekadashi_week_plan",
+    "title": "Make room before the week fills.",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "clay_diya",
+      "notebook"
+    ],
+    "cover_composition": "bottom"
+  },
+  {
+    "key": "2027-01-04_uttarayana_explained",
+    "title": "Why does Uttarayana have two dates?",
+    "count": 5,
+    "palette": "indigo",
+    "category": "LEARN \u00b7 MIHIRA",
+    "photography": [
+      "app_winter",
+      "horizon"
+    ],
+    "cover_composition": "split"
+  },
+  {
+    "key": "2027-01-04_muhurat_after_kharmas",
+    "title": "Planning a big beginning?",
+    "count": 4,
+    "palette": "black",
+    "category": "APP \u00b7 MIHIRA",
+    "photography": [
+      "temple",
+      "notebook"
+    ],
+    "cover_composition": "full"
+  }
+]

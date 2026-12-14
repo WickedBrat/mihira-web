@@ -139,6 +139,16 @@ export const analytics = {
   notificationOpened: (props: { notification_type: string | null; route: string }) =>
     posthog.capture('notification_opened', props),
 
+  // App updates (store version prompt, lib/appUpdate.ts)
+  updatePromptShown: (props: { kind: 'optional' | 'required'; installed_version: string | null; latest_version: string | null }) =>
+    posthog.capture('update_prompt_shown', props),
+
+  updateTapped: (props: { kind: string; where: 'banner' | 'required'; latest_version: string | null }) =>
+    posthog.capture('update_tapped', props),
+
+  updatePromptDismissed: (props: { latest_version: string }) =>
+    posthog.capture('update_prompt_dismissed', props),
+
   // Revenue. The RevenueCat paywall is the checkout; these bracket it so paywall-to-purchase
   // conversion can be read per entry point.
   checkoutOpened: (props: { source: CheckoutSource }) =>
