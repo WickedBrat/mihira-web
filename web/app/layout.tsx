@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Mukta, Tiro_Devanagari_Sanskrit } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/next';
+import { UtmCapture } from '@/components/app-store-link';
 import './globals.css';
 
 const GA_MEASUREMENT_ID = 'G-BDDT7G1Z9C';
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <Analytics />
+        <UtmCapture />
         <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
       </body>
     </html>

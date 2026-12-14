@@ -6,6 +6,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "jest",
     "validate:blog": "node scripts/validate-blog.mjs"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "@types/react-dom": "~19.1.10",
     "@types/three": "^0.184.0",
     "@types/tz-lookup": "^6.1.2",
+    "jest": "^30.5.2",
     "typescript": "5.9.3"
   }
 }

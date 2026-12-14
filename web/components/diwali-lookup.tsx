@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from 'react';
 import { track } from '@vercel/analytics';
+import { AppStoreLink } from '@/components/app-store-link';
 
 interface Result {
   label: string | null;
@@ -35,7 +36,7 @@ function waLink(r: Result) {
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
-export function DiwaliLookup({ appStoreUrl, initialQuery }: { appStoreUrl: string; initialQuery?: string }) {
+export function DiwaliLookup({ placement, initialQuery }: { placement: string; initialQuery?: string }) {
   const [query, setQuery] = useState(initialQuery ?? '');
   const [result, setResult] = useState<Result | null>(null);
   const [loading, setLoading] = useState(false);
@@ -148,9 +149,9 @@ export function DiwaliLookup({ appStoreUrl, initialQuery }: { appStoreUrl: strin
           </div>
           <p className="border-t border-[#E8A33D]/10 pt-4 text-sm leading-[1.6] text-[#F2EAD9]/60">
             Planning a griha pravesh, a naming ceremony or a big purchase too?{' '}
-            <a href={appStoreUrl} onClick={() => track('diwali_app_cta')} className="font-semibold text-[#E8A33D] underline underline-offset-4">
+            <AppStoreLink placement={placement} onClick={() => track('diwali_app_cta')} className="font-semibold text-[#E8A33D] underline underline-offset-4">
               Mihira finds the window for any date, computed for where you live.
-            </a>
+            </AppStoreLink>
           </p>
         </div>
       ) : null}

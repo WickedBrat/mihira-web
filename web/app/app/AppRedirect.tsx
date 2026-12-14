@@ -1,20 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { trackAppStoreClick } from '@/components/app-store-link';
+import { APP_STORE_BASE_URL, getAppStoreUrl } from '@/lib/app-store-link';
 
 const APP_SCHEME = 'mihira://';
 const WEB_FALLBACK_URL = 'https://www.getmihira.com/#waitlist';
 const FALLBACK_DELAY_MS = 1400;
+const PLACEMENT = 'app-redirect';
 
 function getFallbackUrl() {
   const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
   const isIOS = /iPad|iPhone|iPod/.test(ua);
   const isAndroid = /Android/.test(ua);
 
-  const appStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
   const googlePlayUrl = process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL;
 
-  if (isIOS && appStoreUrl) return appStoreUrl;
+  if (isIOS) return getAppStoreUrl(PLACEMENT);
   if (isAndroid && googlePlayUrl) return googlePlayUrl;
   return WEB_FALLBACK_URL;
 }
@@ -63,6 +65,9 @@ export function AppRedirect() {
       </div>
       <a
         href={fallbackUrl}
+        onClick={() => {
+          if (fallbackUrl.startsWith(APP_STORE_BASE_URL)) trackAppStoreClick(PLACEMENT);
+        }}
         className="rounded-full bg-[#E8A33D] px-6 py-3 font-sans text-sm font-bold text-[#1A130A] transition hover:bg-[#F0B454]"
       >
         Continue to Mihira

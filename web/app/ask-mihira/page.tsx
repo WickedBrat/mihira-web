@@ -3,9 +3,6 @@ import { BlogContent } from '@/components/blog-layout';
 import { FeaturePage } from '@/components/feature-page';
 import type { BlogContentBlock } from '@/lib/blog-posts';
 
-const configuredAppStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
-const hasAppStoreUrl = Boolean(configuredAppStoreUrl);
-const appStoreUrl = configuredAppStoreUrl || '#waitlist';
 
 export const metadata: Metadata = {
   title: 'Ask Mihira — Scripture-Grounded Guidance for Real Questions',
@@ -66,8 +63,7 @@ export default function AskMihiraPage() {
         },
         { href: '/blog/grief-ritual-distance', label: 'Grief, Ritual, and Distance: Vedic Guidance for Life Far From Home' },
       ]}
-      hasAppStoreUrl={hasAppStoreUrl}
-      appStoreUrl={appStoreUrl}
+      placement="ask-mihira-hero"
     >
       <BlogContent blocks={content} />
     </FeaturePage>

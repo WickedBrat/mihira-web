@@ -3,9 +3,6 @@ import { BlogContent } from '@/components/blog-layout';
 import { FeaturePage } from '@/components/feature-page';
 import type { BlogContentBlock } from '@/lib/blog-posts';
 
-const configuredAppStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
-const hasAppStoreUrl = Boolean(configuredAppStoreUrl);
-const appStoreUrl = configuredAppStoreUrl || '#waitlist';
 
 export const metadata: Metadata = {
   title: 'Gurukul — Short Guided Courses on the Gita, Applied to Your Week',
@@ -61,8 +58,7 @@ export default function GurukulPage() {
         { href: '/blog/dharma-vs-ambition', label: 'Duty or Ambition? What the Gita Actually Says About the Tension' },
         { href: '/ask-mihira', label: 'Ask Mihira about a passage' },
       ]}
-      hasAppStoreUrl={hasAppStoreUrl}
-      appStoreUrl={appStoreUrl}
+      placement="gurukul-hero"
     >
       <BlogContent blocks={content} />
     </FeaturePage>

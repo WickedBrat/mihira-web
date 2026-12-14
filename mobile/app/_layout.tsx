@@ -52,6 +52,7 @@ import { onVowRecorded } from '@/lib/vow';
 import { OnboardingAudioControl } from '@/features/onboarding/OnboardingAudioControl';
 import { OfflineBanner } from '@/components/ui/OfflineBanner';
 import { ConnectivityProvider } from '@/lib/connectivity';
+import { AppUpdateProvider, UpdateRequiredOverlay } from '@/components/ui/AppUpdate';
 import '../global.css';
 
 SplashScreen.preventAutoHideAsync();
@@ -387,16 +388,19 @@ export default function RootLayout() {
             >
               <ToastProvider>
                 <ConnectivityProvider>
-                  <AnalyticsIdentity />
-                  <ScreenTracker />
-                  <GuardedNavigation />
-                  <NotificationBootstrapper />
-                  <HistorySyncBootstrapper />
-                  <GurukulProgressSync />
-                  {Platform.OS !== 'web' && <NotificationResponseRouter />}
-                  <ThemedStack />
-                  <OnboardingAudioControl />
-                  <OfflineBanner />
+                  <AppUpdateProvider>
+                    <AnalyticsIdentity />
+                    <ScreenTracker />
+                    <GuardedNavigation />
+                    <NotificationBootstrapper />
+                    <HistorySyncBootstrapper />
+                    <GurukulProgressSync />
+                    {Platform.OS !== 'web' && <NotificationResponseRouter />}
+                    <ThemedStack />
+                    <OnboardingAudioControl />
+                    <OfflineBanner />
+                    <UpdateRequiredOverlay />
+                  </AppUpdateProvider>
                 </ConnectivityProvider>
               </ToastProvider>
             </PostHogProvider>

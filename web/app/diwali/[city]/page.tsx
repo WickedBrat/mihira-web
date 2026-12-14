@@ -7,7 +7,6 @@ import { DiwaliLookup } from '@/components/diwali-lookup';
 import { DiwaliTable } from '@/components/diwali-table';
 import { DIWALI_CITIES, DIWALI_DATE_LABEL, cityLabel, getCity, googleCalendarLink, lakshmiPujaFor } from '@/lib/diwali';
 
-const appStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL || 'https://apps.apple.com/us/app/mihira/id6785519525';
 
 export function generateStaticParams() {
   return DIWALI_CITIES.map((c) => ({ city: c.slug }));
@@ -65,7 +64,7 @@ export default async function DiwaliCityPage({ params }: { params: Promise<{ cit
             </>
           ) : null}
           <h2 className="pt-4 [font-family:var(--font-display)] text-[clamp(1.6rem,3.2vw,2rem)] font-medium text-[#F7F1E3]">Somewhere else?</h2>
-          <DiwaliLookup appStoreUrl={appStoreUrl} />
+          <DiwaliLookup placement={`diwali-${c.slug}`} />
           <p className="text-[15px] text-[#F2EAD9]/65">
             <Link href="/diwali" className="font-semibold text-[#E8A33D] underline underline-offset-4">See every US city</Link>
             {' · '}

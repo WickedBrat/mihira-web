@@ -26,6 +26,7 @@ import { recordVowPart } from '@/lib/vow';
 import { analytics } from '@/lib/analytics';
 import { useVow } from '@/features/vow/useVow';
 import { StreaksPanel } from '@/features/streaks/StreaksPanel';
+import { UpdateBanner } from '@/components/ui/AppUpdate';
 
 /** How long the pull-to-refresh spinner shows at least, so a quick check is still seen. */
 const MIN_REFRESH_MS = 900;
@@ -101,6 +102,8 @@ export default function HomeScreen() {
           subtitle="A grounded reading for the day ahead."
           style={{ paddingBottom: 40, paddingHorizontal: layout.screenPaddingX }}
         />
+
+        <UpdateBanner style={{ alignSelf: 'stretch', maxWidth: 480, marginHorizontal: layout.screenPaddingX, marginBottom: 24 }} />
 
         {/* Glow Hero Quote Card */}
         <GlowCard style={{ alignSelf: 'stretch', maxWidth: 480, marginHorizontal: layout.screenPaddingX }}>

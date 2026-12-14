@@ -7,6 +7,7 @@ import { contactSupport, SUPPORT_EMAIL } from '@/lib/support';
 import { analytics, type CheckoutSource } from '@/lib/analytics';
 import { fetchUsage } from '@/lib/usageClient';
 import { useIsOffline } from '@/lib/connectivity';
+import { createPurchaseEventCallbacks } from '@/lib/purchaseEvents';
 import {
   getRevenueCatUiUnavailableMessage,
   getPaywallResult,
@@ -29,6 +30,7 @@ type RevenueCatPurchases = {
   logIn?: (appUserID: string) => Promise<unknown> | unknown;
   logOut?: () => Promise<unknown> | unknown;
   getCustomerInfo: () => Promise<unknown>;
+  enableAdServicesAttributionTokenCollection?: () => Promise<void> | void;
 };
 
 interface UseSubscriptionReturn {
@@ -70,6 +72,7 @@ async function ensureRevenueCatConfigured(
       .then(() => {
         revenueCatConfigured = true;
         revenueCatConfiguredUserId = appUserID;
+        enableAppleAdsAttribution(purchases);
       })
       .finally(() => {
         revenueCatConfigurePromise = null;
@@ -106,6 +109,22 @@ async function ensureRevenueCatConfigured(
         revenueCatIdentityPromise = null;
       });
     await revenueCatIdentityPromise;
+  }
+}
+
+/**
+ * iOS 14.3+: send the AdServices attribution token to RevenueCat so subscriptions can be
+ * tied to Apple Ads campaigns. Needs "Apple Ads" (Apple Search Ads) enabled in the
+ * RevenueCat dashboard. Must run after configure; never blocks or breaks billing.
+ */
+function enableAppleAdsAttribution(purchases: RevenueCatPurchases) {
+  if (Platform.OS !== 'ios' || typeof purchases.enableAdServicesAttributionTokenCollection !== 'function') return;
+  try {
+    void Promise.resolve(purchases.enableAdServicesAttributionTokenCollection()).catch((error) => {
+      console.warn('[useSubscription] Apple Ads attribution unavailable', error);
+    });
+  } catch (error) {
+    console.warn('[useSubscription] Apple Ads attribution unavailable', error);
   }
 }
 
@@ -439,6 +458,7 @@ export function useSubscription(): UseSubscriptionReturn {
       analytics.checkoutOpened({ source });
       const response = await modules.ui.presentPaywallIfNeeded({
         requiredEntitlementIdentifier: entitlementId,
+        callbacks: createPurchaseEventCallbacks(source, entitlementId),
       });
 
       const result = getPaywallResult(response);

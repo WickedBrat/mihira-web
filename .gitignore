@@ -54,3 +54,7 @@ web/.env.local
 
 # Ask Aksha eval bench output
 core/bench/out/
+
+# Nous product notes (symlink)
+/notes
+/.claude/settings.local.json

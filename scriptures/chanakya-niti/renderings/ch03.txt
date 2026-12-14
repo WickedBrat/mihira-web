@@ -1,0 +1,125 @@
+@ 3.1
+कस्य दोषः कुले नास्ति व्याधिना को न पीडितः।
+व्यसनं केन न सम्प्राप्तं कस्य सौख्यं निरन्तरम्॥
+EN: Which family has no flaw? Who has never been troubled by illness? Who has never met misfortune? Whose happiness lasts without a break?
+HI: किसके कुल में दोष नहीं है? रोग ने किसे नहीं सताया? संकट किस पर नहीं आया? किसका सुख सदा बना रहता है?
+
+@ 3.2
+आचारः कुलमाख्याति देशमाख्याति भाषणम्।
+सम्भ्रमः स्नेहमाख्याति वपुराख्याति भोजनम्॥
+EN: Conduct reveals a person's family, speech reveals his country, the warmth of a welcome reveals affection, and the body reveals what he eats.
+HI: आचरण से कुल का, बोली से देश का, आदर-सत्कार से प्रेम का और शरीर से भोजन का पता चलता है।
+
+@ 3.3
+सुकुले योजयेत्कन्यां पुत्रं विद्यासु योजयेत्।
+व्यसने योजयेच्छत्रुं मित्रं धर्मे नियोजयेत्॥
+EN: Give your daughter in marriage to a good family, set your son to learning, keep your enemy entangled in trouble, and lead your friend toward dharma.
+HI: कन्या का विवाह अच्छे कुल में करें, पुत्र को विद्या में लगाएँ, शत्रु को संकट में उलझाएँ और मित्र को धर्म के काम में लगाएँ।
+
+@ 3.4
+दुर्जनस्य च सर्पस्य वरं सर्पो न दुर्जनः।
+सर्पो दंशति कालेन दुर्जनस्तु पदे पदे॥
+EN: Between a wicked man and a snake, the snake is better. A snake bites only when its time comes; a wicked man strikes at every step.
+HI: दुष्ट व्यक्ति और साँप में साँप ही अच्छा है। साँप समय आने पर ही डसता है, पर दुष्ट कदम-कदम पर चोट करता है।
+
+@ 3.5
+एतदर्थं कुलीनानां नृपाः कुर्वन्ति संग्रहम्।
+आदिमध्यावसानेषु न त्यजन्ति च ते नृपम्॥
+EN: Kings gather men of good family around them for this reason: such men do not abandon the king at the beginning, in the middle, or at the end.
+HI: राजा अच्छे कुल के लोगों को इसीलिए अपने पास रखते हैं कि वे आरंभ, मध्य और अंत, किसी भी दशा में राजा को नहीं छोड़ते।
+
+@ 3.6
+प्रलये भिन्नमर्यादा भवन्ति किल सागराः।
+सागरा भेदमिच्छन्ति प्रलयेऽपि न साधवः॥
+EN: At the dissolution of the world even the oceans break their bounds. Good people do not cross their limits even then.
+HI: प्रलय के समय समुद्र भी अपनी मर्यादा तोड़ देते हैं, पर सज्जन प्रलय में भी अपनी मर्यादा नहीं छोड़ते।
+
+@ 3.7
+मूर्खस्तु परिहर्तव्यः प्रत्यक्षो द्विपदः पशुः।
+भिनत्ति वाक्यशल्येन अदृष्टः कण्टको यथा॥
+EN: Stay away from a fool; he is plainly a two-legged animal. His words pierce like a thorn you did not see.
+HI: मूर्ख से दूर रहना चाहिए; वह साफ़ तौर पर दो पैरों वाला पशु है। वह अपनी बातों से ऐसे चुभता है जैसे न दिखने वाला काँटा।
+
+@ 3.8
+रूपयौवनसम्पन्नाः विशालकुलसम्भवाः।
+विद्याहीना न शोभन्ते निर्गन्धा इव किंशुकाः॥
+EN: People with beauty, youth and a great family still do not shine without learning, like kimshuka flowers that have no fragrance.
+HI: रूप और यौवन वाले, बड़े कुल में जन्मे लोग भी विद्या के बिना नहीं शोभते, जैसे बिना सुगंध के पलाश के फूल।
+
+@ 3.9
+कोकिलानां स्वरो रूपं स्त्रीणां रूपं पतिव्रतम्।
+विद्या रूपं कुरूपाणां क्षमा रूपं तपस्विनाम्॥
+EN: The cuckoo's beauty is its voice, a woman's beauty is her faithfulness, a plain person's beauty is learning, and an ascetic's beauty is forgiveness.
+HI: कोयल का रूप उसका स्वर है, स्त्री का रूप उसकी पति-निष्ठा है, कुरूप का रूप उसकी विद्या है और तपस्वी का रूप क्षमा है।
+
+@ 3.10
+त्यजेदेकं कुलस्यार्थे ग्रामस्यार्थे कुलं त्यजेत्।
+ग्रामं जनपदस्यार्थे आत्मार्थे पृथिवीं त्यजेत्॥
+EN: Give up one person for the sake of the family, a family for the village, a village for the country, and the whole earth for the sake of the self.
+HI: कुल के लिए एक व्यक्ति को, गाँव के लिए कुल को, देश के लिए गाँव को और अपनी आत्मा के लिए सारी पृथ्वी को छोड़ देना चाहिए।
+
+@ 3.11
+उद्योगे नास्ति दारिद्र्यं जपतो नास्ति पातकम्।
+मौने च कलहो नास्ति नास्ति जागरिते भयम्॥
+EN: There is no poverty for the hardworking, no sin for one who keeps up his prayer, no quarrel for the silent, and no fear for the watchful.
+HI: मेहनत करने वाले को गरीबी नहीं होती, जप करने वाले को पाप नहीं लगता, चुप रहने वाले का झगड़ा नहीं होता और जागते रहने वाले को डर नहीं होता।
+
+@ 3.12
+अतिरूपेण वै सीता अतिगर्वेण रावणः।
+अतिदानात् बलिर्बद्धो अति सर्वत्र वर्जयेत्॥
+EN: Sita was carried off because of her great beauty, Ravana fell through great pride, and Bali was bound through giving too much. Avoid excess in everything.
+HI: बहुत रूप के कारण सीता का हरण हुआ, बहुत घमंड के कारण रावण मारा गया और बहुत दान के कारण बलि बाँधे गए। इसलिए हर बात में अति से बचना चाहिए।
+
+@ 3.13
+को हि भारः समर्थानां किं दूरं व्यवसायिनाम्।
+को विदेशः सविद्यानां कः परः प्रियवादिनाम्॥
+EN: What load is too heavy for the capable? What place is too far for the enterprising? What land is foreign to the learned? Who is a stranger to one who speaks kindly?
+HI: समर्थ के लिए कौन-सा बोझ भारी है? उद्यमी के लिए कौन-सी जगह दूर है? विद्वान के लिए कौन-सा देश पराया है? मीठा बोलने वाले के लिए कौन पराया है?
+
+@ 3.14
+एकेनापि सुवृक्षेण पुष्पितेन सुगन्धिना।
+वासितं तद्वनं सर्वं सुपुत्रेण कुलं तथा॥
+EN: One good tree in fragrant bloom scents the whole forest. In the same way one good son brings honour to the whole family.
+HI: फूलों से लदा एक ही सुगंधित पेड़ पूरे वन को महका देता है। वैसे ही एक अच्छा पुत्र पूरे कुल का नाम ऊँचा करता है।
+
+@ 3.15
+एकेन शुष्कवृक्षेण दह्यमानेन वह्निना।
+दह्यते तद्वनं सर्वं कुपुत्रेण कुलं तथा॥
+EN: One dry tree that catches fire burns down the whole forest. In the same way one bad son destroys the whole family.
+HI: आग लगा एक ही सूखा पेड़ पूरे वन को जला देता है। वैसे ही एक बुरा पुत्र पूरे कुल को नष्ट कर देता है।
+
+@ 3.16
+एकेनापि सुपुत्रेण विद्यायुक्तेन साधुना।
+आह्लादितं कुलं सर्वं यथा चन्द्रेण शर्वरी॥
+EN: One good son, learned and upright, gladdens the whole family, as the moon lights up the night.
+HI: विद्वान और सज्जन एक ही पुत्र पूरे कुल को वैसे ही आनंदित कर देता है जैसे चंद्रमा रात को।
+
+@ 3.17
+किं जातैर्बहुभिः पुत्रैः शोकसन्तापकारकैः।
+वरमेकः कुलालम्बी यत्र विश्राम्यते कुलम्॥
+EN: What use are many sons who bring only grief and distress? Better one son who supports the family and in whom the family finds rest.
+HI: शोक और संताप देने वाले बहुत-से पुत्रों से क्या लाभ? कुल को सहारा देने वाला एक ही पुत्र अच्छा है, जिसमें पूरा कुल विश्राम पाता है।
+
+@ 3.18
+लालयेत् पञ्च वर्षाणि दश वर्षाणि ताडयेत्।
+प्राप्ते तु षोडशे वर्षे पुत्रं मित्रवदाचरेत्॥
+EN: Indulge a son for his first five years, discipline him for the next ten, and from his sixteenth year treat him as a friend.
+HI: पुत्र को पाँच वर्ष तक लाड़ करें, अगले दस वर्ष अनुशासन में रखें, और सोलहवाँ वर्ष लगते ही उससे मित्र जैसा व्यवहार करें।
+
+@ 3.19
+उपसर्गेऽन्यचक्रे च दुर्भिक्षे च भयावहे।
+असाधुजनसम्पर्के यः पलायति स जीवति॥
+EN: In a calamity, in an enemy invasion, in a terrible famine, and in the company of wicked people, the one who gets away survives.
+HI: आपदा आने पर, शत्रु के हमले में, भयंकर अकाल में और दुष्टों की संगति में जो वहाँ से हट जाता है, वही जीवित रहता है।
+
+@ 3.20
+धर्मार्थकाममोक्षाणां यस्यैकोऽपि न विद्यते।
+जन्मजन्मनि मर्त्येषु मरणं तस्य केवलम्॥
+EN: A person who has attained none of the four, dharma, wealth, desire or liberation, is born among mortals again and again only to die.
+HI: जिसने धर्म, अर्थ, काम और मोक्ष में से एक भी नहीं पाया, उसका मनुष्यों में बार-बार जन्म केवल मरने के लिए होता है।
+
+@ 3.21
+मूर्खा यत्र न पूज्यन्ते धान्यं यत्र सुसञ्चितम्।
+दम्पत्योः कलहो नास्ति तत्र श्रीः स्वयमागता॥
+EN: Where fools are not honoured, where grain is well stored, and where husband and wife do not quarrel, Lakshmi comes of her own accord.
+HI: जहाँ मूर्खों की पूजा नहीं होती, जहाँ अनाज अच्छी तरह जमा रहता है और जहाँ पति-पत्नी में झगड़ा नहीं होता, वहाँ लक्ष्मी अपने आप आ जाती है।

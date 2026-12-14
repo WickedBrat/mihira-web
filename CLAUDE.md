@@ -91,3 +91,23 @@ Fall back to Grep/Glob/Read **only** when the graph doesn't cover what you need.
 2. Use `detect_changes` for code review.
 3. Use `get_affected_flows` to understand impact.
 4. Use `query_graph` pattern="tests_for" to check coverage.
+
+<!-- BEGIN:nous-notes -->
+## Product context (Nous)
+
+Product thinking for this code lives in Nous and is linked here as `notes/` (→ `/Users/Apple/Desktop/Nous/projects/mihira/`, git-ignored). Read it before product, copy, design or scope work, and whenever a request says "as per the marketing / research / PRD / plan / decisions".
+
+| Need | Read |
+|---|---|
+| Current state, positioning, pricing, roadmap | `notes/overview.md` |
+| What's in flight, backlog, ideas | `notes/current-sprint.md` |
+| Past calls and why | `notes/decisions.md` |
+| Risks, tech debt | `notes/risks.md` |
+| Marketing, copy, launch plans, outreach | `notes/outreach/` |
+| Customers, competitors, feedback, experiments | `notes/research/` |
+| Architecture, PRD, tech docs | `notes/build/` |
+
+- Open these by path (`notes/...`); some search tools don't follow the link. If `notes/` is missing, use `/Users/Apple/Desktop/Nous/projects/mihira/` directly.
+- Write back to Nous, not this repo: decisions → `notes/decisions.md`; shipped or new work → `notes/current-sprint.md`; anything Siddhant must do → an unchecked `**Siddhant:**` item in `notes/current-sprint.md`. Follow `notes/CLAUDE.md` and update each file's `timestamp`.
+- Never put code in `notes/`, and never keep product thinking (plans, copy decks, research) in this repo.
+<!-- END:nous-notes -->

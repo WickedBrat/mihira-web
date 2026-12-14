@@ -3,9 +3,6 @@ import { BlogContent } from '@/components/blog-layout';
 import { FeaturePage } from '@/components/feature-page';
 import type { BlogContentBlock } from '@/lib/blog-posts';
 
-const configuredAppStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
-const hasAppStoreUrl = Boolean(configuredAppStoreUrl);
-const appStoreUrl = configuredAppStoreUrl || '#waitlist';
 
 export const metadata: Metadata = {
   title: 'Daily Alignment — Three Actions a Day From Your Vedic Chart',
@@ -69,8 +66,7 @@ export default function DailyAlignmentPage() {
         { href: '/blog/dharma-vs-ambition', label: 'Duty or Ambition? What the Gita Actually Says About the Tension' },
         { href: '/blog/grief-ritual-distance', label: 'Grief, Ritual, and Distance: Vedic Guidance for Life Far From Home' },
       ]}
-      hasAppStoreUrl={hasAppStoreUrl}
-      appStoreUrl={appStoreUrl}
+      placement="daily-alignment-hero"
     >
       <BlogContent blocks={content} />
     </FeaturePage>

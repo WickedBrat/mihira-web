@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { SiteNav } from '@/components/site-nav';
 import { SiteFooter } from '@/components/site-footer';
 import { WaitlistInlineForm } from '@/components/waitlist-inline-form';
+import { AppStoreLink } from '@/components/app-store-link';
 
 export function FeaturePage({
   kicker,
@@ -10,16 +11,15 @@ export function FeaturePage({
   intro,
   children,
   relatedPosts,
-  hasAppStoreUrl,
-  appStoreUrl,
+  placement,
 }: {
   kicker: string;
   h1: string;
   intro: string;
   children: ReactNode;
   relatedPosts: { href: string; label: string }[];
-  hasAppStoreUrl: boolean;
-  appStoreUrl: string;
+  /** App Store campaign placement, e.g. 'muhurat-finder-hero'. */
+  placement: string;
 }) {
   return (
     <main className="min-h-screen bg-[#0F0C08] text-[#F2EAD9]">
@@ -35,12 +35,12 @@ export function FeaturePage({
           </h1>
           <p className="max-w-[560px] text-lg leading-[1.65] text-[#F2EAD9]/70">{intro}</p>
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
-            <a
+            <AppStoreLink
               className="inline-flex items-center rounded-md bg-[#E8A33D] px-6 py-3.5 text-[16px] font-semibold text-[#1A130A] transition-colors hover:bg-[#F0B454]"
-              href={hasAppStoreUrl ? appStoreUrl : '#waitlist'}
+              placement={placement}
             >
-              {hasAppStoreUrl ? 'Download for iPhone' : 'Join the waitlist'}
-            </a>
+              Download for iPhone
+            </AppStoreLink>
             <Link className="text-[15px] text-[#F2EAD9]/60 underline underline-offset-4 hover:text-[#F2EAD9]" href="/#waitlist">
               On Android? Join the waitlist
             </Link>
