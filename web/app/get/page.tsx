@@ -3,12 +3,15 @@ import Image from 'next/image';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { WaitlistInlineForm } from '@/components/waitlist-inline-form';
+import { AppStoreLink } from '@/components/app-store-link';
+import { getAppStoreUrl } from '@/lib/app-store-link';
 
 // Link-in-bio target (Instagram etc.). iPhone/iPad visitors go straight to the
 // App Store; Android and desktop visitors get a small page, because there is no
 // Play Store listing yet.
-const APP_STORE_URL =
-  process.env.NEXT_PUBLIC_APP_STORE_URL || 'https://apps.apple.com/us/app/mihira/id6785519525';
+//
+// UTM parameters become the App Store campaign token, so
+// /get?utm_source=ig&utm_campaign=bio lands on the store with ct=ig-bio.
 const GOOGLE_PLAY_URL = process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL;
 
 export const dynamic = 'force-dynamic';
@@ -24,12 +27,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function GetAppPage() {
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+function first(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function GetAppPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const utm = { source: first(params.utm_source), campaign: first(params.utm_campaign) };
   const ua = (await headers()).get('user-agent') ?? '';
   const isIOS = /iPhone|iPad|iPod/i.test(ua);
   const isAndroid = /Android/i.test(ua);
 
-  if (isIOS) redirect(APP_STORE_URL);
+  if (isIOS) redirect(getAppStoreUrl('get', { utm }));
   if (isAndroid && GOOGLE_PLAY_URL) redirect(GOOGLE_PLAY_URL);
 
   return (
@@ -49,18 +60,18 @@ export default async function GetAppPage() {
           <div className="mt-6">
             <WaitlistInlineForm source="instagram-get" align="center" />
           </div>
-          <a
-            href={APP_STORE_URL}
+          <AppStoreLink
+            placement="get-android"
             className="mt-8 inline-block text-[14px] text-[#F2EAD9]/50 underline underline-offset-4"
           >
             Have an iPhone too? Open the App Store
-          </a>
+          </AppStoreLink>
         </section>
       ) : (
         <section className="mt-10 flex flex-col items-center gap-8">
-          <a href={APP_STORE_URL} aria-label="Download Mihira on the App Store">
+          <AppStoreLink placement="get" aria-label="Download Mihira on the App Store">
             <Image src="/store-badges/app-store.svg" alt="Download on the App Store" width={180} height={60} />
-          </a>
+          </AppStoreLink>
           <div className="w-full max-w-[360px] border-t border-[#F2EAD9]/[0.08] pt-8">
             <p className="text-[14px] leading-[1.6] text-[#F2EAD9]/60">
               On Android? Join the waitlist and we&apos;ll email you at launch.

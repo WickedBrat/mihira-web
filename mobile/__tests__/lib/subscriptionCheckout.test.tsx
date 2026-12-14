@@ -6,6 +6,10 @@ const mockPresentPaywall = jest.fn();
 const mockCheckoutClosed = jest.fn();
 const mockCheckoutFailed = jest.fn();
 const mockContactSupport = jest.fn();
+const mockPurchaseStarted = jest.fn();
+const mockPurchaseCompleted = jest.fn();
+const mockPurchaseFailed = jest.fn();
+const mockEnableAdServices = jest.fn(() => Promise.resolve());
 
 jest.mock('@/lib/auth', () => ({ useAuth: jest.fn() }));
 jest.mock('@/components/ui/ToastProvider', () => ({ useToast: () => ({ showToast: mockShowToast }) }));
@@ -17,6 +21,9 @@ jest.mock('@/lib/analytics', () => ({
       get: (target: Record<string, jest.Mock>, key: string) => {
         if (key === 'checkoutClosed') return mockCheckoutClosed;
         if (key === 'checkoutFailed') return mockCheckoutFailed;
+        if (key === 'purchaseStarted') return mockPurchaseStarted;
+        if (key === 'purchaseCompleted') return mockPurchaseCompleted;
+        if (key === 'purchaseFailed') return mockPurchaseFailed;
         return (target[key] ??= jest.fn());
       },
     },
@@ -34,7 +41,12 @@ jest.mock('@/lib/revenuecat', () => {
     hasActiveEntitlement: jest.fn(() => false),
     hasRevenueCatNativeUiModules: jest.fn(() => true),
     loadRevenueCatModules: jest.fn(() => ({
-      purchases: { configure: jest.fn(), getCustomerInfo: jest.fn(() => Promise.resolve({})), setLogLevel: jest.fn() },
+      purchases: {
+        configure: jest.fn(),
+        getCustomerInfo: jest.fn(() => Promise.resolve({})),
+        setLogLevel: jest.fn(),
+        enableAdServicesAttributionTokenCollection: mockEnableAdServices,
+      },
       ui: { presentPaywallIfNeeded: mockPresentPaywall },
     })),
   };
@@ -97,6 +109,99 @@ describe('openCheckout', () => {
     await waitFor(() => expect(hook.result.current.isLoaded).toBe(true));
     return hook;
   }
+
+  const annualPackage = {
+    identifier: '$rc_annual',
+    packageType: 'ANNUAL',
+    product: { identifier: 'mihira_plus_annual', price: 49.99, currencyCode: 'USD' },
+  };
+
+  // Keep first: RevenueCat is configured once per module, on the first render in this file.
+  it('turns on Apple Ads attribution once RevenueCat is configured (iOS)', async () => {
+    await renderLoaded();
+    expect(mockEnableAdServices).toHaveBeenCalledTimes(1);
+  });
+
+  it('a completed purchase fires purchase_started and exactly one purchase_completed', async () => {
+    mockPresentPaywall.mockImplementationOnce(async ({ callbacks }) => {
+      callbacks.onPurchaseStarted({ packageBeingPurchased: annualPackage });
+      const done = {
+        customerInfo: { entitlements: { active: { plus: { isActive: true, periodType: 'TRIAL', productIdentifier: 'mihira_plus_annual' } } } },
+        storeTransaction: { productIdentifier: 'mihira_plus_annual' },
+      };
+      callbacks.onPurchaseCompleted(done);
+      callbacks.onPurchaseCompleted(done); // a repeated native callback must not double-count
+      return 'PURCHASED';
+    });
+    const { result } = await renderLoaded();
+
+    await act(async () => {
+      await result.current.openCheckout('muhurat');
+    });
+
+    expect(mockPurchaseStarted).toHaveBeenCalledWith({ product_id: 'mihira_plus_annual', plan: 'annual', source_screen: 'muhurat' });
+    expect(mockPurchaseCompleted).toHaveBeenCalledTimes(1);
+    expect(mockPurchaseCompleted).toHaveBeenCalledWith({
+      product_id: 'mihira_plus_annual',
+      plan: 'annual',
+      price: 49.99,
+      currency: 'USD',
+      is_trial: true,
+      source_screen: 'muhurat',
+    });
+    expect(mockPurchaseFailed).not.toHaveBeenCalled();
+  });
+
+  it('a paid (non-trial) purchase reports is_trial false', async () => {
+    mockPresentPaywall.mockImplementationOnce(async ({ callbacks }) => {
+      callbacks.onPurchaseStarted({ packageBeingPurchased: annualPackage });
+      callbacks.onPurchaseCompleted({
+        customerInfo: { entitlements: { active: { plus: { isActive: true, periodType: 'NORMAL' } } } },
+        storeTransaction: { productIdentifier: 'mihira_plus_annual' },
+      });
+      return 'PURCHASED';
+    });
+    const { result } = await renderLoaded();
+
+    await act(async () => {
+      await result.current.openCheckout('ask');
+    });
+
+    expect(mockPurchaseCompleted).toHaveBeenCalledWith(expect.objectContaining({ is_trial: false }));
+  });
+
+  it('a cancelled purchase fires purchase_failed once with user_cancelled and no purchase_completed', async () => {
+    mockPresentPaywall.mockImplementationOnce(async ({ callbacks }) => {
+      callbacks.onPurchaseStarted({ packageBeingPurchased: annualPackage });
+      callbacks.onPurchaseError({ error: { code: '1', userCancelled: true } });
+      callbacks.onPurchaseCancelled();
+      return 'CANCELLED';
+    });
+    const { result } = await renderLoaded();
+
+    await act(async () => {
+      await result.current.openCheckout('profile');
+    });
+
+    expect(mockPurchaseFailed).toHaveBeenCalledTimes(1);
+    expect(mockPurchaseFailed).toHaveBeenCalledWith({ product_id: 'mihira_plus_annual', error_code: '1', user_cancelled: true });
+    expect(mockPurchaseCompleted).not.toHaveBeenCalled();
+  });
+
+  it('a store error fires purchase_failed with its code', async () => {
+    mockPresentPaywall.mockImplementationOnce(async ({ callbacks }) => {
+      callbacks.onPurchaseStarted({ packageBeingPurchased: annualPackage });
+      callbacks.onPurchaseError({ error: { code: '2', userCancelled: false } });
+      return 'ERROR';
+    });
+    const { result } = await renderLoaded();
+
+    await act(async () => {
+      await result.current.openCheckout('ask');
+    });
+
+    expect(mockPurchaseFailed).toHaveBeenCalledWith({ product_id: 'mihira_plus_annual', error_code: '2', user_cancelled: false });
+  });
 
   it('an ERROR result says no payment was taken, records the result, and Try again reopens checkout', async () => {
     mockPresentPaywall.mockResolvedValueOnce('ERROR').mockResolvedValueOnce('CANCELLED');

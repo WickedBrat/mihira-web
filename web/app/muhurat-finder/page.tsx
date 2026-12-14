@@ -3,9 +3,6 @@ import { BlogContent } from '@/components/blog-layout';
 import { FeaturePage } from '@/components/feature-page';
 import type { BlogContentBlock } from '@/lib/blog-posts';
 
-const configuredAppStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
-const hasAppStoreUrl = Boolean(configuredAppStoreUrl);
-const appStoreUrl = configuredAppStoreUrl || '#waitlist';
 
 export const metadata: Metadata = {
   title: 'Muhurat Finder — Sacred Timing App',
@@ -61,8 +58,7 @@ export default function MuhuratFinderPage() {
           label: "How to Make a Big Decision When There's No Astrologer to Call",
         },
       ]}
-      hasAppStoreUrl={hasAppStoreUrl}
-      appStoreUrl={appStoreUrl}
+      placement="muhurat-finder-hero"
     >
       <BlogContent blocks={content} />
     </FeaturePage>

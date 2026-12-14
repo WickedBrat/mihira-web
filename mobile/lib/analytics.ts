@@ -154,6 +154,28 @@ export const analytics = {
   subscriptionUpgraded: (props: { plan: string; source?: CheckoutSource; restored?: boolean; simulated?: boolean }) =>
     posthog.capture('subscription_upgraded', props),
 
+  // Purchase lifecycle, from the RevenueCat paywall callbacks (lib/purchaseEvents.ts).
+  // source_screen is the CheckoutSource that opened the paywall.
+  purchaseStarted: (props: { product_id: string; plan: string; source_screen: CheckoutSource }) =>
+    posthog.capture('purchase_started', props),
+
+  /** is_trial: the entitlement's period type is a free trial or intro offer. */
+  purchaseCompleted: (props: {
+    product_id: string;
+    plan: string;
+    price: number | null;
+    currency: string | null;
+    is_trial: boolean;
+    source_screen: CheckoutSource;
+  }) =>
+    posthog.capture('purchase_completed', props),
+
+  purchaseFailed: (props: { product_id: string; error_code: string; user_cancelled: boolean }) =>
+    posthog.capture('purchase_failed', props),
+
+  purchaseRestored: (props: { plan: 'free' | 'plus' }) =>
+    posthog.capture('purchase_restored', props),
+
   subscriptionManageOpened: () =>
     posthog.capture('subscription_manage_opened'),
 

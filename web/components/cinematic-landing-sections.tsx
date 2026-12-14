@@ -8,12 +8,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FAQList } from "@/components/faq-list";
 import { LiquidButton } from "@/components/ui/liquid-glass-button";
 import { WebGLShader } from "@/components/ui/web-gl-shader";
+import { AppStoreLink } from "@/components/app-store-link";
+import { getAppStoreUrl } from "@/lib/app-store-link";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const appStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL || "#download";
 const googlePlayUrl = process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL || "#download";
 
 const pillars = [
@@ -95,7 +96,7 @@ const faqs = [
 
 const downloadBadges = [
   {
-    href: appStoreUrl,
+    href: getAppStoreUrl("cinematic-badge", { utm: null }),
     alt: "Download on the App Store",
     store: "App Store",
     icon: "apple",
@@ -336,7 +337,7 @@ export function CinematicLandingSections() {
                 </div>
                 <div className="final-cta__actions">
                   <LiquidButton asChild className="rounded-full border border-white/15 text-white" size="xl">
-                    <a href={appStoreUrl}>Download Mihira</a>
+                    <AppStoreLink placement="cinematic-final-cta">Download Mihira</AppStoreLink>
                   </LiquidButton>
                   <a className="button button--ghost" href="#daily-practice">
                     See How It Works

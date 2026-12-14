@@ -5,15 +5,15 @@ import { FAQList } from '@/components/faq-list';
 import { WaitlistInlineForm } from '@/components/waitlist-inline-form';
 import { SiteNav } from '@/components/site-nav';
 import { SiteFooter } from '@/components/site-footer';
+import { AppStoreLink } from '@/components/app-store-link';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
 import { DIWALI_CITIES, DIWALI_DATE_LABEL, lakshmiPujaFor } from '@/lib/diwali';
 
-const configuredAppStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
 const configuredGooglePlayUrl = process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL;
 const waitlistHref = '#waitlist';
-const hasAppStoreUrl = Boolean(configuredAppStoreUrl);
+// The app is live on the App Store; links are built by AppStoreLink.
+const hasAppStoreUrl = true;
 const hasGooglePlayUrl = Boolean(configuredGooglePlayUrl);
-const appStoreUrl = configuredAppStoreUrl || waitlistHref;
 const googlePlayUrl = configuredGooglePlayUrl || waitlistHref;
 const siteUrl = 'https://www.getmihira.com';
 const pageTitle = 'Mihira — Scripture-Grounded Vedic Guidance and Sacred Timing App';
@@ -330,9 +330,9 @@ export default async function HomePage() {
 
           <div className="flex flex-col gap-5">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <a className={primaryButtonClass} href={hasAppStoreUrl ? appStoreUrl : waitlistHref}>
-                {hasAppStoreUrl ? 'Download for iPhone' : 'Join the waitlist'}
-              </a>
+              <AppStoreLink className={primaryButtonClass} placement="home-hero">
+                Download for iPhone
+              </AppStoreLink>
               <span className="text-[15px] text-[#F2EAD9]/55">Free to start</span>
             </div>
             <div className="flex max-w-[480px] flex-col gap-2.5 border-t border-[#F2EAD9]/[0.08] pt-5">
@@ -619,11 +619,9 @@ export default async function HomePage() {
             </p>
           </div>
           <div className="flex flex-col gap-5">
-            {hasAppStoreUrl ? (
-              <a className={`${primaryButtonClass} self-start`} href={appStoreUrl}>
-                Download for iPhone
-              </a>
-            ) : null}
+            <AppStoreLink className={`${primaryButtonClass} self-start`} placement="home-footer">
+              Download for iPhone
+            </AppStoreLink>
             <WaitlistInlineForm source="landing_page_footer" buttonLabel="Join the Android waitlist" />
             {hasGooglePlayUrl ? (
               <a className="self-start text-[15px] text-[#F2EAD9]/60 underline underline-offset-4" href={googlePlayUrl}>

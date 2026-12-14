@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Charmonman } from 'next/font/google';
 import mihiraLogo from '@/app/logo.svg';
+import { NavAppStoreLink } from '@/components/app-store-link';
 
 const charmonman = Charmonman({
   subsets: ['latin'],
@@ -11,7 +12,6 @@ const charmonman = Charmonman({
 
 const navLinkClass =
   'text-[#F2EAD9]/70 transition-colors hover:text-[#F2EAD9] focus-visible:text-[#F2EAD9] focus-visible:outline-none focus-visible:underline underline-offset-[6px] decoration-[#E8A33D]';
-const navAppStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL;
 
 /** The wordmark. Use for the logo only, not inside running text. */
 export function MihiraText() {
@@ -49,12 +49,9 @@ export function SiteNav() {
           </Link>
         </div>
 
-        <Link
-          className="rounded-md bg-[#E8A33D] px-4 py-2 text-[15px] font-semibold text-[#1A130A] transition-colors hover:bg-[#F0B454] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A33D]"
-          href={navAppStoreUrl || '/#waitlist'}
-        >
-          {navAppStoreUrl ? 'Get the app' : 'Join the waitlist'}
-        </Link>
+        <NavAppStoreLink className="rounded-md bg-[#E8A33D] px-4 py-2 text-[15px] font-semibold text-[#1A130A] transition-colors hover:bg-[#F0B454] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A33D]">
+          Get the app
+        </NavAppStoreLink>
       </nav>
     </div>
   );

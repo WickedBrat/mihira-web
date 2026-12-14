@@ -6,7 +6,6 @@ import { DiwaliLookup } from '@/components/diwali-lookup';
 import { DiwaliTable } from '@/components/diwali-table';
 import { DIWALI_DATE_LABEL } from '@/lib/diwali';
 
-const appStoreUrl = process.env.NEXT_PUBLIC_APP_STORE_URL || 'https://apps.apple.com/us/app/mihira/id6785519525';
 
 export const metadata: Metadata = {
   title: 'Diwali 2026 Lakshmi Puja Time for Your US City',
@@ -59,7 +58,7 @@ export default function DiwaliPage() {
           <p className="max-w-[580px] text-lg leading-[1.65] text-[#F2EAD9]/70">
             Every year someone in the family group converts the muhurat from IST, and the puja ends up planned for the morning. Type your city and we&rsquo;ll work out the window from your own sunset.
           </p>
-          <DiwaliLookup appStoreUrl={appStoreUrl} />
+          <DiwaliLookup placement="diwali" />
         </div>
       </header>
 
