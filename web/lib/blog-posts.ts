@@ -26,6 +26,8 @@ export type BlogPost = {
   /** Editorial bucket, used to rotate topics. Not shown on the site. */
   category: BlogCategory;
   publishedAt: string;
+  /** YYYY-MM-DD of the last real content change, if any after publishing. Used for the sitemap's lastmod. */
+  updatedAt?: string;
   readTime: string;
   excerpt: string;
   content: BlogContentBlock[];

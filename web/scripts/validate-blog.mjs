@@ -20,7 +20,7 @@ for (const file of files) {
     err(`invalid JSON (${e.message})`);
     continue;
   }
-  const keys = ['slug', 'title', 'seoTitle', 'description', 'kicker', 'publishedAt', 'readTime', 'excerpt', 'relatedFeatures', 'content', 'category'];
+  const keys = ['slug', 'title', 'seoTitle', 'description', 'kicker', 'publishedAt', 'readTime', 'excerpt', 'relatedFeatures', 'content', 'category', 'updatedAt'];
   if (!['timing', 'scripture', 'jyotish', 'guide', 'story'].includes(post.category)) err('category must be timing, scripture, jyotish, guide or story');
   for (const k of Object.keys(post)) if (!keys.includes(k)) err(`unknown field "${k}"`);
   for (const k of keys.slice(0, 8)) if (!str(post[k])) err(`"${k}" must be a non-empty string`);
@@ -28,6 +28,11 @@ for (const file of files) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(post.slug ?? '')) err('slug must be lowercase-kebab-case');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.publishedAt ?? '') || Number.isNaN(Date.parse(post.publishedAt))) err('publishedAt must be YYYY-MM-DD');
   else if (post.publishedAt > today) err('publishedAt is in the future');
+  if (post.updatedAt !== undefined) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(post.updatedAt) || Number.isNaN(Date.parse(post.updatedAt))) err('updatedAt must be YYYY-MM-DD');
+    else if (post.updatedAt < post.publishedAt) err('updatedAt is before publishedAt');
+    else if (post.updatedAt > today) err('updatedAt is in the future');
+  }
   if (!/^\d+ min read$/.test(post.readTime ?? '')) err('readTime must look like "6 min read"');
   if (str(post.seoTitle) && post.seoTitle.length > 70) err(`seoTitle is ${post.seoTitle.length} chars (max 70)`);
   if (str(post.description) && post.description.length > 200) err(`description is ${post.description.length} chars (max 200)`);
