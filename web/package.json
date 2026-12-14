@@ -5,7 +5,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "validate:blog": "node scripts/validate-blog.mjs"
   },
   "dependencies": {
     "@next/third-parties": "^16.2.10",

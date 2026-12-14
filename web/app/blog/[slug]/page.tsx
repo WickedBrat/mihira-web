@@ -6,6 +6,9 @@ import { blogPosts, getBlogPost, getSortedBlogPosts } from '@/lib/blog-posts';
 
 const siteUrl = 'https://www.getmihira.com';
 
+// Posts are read from disk at build time; unknown slugs 404 instead of rendering on demand.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
