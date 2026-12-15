@@ -1,0 +1,131 @@
+{
+  "slug": "what-is-panchang",
+  "title": "What Is a Panchang? The Five Parts, and How to Read One in a US City",
+  "seoTitle": "What Is a Panchang? Five Parts and How to Read It in the US",
+  "description": "A panchang is the Hindu daily almanac: vara, tithi, nakshatra, yoga and karana. Here is what each part means and how to read today's for an American city.",
+  "kicker": "Panchang Basics",
+  "category": "jyotish",
+  "publishedAt": "2026-12-15",
+  "readTime": "5 min read",
+  "excerpt": "A panchang is a daily almanac with five parts: weekday, tithi, nakshatra, yoga and karana. Here is what each one measures, read line by line for one ordinary Tuesday in New Jersey.",
+  "relatedFeatures": [
+    {
+      "href": "/daily-alignment",
+      "label": "Start the day with Daily Alignment"
+    },
+    {
+      "href": "/blog/india-panchang-wrong-time-usa",
+      "label": "Why a panchang from India is off in America"
+    },
+    {
+      "href": "/muhurat-finder",
+      "label": "Find a muhurat for your city"
+    }
+  ],
+  "content": [
+    {
+      "type": "callout",
+      "title": "The short answer",
+      "text": "A panchang is the Hindu daily almanac. The word means five limbs: vara (weekday), tithi (lunar day), nakshatra (the moon's star), yoga and karana. Together they describe the sky over one place on one day, and families use them to fix festival dates, fasts and good hours to begin something."
+    },
+    {
+      "type": "p",
+      "text": "If you grew up with a paper calendar from the temple hanging in the kitchen, you have already used a panchang. Someone older read it for you. This is how to read it yourself, with one real day as the example: Tuesday, December 15, 2026, in Edison, New Jersey."
+    },
+    {
+      "type": "h2",
+      "text": "The five parts"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Vara, the weekday. The only surprise is where the day starts. In a panchang the day runs from sunrise to the next sunrise, not from midnight. In Edison the sun rose at 7:14 AM that Tuesday, so 3 AM on Wednesday still belongs to Tuesday.",
+        "Tithi, the lunar day. Each time the moon moves another 12 degrees ahead of the sun, a new tithi begins. There are 30 in a lunar month: 15 in the waxing half (Shukla Paksha) and 15 in the waning half (Krishna Paksha). Ekadashi, Purnima and Amavasya are all tithis.",
+        "Nakshatra, the moon's star. The moon's path is divided into 27 equal parts, and the nakshatra is the part the moon is in. The moon stays in each for about a day. Your birth nakshatra is the one the moon was in when you were born.",
+        "Yoga. Add the positions of the sun and the moon, divide the result into the same 27 parts, and you get the yoga. There are 27 of these too, each with a name.",
+        "Karana, half a tithi. Every tithi has two karanas, so there are 60 in a lunar month, drawn from 11 names. Most people only look out for one of them, Vishti, also called Bhadra, which many families skip for new beginnings."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Notice that only the first limb follows the clock on your wall. The other four follow the moon and the sun, so they begin and end at odd times: mid-morning, late at night, sometimes twice in one day."
+    },
+    {
+      "type": "h2",
+      "text": "One day, read line by line"
+    },
+    {
+      "type": "table",
+      "columns": ["Line", "Tuesday, December 15, 2026, Edison NJ"],
+      "rows": [
+        ["Sunrise and sunset", "7:14 AM and 4:32 PM"],
+        ["Vara", "Tuesday (Mangalavara)"],
+        ["Tithi", "Shukla Shashthi until 10:50 AM, then Shukla Saptami"],
+        ["Nakshatra", "Shatabhisha until 3:33 AM Wednesday, then Purva Bhadrapada"],
+        ["Yoga", "Vajra until 3:17 AM Wednesday, then Siddhi"],
+        ["Karana", "Taitila until 10:50 AM, then Garaja"],
+        ["Abhijit Muhurta", "11:34 AM – 12:11 PM"],
+        ["Rahu Kaal", "2:12 – 3:22 PM"]
+      ],
+      "caption": "Times are Eastern, calculated for Edison, New Jersey, by the same engine the Mihira app uses."
+    },
+    {
+      "type": "p",
+      "text": "Read the tithi line first. The sixth tithi was running at sunrise, and the seventh began at 10:50 AM. By long convention a day takes the tithi that is present at sunrise, so this Tuesday counts as Shashthi even though Saptami covers most of the waking hours. That single rule explains most arguments about which day a fast or festival falls on."
+    },
+    {
+      "type": "p",
+      "text": "The last two lines are not limbs. They are windows worked out from your own sunrise and sunset, and most panchangs print them under the five limbs. Abhijit is the midday stretch many families like for starting things. Rahu Kaal is about an eighth of the daylight that many families leave free of new beginnings."
+    },
+    {
+      "type": "h2",
+      "text": "What changes when you read it in America"
+    },
+    {
+      "type": "p",
+      "text": "A tithi changes at one instant for the whole world. Saptami began at 10:50 AM in New Jersey, which was 7:50 AM in California and 9:20 PM in Delhi. Same moment, different clocks. You can convert these safely."
+    },
+    {
+      "type": "p",
+      "text": "What you cannot convert is anything built on sunrise. In Delhi that Tuesday, the sun rose at 7:06 AM and set at 5:26 PM, and Rahu Kaal ran from 2:51 to 4:09 PM. Edison's winter day was about an hour shorter, so its Rahu Kaal was 2:12 to 3:22 PM. A calendar printed for India gives you India's windows."
+    },
+    {
+      "type": "p",
+      "text": "The date can shift as well. Because the day takes the tithi at local sunrise, a tithi that begins in the evening in India has often begun that same morning in the US. This is why American temples sometimes mark a festival a calendar day before relatives in India do."
+    },
+    {
+      "type": "h2",
+      "text": "How to read today's panchang in two minutes"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Check the city. If the page says New Delhi or Ujjain and you live in Dallas, change it before reading anything else.",
+        "Find your sunrise. That is when the panchang day begins.",
+        "Read the tithi and the time it ends. If you keep a fast, this is the line that tells you which day it is.",
+        "Glance at the nakshatra. Many families note the days the moon returns to a child's or parent's birth star.",
+        "Note Rahu Kaal and Abhijit for your city if you are planning to start something: a journey, a signing, a first day."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Yoga and karana matter most when someone is choosing a muhurat for a wedding, a house or a new venture. For an ordinary day, the three lines above carry most of the meaning."
+    },
+    {
+      "type": "h2",
+      "text": "Where traditions differ"
+    },
+    {
+      "type": "p",
+      "text": "Panchangs are not all calculated the same way. Some follow modern astronomical positions and others follow older traditional tables, so two calendars can disagree on when a tithi ends, sometimes by hours. North Indian calendars usually end the lunar month at the full moon and South and West Indian calendars at the new moon, so the month name can differ for the same day. Neither is a mistake. If your family or temple follows a particular panchang, follow that one."
+    },
+    {
+      "type": "h2",
+      "text": "Try it tomorrow morning"
+    },
+    {
+      "type": "p",
+      "text": "Before breakfast, look up three things for your own city: sunrise, the tithi and when it ends, and Rahu Kaal. Say them out loud to whoever is at the table. In Mihira, Daily Alignment reads the day's tithi and windows for where you live each morning, so the city is already right. After a week the paper calendar in the kitchen will read like a sentence."
+    }
+  ]
+}
