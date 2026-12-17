@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AppStoreLink } from '@/components/app-store-link';
 import { BlogContent, BlogLayout } from '@/components/blog-layout';
 import { blogPosts, getBlogPost, getSortedBlogPosts } from '@/lib/blog-posts';
 
@@ -87,6 +89,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         })} · ${post.readTime}`}
       >
         <BlogContent blocks={post.content} />
+
+        <div className="mt-6 flex flex-col items-start gap-4 rounded-3xl border border-[#E8A33D]/30 bg-[#261C10]/70 p-7">
+          <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8A33D]">
+            Mihira for iPhone
+          </span>
+          <p className="text-[16px] leading-[1.6] text-[#F2EAD9]/85">
+            Sacred days, muhurats and a daily reading, worked out for the city you live in. Free to start.
+          </p>
+          <AppStoreLink placement={`blog-${post.slug}`} aria-label="Download Mihira on the App Store">
+            <Image src="/store-badges/app-store.svg" alt="Download on the App Store" width={162} height={54} />
+          </AppStoreLink>
+        </div>
 
         <div className="mt-6 flex flex-col gap-3 rounded-3xl border border-[#E8A33D]/[0.16] bg-[#261C10]/40 p-7">
           <span className="font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8A33D]">
