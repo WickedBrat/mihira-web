@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { BlogCover } from '@/components/blog-cover';
+import { getBlogCover } from '@/lib/blog-covers';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { BlogContent, BlogLayout } from '@/components/blog-layout';
@@ -22,6 +24,8 @@ export async function generateMetadata({
   const post = getBlogPost(slug);
   if (!post) return {};
 
+  const cover = getBlogCover(post.slug);
+  const images = cover ? { images: [cover] } : {};
   const url = `/blog/${post.slug}`;
 
   return {
@@ -31,6 +35,7 @@ export async function generateMetadata({
       canonical: url,
     },
     openGraph: {
+      ...images,
       title: post.seoTitle,
       description: post.description,
       url,
@@ -38,6 +43,7 @@ export async function generateMetadata({
       publishedTime: post.publishedAt,
     },
     twitter: {
+      ...images,
       card: 'summary_large_image',
       title: post.seoTitle,
       description: post.description,
@@ -52,9 +58,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const otherPosts = getSortedBlogPosts().filter((candidate) => candidate.slug !== post.slug).slice(0, 3);
 
+  const cover = getBlogCover(post.slug);
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    ...(cover ? { image: `${siteUrl}${cover}` } : {}),
     headline: post.title,
     description: post.description,
     datePublished: post.publishedAt,
@@ -78,6 +86,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       </script>
 
       <BlogLayout
+        cover={cover ? <BlogCover post={post} sizes="(min-width: 1024px) 864px, 100vw" priority /> : null}
         kicker={post.kicker}
         title={post.title}
         meta={`${new Date(post.publishedAt).toLocaleDateString('en-US', {

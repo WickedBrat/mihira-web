@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { BlogCover } from '@/components/blog-cover';
 import Link from 'next/link';
 import { SiteNav } from '@/components/site-nav';
 import { SiteFooter } from '@/components/site-footer';
@@ -29,12 +30,13 @@ export default function BlogIndexPage() {
         </p>
 
         <div className="mt-14 grid grid-cols-2 gap-7 max-lg:grid-cols-1">
-          {getSortedBlogPosts().map((post) => (
+          {getSortedBlogPosts().map((post, index) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
               className="group flex flex-col gap-3 rounded-3xl border border-[#E8A33D]/[0.14] bg-[linear-gradient(180deg,rgba(38,28,16,0.6),rgba(24,18,11,0.6))] p-8 transition hover:border-[#E8A33D]/40"
             >
+              <BlogCover post={post} sizes="(min-width: 1024px) 376px, 100vw" priority={index === 0} />
               <div className="flex items-center gap-3 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8A33D]">
                 <span>{post.kicker}</span>
                 <span className="h-1 w-1 rounded-full bg-[#E8A33D]/50" />

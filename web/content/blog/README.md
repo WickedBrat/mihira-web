@@ -44,6 +44,10 @@ Both must pass. `next build` cannot run in a sandbox that blocks Google Fonts, s
 - `relatedFeatures`: 2 or 3 internal links. Always include one product link (`/get`, `/muhurat-finder`, `/daily-alignment`, `/ask-mihira`, `/gurukul`, `/gita`) and, where one fits, one earlier post (`/blog/<slug>`).
 - List items and table rows must be unique within their block.
 
+## Cover image
+
+Optional. Save it as `web/public/blog/<slug>.jpg` (or `.webp`, `.png`), 3:2, 1536×1024, ideally under 400 KB. It is picked up by file name for the blog index, the post page and social previews; do not add a field to the JSON. A post without one gets a drawing for its category.
+
 ## Categories, in rotation
 
 Pick the category that has gone longest without a post (look at `category` and `publishedAt` across this folder). A dated `timing` post jumps the queue when a festival, Ekadashi, Purnima, Amavasya, Sankranti or eclipse is 7 to 21 days away and has no post yet.

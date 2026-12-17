@@ -7,11 +7,13 @@ export function BlogLayout({
   kicker,
   title,
   meta,
+  cover,
   children,
 }: {
   kicker: string;
   title: string;
   meta: string;
+  cover?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -24,6 +26,8 @@ export function BlogLayout({
           {title}
         </h1>
         <p className="mt-3 text-sm text-[#F2EAD9]/45">{meta}</p>
+
+        {cover ? <div className="mt-9 lg:-mx-24">{cover}</div> : null}
 
         <div className="mt-10 flex flex-col gap-6">{children}</div>
       </div>
