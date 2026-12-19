@@ -22,7 +22,7 @@ export const analytics = {
     posthog.capture('onboarding_completed', props),
 
   // Auth / Identity
-  userSignedIn: (props: { method: 'google' | 'apple' }) =>
+  userSignedIn: (props: { method: 'google' | 'apple' | 'email' }) =>
     posthog.capture('user_signed_in', props),
 
   userSignedOut: () =>

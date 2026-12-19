@@ -1,11 +1,12 @@
 // S22: Save Your Rhythm
 import React, { useCallback, useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { router } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
-import { SIGN_IN_OFFLINE_MESSAGE, useSignIn } from '@/features/auth/useSignIn';
+import { SHOW_APPLE_SIGN_IN, SIGN_IN_OFFLINE_MESSAGE, useSignIn } from '@/features/auth/useSignIn';
+import { EmailSignIn } from '@/features/auth/EmailSignIn';
 import { OfflineNotice } from '@/components/ui/OfflineNotice';
 import { useAuth } from '@/lib/auth';
 import { useProfile } from '@/features/profile/useProfile';
@@ -78,12 +79,14 @@ export default function OnboardingNewS22() {
     void persistAndEnter();
   }, [isLoaded, isSignedIn, pendingCompletion, persistAndEnter]);
 
-  const isBusy = isLoading || pendingCompletion || isCompleting || isOffline;
+  const [isEmailBusy, setIsEmailBusy] = useState(false);
+  const isBusy = isLoading || pendingCompletion || isCompleting || isOffline || isEmailBusy;
 
   const saveCallback = `You came in carrying ${ache.noun}, ${name}. Save your details so Mihira can read your days from here.`;
 
   return (
     <OnboardingNewScreen>
+      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <View className="flex-1 items-center justify-center gap-8 px-8">
         <ScreenLabel>Save your rhythm</ScreenLabel>
 
@@ -101,31 +104,43 @@ export default function OnboardingNewS22() {
               message={`${SIGN_IN_OFFLINE_MESSAGE} Your answers are saved on this phone.`}
             />
           ) : null}
-          <Pressable
-            onPress={() => {
-              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-              void signInWithApple();
-            }}
-            disabled={isBusy}
-            className={`flex-row items-center justify-center gap-2.5 rounded-full bg-obn-text-soft px-6 py-4 ${isBusy ? 'opacity-60' : ''}`}
-            style={({ pressed }) => [obnButtonShadow, pressed && obnPressedStyle]}
-          >
-            <Text className="font-manrope-bold text-[17px] text-obn-ink">
-              {loadingProvider === 'apple' ? 'Connecting…' : isCompleting ? 'Saving…' : 'Continue with Apple'}
-            </Text>
-          </Pressable>
+          {SHOW_APPLE_SIGN_IN ? (
+            <Pressable
+              onPress={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+                void signInWithApple();
+              }}
+              disabled={isBusy}
+              className={`flex-row items-center justify-center gap-2.5 rounded-full bg-obn-text-soft px-6 py-4 ${isBusy ? 'opacity-60' : ''}`}
+              style={({ pressed }) => [obnButtonShadow, pressed && obnPressedStyle]}
+            >
+              <Text className="font-manrope-bold text-[17px] text-obn-ink">
+                {loadingProvider === 'apple' ? 'Connecting…' : isCompleting ? 'Saving…' : 'Continue with Apple'}
+              </Text>
+            </Pressable>
+          ) : null}
           <Pressable
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
               void signInWithGoogle();
             }}
             disabled={isBusy}
-            className={`flex-row items-center justify-center gap-2.5 rounded-full border border-obn-card-border bg-obn-card px-6 py-4 ${isBusy ? 'opacity-60' : ''}`}
+            // Without Apple (Android), Google is the main button.
+            className={`flex-row items-center justify-center gap-2.5 rounded-full px-6 py-4 ${
+              SHOW_APPLE_SIGN_IN ? 'border border-obn-card-border bg-obn-card' : 'bg-obn-text-soft'
+            } ${isBusy ? 'opacity-60' : ''}`}
+            style={({ pressed }) => [!SHOW_APPLE_SIGN_IN && obnButtonShadow, pressed && obnPressedStyle]}
           >
-            <Text className="font-manrope-bold text-[17px] text-obn-text-soft">
+            <Text className={`font-manrope-bold text-[17px] ${SHOW_APPLE_SIGN_IN ? 'text-obn-text-soft' : 'text-obn-ink'}`}>
               {loadingProvider === 'google' ? 'Connecting…' : isCompleting ? 'Saving…' : 'Continue with Google'}
             </Text>
           </Pressable>
+          <EmailSignIn
+            tone="onboarding"
+            isDisabled={isLoading || pendingCompletion || isCompleting}
+            onBusyChange={setIsEmailBusy}
+            onSuccess={() => setPendingCompletion(true)}
+          />
         </View>
       </View>
 
@@ -134,6 +149,7 @@ export default function OnboardingNewS22() {
           "A steady practice changes the way the path appears."
         </Text>
       </View>
+      </KeyboardAvoidingView>
     </OnboardingNewScreen>
   );
 }

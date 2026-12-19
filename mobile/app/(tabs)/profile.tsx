@@ -344,6 +344,7 @@ export default function ProfileScreen() {
         isLoading={isSigningIn}
         loadingProvider={loadingProvider}
         isOffline={isSignInOffline}
+        onEmailSignedIn={() => setIsAuthSheetOpen(false)}
       />
 
       {isPlansOpen && (

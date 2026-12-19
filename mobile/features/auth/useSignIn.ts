@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Platform } from 'react-native';
 import { makeRedirectUri } from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';
 import { useToast } from '@/components/ui/ToastProvider';
@@ -13,6 +14,9 @@ export const SIGN_IN_OFFLINE_MESSAGE = 'Sign-in needs a connection. Connect to t
 WebBrowser.maybeCompleteAuthSession();
 
 type SignInProvider = 'google' | 'apple';
+
+/** Sign in with Apple is offered on iOS only (App Store guideline 4.8). Android and web get email + Google. */
+export const SHOW_APPLE_SIGN_IN = Platform.OS === 'ios';
 
 const OAUTH_TIMEOUT_MS = 60000;
 
