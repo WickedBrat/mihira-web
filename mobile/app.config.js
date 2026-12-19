@@ -120,6 +120,7 @@ export default {
         },
       ],
       './plugins/withAndroidPackagingOptions',
+      './plugins/withAndroidBuildMemory',
     ],
     experiments: {
       typedRoutes: true,
