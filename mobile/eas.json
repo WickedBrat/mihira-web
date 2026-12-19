@@ -38,6 +38,13 @@
         "serviceAccountKeyPath": "./credentials/google-play-service-account.json",
         "releaseStatus": "draft"
       }
+    },
+    "closed": {
+      "android": {
+        "serviceAccountKeyPath": "./credentials/google-play-service-account.json",
+        "track": "alpha",
+        "releaseStatus": "completed"
+      }
     }
   }
 }
