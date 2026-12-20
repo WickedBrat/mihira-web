@@ -3,13 +3,14 @@
 //   vow:    the extra course opens when a streak reaches 7 days (still called "vow" in the data)
 //   order:  lessons in a course are taken in order
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { Lock, X } from 'lucide-react-native';
 import { Text } from '@/components/ui/Text';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { OAuthButton } from '@/features/auth/OAuthButton';
-import { SIGN_IN_OFFLINE_MESSAGE, useSignIn } from '@/features/auth/useSignIn';
+import { SHOW_APPLE_SIGN_IN, SIGN_IN_OFFLINE_MESSAGE, useSignIn } from '@/features/auth/useSignIn';
+import { EmailSignIn } from '@/features/auth/EmailSignIn';
 import { OfflineNotice } from '@/components/ui/OfflineNotice';
 import { useTheme } from '@/lib/theme-context';
 import type { LockReason } from '@/features/gurukul/access';
@@ -38,6 +39,8 @@ const COPY: Record<LockReason, { title: (lesson?: string) => string; body: strin
 export function GurukulAccessSheet({ reason, lessonTitle, onClose }: Props) {
   const { colors } = useTheme();
   const { signInWithGoogle, signInWithApple, isLoading, loadingProvider, isOffline } = useSignIn(onClose);
+  const [isEmailBusy, setIsEmailBusy] = useState(false);
+  const oauthDisabled = isLoading || isOffline || isEmailBusy;
   const copy = reason ? COPY[reason] : null;
 
   return (
@@ -64,8 +67,11 @@ export function GurukulAccessSheet({ reason, lessonTitle, onClose }: Props) {
       {reason === 'signin' ? (
         <View className="gap-3" testID="gurukul-signin">
           {isOffline ? <OfflineNotice message={SIGN_IN_OFFLINE_MESSAGE} /> : null}
-          <OAuthButton provider="google" onPress={() => void signInWithGoogle()} isDisabled={isLoading || isOffline} isLoading={loadingProvider === 'google'} />
-          <OAuthButton provider="apple" onPress={() => void signInWithApple()} isDisabled={isLoading || isOffline} isLoading={loadingProvider === 'apple'} />
+          {SHOW_APPLE_SIGN_IN ? (
+            <OAuthButton provider="apple" onPress={() => void signInWithApple()} isDisabled={oauthDisabled} isLoading={loadingProvider === 'apple'} />
+          ) : null}
+          <OAuthButton provider="google" onPress={() => void signInWithGoogle()} isDisabled={oauthDisabled} isLoading={loadingProvider === 'google'} />
+          <EmailSignIn onSuccess={onClose} isDisabled={isLoading} onBusyChange={setIsEmailBusy} />
         </View>
       ) : (
         <Pressable className="items-center py-2.5" onPress={onClose}>

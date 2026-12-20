@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Pressable,
   View,
@@ -9,7 +9,8 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { OAuthButton } from '@/features/auth/OAuthButton';
 import { useTheme } from '@/lib/theme-context';
 import { OfflineNotice } from '@/components/ui/OfflineNotice';
-import { SIGN_IN_OFFLINE_MESSAGE } from '@/features/auth/useSignIn';
+import { SHOW_APPLE_SIGN_IN, SIGN_IN_OFFLINE_MESSAGE } from '@/features/auth/useSignIn';
+import { EmailSignIn } from '@/features/auth/EmailSignIn';
 
 interface ProfileAuthSheetProps {
   visible: boolean;
@@ -20,6 +21,8 @@ interface ProfileAuthSheetProps {
   /** Sign-in needs the network. */
   isOffline?: boolean;
   loadingProvider: 'google' | 'apple' | null;
+  /** Called after an email sign-in succeeds. */
+  onEmailSignedIn?: () => void;
 }
 
 export function ProfileAuthSheet({
@@ -30,8 +33,11 @@ export function ProfileAuthSheet({
   isLoading,
   loadingProvider,
   isOffline = false,
+  onEmailSignedIn,
 }: ProfileAuthSheetProps) {
   const { colors } = useTheme();
+  const [isEmailBusy, setIsEmailBusy] = useState(false);
+  const oauthDisabled = isLoading || isOffline || isEmailBusy;
 
   return (
     <BottomSheet
@@ -56,18 +62,21 @@ export function ProfileAuthSheet({
 
       <View className="gap-3">
         {isOffline ? <OfflineNotice message={SIGN_IN_OFFLINE_MESSAGE} /> : null}
+        {SHOW_APPLE_SIGN_IN ? (
+          <OAuthButton
+            provider="apple"
+            onPress={() => void onSignInWithApple()}
+            isDisabled={oauthDisabled}
+            isLoading={loadingProvider === 'apple'}
+          />
+        ) : null}
         <OAuthButton
           provider="google"
           onPress={() => void onSignInWithGoogle()}
-          isDisabled={isLoading || isOffline}
+          isDisabled={oauthDisabled}
           isLoading={loadingProvider === 'google'}
         />
-        <OAuthButton
-          provider="apple"
-          onPress={() => void onSignInWithApple()}
-          isDisabled={isLoading || isOffline}
-          isLoading={loadingProvider === 'apple'}
-        />
+        <EmailSignIn onSuccess={onEmailSignedIn} isDisabled={isLoading} onBusyChange={setIsEmailBusy} />
       </View>
     </BottomSheet>
   );
