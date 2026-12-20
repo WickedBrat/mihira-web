@@ -57,6 +57,16 @@ export function getSortedBlogPosts() {
   );
 }
 
+/** Dates are calendar days, so format in UTC or US time zones show the day before. */
+export function formatPostDate(isoDay: string) {
+  return new Date(isoDay).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export function getBlogPost(slug: string) {
   return blogPosts.find((post) => post.slug === slug);
 }

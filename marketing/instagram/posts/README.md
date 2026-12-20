@@ -42,24 +42,24 @@ Each run publishes **one** post of its type: the oldest row of that type whose S
 | 2026-12-09 | 2026-12-09_shukla_krishna_paksha/ | Learn | value | night | approved |
 | 2026-12-09 | 2026-12-09_daily_alignment/ | see caption.md | | | posted |
 | 2026-12-10 | 2026-12-10_nakshatra_mrigashira/ | see caption.md | | | posted |
-| 2026-12-10 | 2026-12-10_reflect_one_line/ | App offerings (Daily) | product | dark | approved |
-| 2026-12-11 | 2026-12-11_panchang_quiz/ | see caption.md | | | approved |
-| 2026-12-11 | 2026-12-11_rahu_kaal_week/ | App offerings (Sacred Timing) | product | dark | approved |
-| 2026-12-12 | 2026-12-12_dinacharya_morning/ | Learn | value | dawn | approved |
-| 2026-12-12 | 2026-12-12_same_tithi_different_city/ | see caption.md | | | approved |
+| 2026-12-10 | 2026-12-10_reflect_one_line/ | App offerings (Daily) | product | dark | posted |
+| 2026-12-11 | 2026-12-11_panchang_quiz/ | see caption.md | | | posted |
+| 2026-12-11 | 2026-12-11_rahu_kaal_week/ | App offerings (Sacred Timing) | product | dark | posted |
+| 2026-12-12 | 2026-12-12_dinacharya_morning/ | Learn | value | dawn | posted |
+| 2026-12-12 | 2026-12-12_same_tithi_different_city/ | see caption.md | | | posted |
 | 2026-12-13 | 2026-12-13_asato_ma/ | Learn | value | parch | posted |
-| 2026-12-13 | 2026-12-13_what_brings_you/ | App offerings (Guidance) | product | dark | approved |
-| 2026-12-14 | 2026-12-14_what_is_kharmas/ | Learn | value | night | approved |
+| 2026-12-13 | 2026-12-13_what_brings_you/ | App offerings (Guidance) | product | dark | posted |
+| 2026-12-14 | 2026-12-14_what_is_kharmas/ | Learn | value | night | posted |
 | 2026-12-14 | 2026-12-14_plan_around_kharmas/ | App offerings (Sacred Timing) | product | dawn | approved |
 | 2026-12-15 | 2026-12-15_family_whatsapp_6am/ | Relatable | value | saffron | approved |
-| 2026-12-15 | 2026-12-15_guidance_career_burnout/ | App offerings (Guidance) | product | parch | approved |
-| 2026-12-16 | 2026-12-16_sun_into_dhanu_rashis/ | Rotating engagement (rashi) | value | night | approved |
+| 2026-12-15 | 2026-12-15_guidance_career_burnout/ | App offerings (Guidance) | product | parch | posted |
+| 2026-12-16 | 2026-12-16_sun_into_dhanu_rashis/ | Rotating engagement (rashi) | value | night | posted |
 | 2026-12-16 | 2026-12-16_gita_in_18_weeks/ | App offerings (Guidance) | product | parch | approved |
 | 2026-12-17 | 2026-12-17_gita_2_20/ | Learn | value | parch | approved |
 | 2026-12-17 | 2026-12-17_holiday_travel_muhurat/ | App offerings (Sacred Timing) | product | dawn | approved |
 | 2026-12-18 | 2026-12-18_nakshatra_ardra/ | Learn | value | night | approved |
 | 2026-12-18 | 2026-12-18_daily_where_energy_goes/ | App offerings (Daily) | product | paper | approved |
-| 2026-12-19 | 2026-12-19_mokshada_ekadashi_story/ | Sacred calendar | value | night | approved |
+| 2026-12-19 | 2026-12-19_mokshada_ekadashi_story/ | Sacred calendar | value | night | posted |
 | 2026-12-19 | 2026-12-19_guidance_ask_the_gita/ | App offerings (Guidance) | product | dark | approved |
 | 2026-12-20 | 2026-12-20_gita_jayanti/ | Sacred calendar | value | parch | approved |
 | 2026-12-20 | 2026-12-20_daily_verse/ | App offerings (Daily) | product | parch | approved |

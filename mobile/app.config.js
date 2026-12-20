@@ -20,7 +20,7 @@ export default {
   expo: {
     name: 'Mihira',
     slug: 'mihira',
-    version: '1.1.3',
+    version: '1.1.4',
     scheme: 'mihira',
     userInterfaceStyle: 'dark',
     icon: './assets/icon.png',
