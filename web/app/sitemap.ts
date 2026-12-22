@@ -10,19 +10,18 @@ const siteUrl = 'https://www.getmihira.com';
  * every deploy. When you change what a page says, update its date here.
  * Blog posts use `updatedAt` from their JSON when set, else `publishedAt`.
  *
- * Not listed on purpose: /get and /app (redirects to the stores and the app).
+ * Not listed on purpose: /get and /app (redirects to the stores and the app), and
+ * /gita and /lakshmi-puja (past offers, redirected in next.config.ts).
  */
 const CONTENT_UPDATED = {
-  home: '2026-12-02',
+  home: '2026-12-22',
   muhuratFinder: '2026-07-11',
   dailyAlignment: '2026-12-02',
   gurukul: '2026-12-02',
   askMihira: '2026-07-11',
-  gita: '2026-11-21',
   festivalCalendar: '2026-10-10',
   // Diwali 2026 (8 Nov) has passed: these pages stay up but carry low priority.
   diwali: '2026-11-21',
-  lakshmiPuja: '2026-11-21',
   about: '2026-07-11',
   privacy: '2026-11-21',
   terms: '2026-11-21',
@@ -43,7 +42,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/daily-alignment`, lastModified: date(CONTENT_UPDATED.dailyAlignment), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/gurukul`, lastModified: date(CONTENT_UPDATED.gurukul), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${siteUrl}/ask-mihira`, lastModified: date(CONTENT_UPDATED.askMihira), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${siteUrl}/gita`, lastModified: date(CONTENT_UPDATED.gita), changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/diwali/calendar`, lastModified: date(CONTENT_UPDATED.festivalCalendar), changeFrequency: 'monthly', priority: 0.7 },
 
     // Blog
@@ -63,7 +61,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly' as const,
       priority: 0.3,
     })),
-    { url: `${siteUrl}/lakshmi-puja`, lastModified: date(CONTENT_UPDATED.lakshmiPuja), changeFrequency: 'yearly', priority: 0.3 },
 
     // Company
     { url: `${siteUrl}/about`, lastModified: date(CONTENT_UPDATED.about), changeFrequency: 'yearly', priority: 0.4 },

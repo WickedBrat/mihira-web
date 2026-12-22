@@ -40,11 +40,16 @@ describe('Dhanteras 2026 (Fri Nov 6) puja window', () => {
   });
 });
 
-describe('Makar Sankranti 2027', () => {
-  it('Sun enters sidereal Capricorn on 14 Jan 2027 (UTC)', () => {
-    const t = makarSankrantiInstant(new Date(Date.UTC(2027, 0, 14)));
-    // eslint-disable-next-line no-console
-    console.log('sankranti', t.toISOString());
-    expect(t.toISOString().slice(0, 10)).toMatch(/2027-01-1[45]/);
+describe('Makar Sankranti moment', () => {
+  // Drik Panchang, New Delhi, converted from IST.
+  it.each([
+    '2024-01-14T21:24:00Z',
+    '2025-01-14T03:33:00Z',
+    '2026-01-14T09:43:00Z',
+    '2027-01-14T15:44:00Z',
+  ])('%s', (published) => {
+    const want = new Date(published);
+    const got = makarSankrantiInstant(new Date(Date.UTC(want.getUTCFullYear(), 0, 14)));
+    expect(Math.abs(got.getTime() - want.getTime())).toBeLessThanOrEqual(2 * 60000);
   });
 });

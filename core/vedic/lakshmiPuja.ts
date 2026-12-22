@@ -2,7 +2,8 @@
 // Diwali Lakshmi Puja muhurat for any location: the overlap of Pradosh Kaal
 // (first fifth of the night) with Vrishabha (Taurus, a fixed sign) rising,
 // on the evening Amavasya prevails. Pure functions — safe on server, web and device.
-import { ascendantTropical, norm360, sunTropicalLongitude } from './ephemeris';
+import { ascendantTropical, norm360 } from './ephemeris';
+import { siderealSunLongitude } from './preciseEphemeris';
 import { sunriseSunset, getTithiAt } from './muhurat';
 
 /** Lahiri ayanamsha (degrees). Linear fit, good to ~0.01° for 1950–2050. */
@@ -90,13 +91,12 @@ export const getVrishabhaPradoshWindow = getLakshmiPujaMuhurat;
 
 /** Moment the Sun enters sidereal Capricorn (Makar Sankranti), searched within ±20 days of `near`. */
 export function makarSankrantiInstant(near: Date): Date {
-  const sid = (t: number) => norm360(sunTropicalLongitude(t / 86400000 + 2440587.5 + 69 / 86400) - lahiri(new Date(t)));
   let a = near.getTime() - 20 * 86400000;
   let b = near.getTime() + 20 * 86400000;
-  // sid(a) < 270 <= sid(b)
+  // sidereal(a) < 270 <= sidereal(b)
   for (let i = 0; i < 40; i++) {
     const m = (a + b) / 2;
-    if (sid(m) < 270) a = m; else b = m;
+    if (siderealSunLongitude(m) < 270) a = m; else b = m;
   }
   return new Date(b);
 }

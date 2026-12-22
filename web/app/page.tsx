@@ -7,7 +7,11 @@ import { SiteNav } from '@/components/site-nav';
 import { SiteFooter } from '@/components/site-footer';
 import { AppStoreLink } from '@/components/app-store-link';
 import { getSupabaseAdminClient } from '@/lib/supabase-admin';
-import { DIWALI_CITIES, DIWALI_DATE_LABEL, lakshmiPujaFor } from '@/lib/diwali';
+import { DIWALI_CITIES } from '@/lib/diwali';
+import { SANKRANTI_DATE_LABEL, isSankrantiUpcoming, sankrantiFor } from '@/lib/sankranti';
+
+// Re-render daily so the festival section drops off once the date has passed.
+export const revalidate = 86400;
 
 const configuredGooglePlayUrl = process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL;
 const waitlistHref = '#waitlist';
@@ -122,12 +126,12 @@ const quotes = [
   },
 ];
 
+// Keep in step with FREE_LIMITS in core/server/usage.ts and the in-app plans screen.
 const planRows = [
-  { feature: 'Sacred Timing (Muhurat Finder)', free: 'Limited scans', plus: 'Unlimited scans' },
-  { feature: 'Ask Mihira', free: 'A few questions a week', plus: 'Unlimited' },
+  { feature: 'Guidance (Ask Mihira)', free: '5 questions a month', plus: 'Unlimited' },
+  { feature: 'Sacred Timing (Muhurat Finder)', free: '3 searches a month', plus: 'Unlimited' },
   { feature: 'Daily Alignment reading', free: 'Included', plus: 'Included' },
-  { feature: 'Gurukul guided learning', free: 'Previews', plus: 'Full library' },
-  { feature: 'Personalized from your birth details', free: 'Basic', plus: 'Deep' },
+  { feature: 'Early access to new features', free: 'Not included', plus: 'Included' },
 ];
 
 const faqs = [
@@ -297,13 +301,14 @@ async function getWaitlistCount() {
 
 export default async function HomePage() {
   const waitlistCount = await getWaitlistCount();
+  // A small count reads as "nobody is here", so only show it once it helps.
   const waitlistNote =
-    waitlistCount !== null ? `${waitlistCount.toLocaleString('en-US')} people are on the Android waitlist.` : null;
+    waitlistCount !== null && waitlistCount >= 100 ? `${waitlistCount.toLocaleString('en-US')} people are on the Android waitlist.` : null;
 
   const timingRows = timingCitySlugs
     .map((slug) => DIWALI_CITIES.find((c) => c.slug === slug))
     .filter((c): c is (typeof DIWALI_CITIES)[number] => Boolean(c))
-    .map((c) => ({ city: c, t: lakshmiPujaFor(c.lat, c.lng) }));
+    .map((c) => ({ city: c, t: sankrantiFor(c.lat, c.lng) }));
 
   return (
     <main className="bg-[#0F0C08] text-[#F2EAD9]">
@@ -358,13 +363,15 @@ export default async function HomePage() {
       </header>
 
       {/* Timing is local */}
+      {isSankrantiUpcoming() ? (
       <section className={`${sectionClass} bg-[#14100A]`}>
         <div className={`${shellClass} grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
           <div className="flex flex-col gap-6">
-            <h2 className={headingClass}>One Diwali. A different window in every city.</h2>
+            <h2 className={headingClass}>One Makar Sankranti. A different window in every city.</h2>
             <p className={bodyMutedClass}>
-              Lakshmi Puja begins after your local sunset, so the right window moves with you. A time printed for
-              Delhi doesn’t hold in Dallas. These are computed for {DIWALI_DATE_LABEL}.
+              The sun enters Makara at one instant for the whole world. In India that falls after sunset, so
+              Sankranti is kept on the 15th. In the US it is still morning on the 14th. These Punya Kala windows
+              are computed for {SANKRANTI_DATE_LABEL}.
             </p>
             <dl className="border-l-2 border-[#E8A33D] pl-5">
               <dt className="font-serif text-[22px] text-[#F7F1E3]">
@@ -376,37 +383,35 @@ export default async function HomePage() {
             </dl>
             <Link
               className="self-start text-[16px] font-semibold text-[#E8A33D] underline decoration-[#E8A33D]/40 underline-offset-[6px] transition-colors hover:decoration-[#E8A33D]"
-              href="/diwali"
+              href="/blog/makar-sankranti-2027-usa"
             >
-              Find the window for your city
+              See the times for 12 US cities
             </Link>
           </div>
 
           <table className="w-full border-collapse self-start text-left">
-            <caption className="sr-only">Lakshmi Puja window by US city, {DIWALI_DATE_LABEL}</caption>
+            <caption className="sr-only">Makar Sankranti Punya Kala by US city, {SANKRANTI_DATE_LABEL}</caption>
             <thead>
               <tr className="text-[14px] text-[#F2EAD9]/45">
                 <th scope="col" className="pb-3 font-medium">City</th>
-                <th scope="col" className="pb-3 font-medium">Lakshmi Puja</th>
-                <th scope="col" className="hidden pb-3 text-right font-medium sm:table-cell">Sunset</th>
+                <th scope="col" className="pb-3 font-medium">Punya Kala</th>
+                <th scope="col" className="hidden pb-3 text-right font-medium sm:table-cell">Sankranti moment</th>
               </tr>
             </thead>
             <tbody>
               {timingRows.map(({ city, t }) => (
                 <tr key={city.slug} className="border-t border-[#F2EAD9]/[0.1]">
                   <th scope="row" className="py-4 pr-4 align-baseline text-[16px] font-medium text-[#F2EAD9]/85">
-                    <Link className="transition-colors hover:text-[#E8A33D]" href={`/diwali/${city.slug}`}>
-                      {city.name}
-                    </Link>
+                    {city.name}
                   </th>
                   <td className="py-4 pr-4 align-baseline font-serif text-[clamp(1.35rem,2.6vw,2rem)] tabular-nums leading-none text-[#F7F1E3]">
-                    {t.pujaStart}
+                    {t.start}
                     <span className="text-[#F2EAD9]/35"> to </span>
-                    {t.pujaEnd}
+                    {t.end}
                     <span className="ml-2 font-sans text-[13px] text-[#F2EAD9]/40">{t.tzAbbr}</span>
                   </td>
                   <td className="hidden py-4 text-right align-baseline text-[15px] tabular-nums text-[#F2EAD9]/50 sm:table-cell">
-                    {t.sunset}
+                    {t.moment}
                   </td>
                 </tr>
               ))}
@@ -414,6 +419,7 @@ export default async function HomePage() {
           </table>
         </div>
       </section>
+      ) : null}
 
       {/* Not a horoscope */}
       <section className={sectionClass}>
@@ -567,7 +573,10 @@ export default async function HomePage() {
         <div className="mx-auto flex w-full max-w-[880px] flex-col gap-10 px-6">
           <div className="flex flex-col gap-4">
             <h2 className={headingClass}>Start free. Go deeper when you’re ready.</h2>
-            <p className={bodyMutedClass}>Pricing is announced at launch. Waitlist members get early-bird terms.</p>
+            <p className={bodyMutedClass}>
+              Plus is $9.99 a month in the US, billed through your Apple ID. It renews until you cancel, which you
+              can do any time in your App Store settings.
+            </p>
           </div>
 
           <table className="w-full border-collapse text-left">
@@ -578,9 +587,11 @@ export default async function HomePage() {
                 </th>
                 <th scope="col" className="w-[28%] py-4 pr-4 font-serif text-[24px] font-normal text-[#F2EAD9]">
                   Free
+                  <span className="block font-sans text-[14px] text-[#F2EAD9]/45">$0</span>
                 </th>
                 <th scope="col" className="w-[28%] py-4 font-serif text-[24px] font-normal text-[#E8A33D]">
                   Plus
+                  <span className="block font-sans text-[14px] text-[#F2EAD9]/45">$9.99/month</span>
                 </th>
               </tr>
             </thead>
@@ -596,6 +607,10 @@ export default async function HomePage() {
               ))}
             </tbody>
           </table>
+
+          <AppStoreLink className={`${primaryButtonClass} self-start`} placement="home-plans">
+            Start free on iPhone
+          </AppStoreLink>
         </div>
       </section>
 

@@ -4,6 +4,8 @@ export const runtime = 'nodejs';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const OFFERS = new Set(['diwali_puja', 'gita_18']);
+/** Offers whose dates have passed. Their pages redirect (next.config.ts). */
+const CLOSED_OFFERS = new Set(['diwali_puja', 'gita_18']);
 
 type DemandRequest = {
   offer: string;
@@ -55,6 +57,7 @@ export async function POST(request: Request): Promise<Response> {
   const offer = str(p.offer, 40);
   const email = str(p.email, 254).toLowerCase();
   if (!OFFERS.has(offer)) return Response.json({ error: 'Unknown offer.' }, { status: 400 });
+  if (CLOSED_OFFERS.has(offer)) return Response.json({ error: 'This offer has ended.' }, { status: 410 });
   if (!EMAIL_PATTERN.test(email)) return Response.json({ error: 'Enter a valid email address.' }, { status: 400 });
 
   const row: DemandRequest = {
