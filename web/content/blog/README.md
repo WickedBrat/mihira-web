@@ -9,7 +9,7 @@ A scheduled Claude task adds one post here every day. These are the rules it fol
 ```bash
 cd web
 npm ci                      # first time only
-npm run validate:blog       # schema, slugs, internal links
+npm run validate:blog       # schema, slugs, internal links and category artwork
 npx tsc --noEmit
 ```
 
@@ -46,7 +46,11 @@ Both must pass. `next build` cannot run in a sandbox that blocks Google Fonts, s
 
 ## Cover image
 
-Optional. Save it as `web/public/blog/<slug>.jpg` (or `.webp`, `.png`), 3:2, 1536×1024, ideally under 400 KB. It is picked up by file name for the blog index, the post page and social previews; do not add a field to the JSON. A post without one gets a drawing for its category.
+Every post gets a generated cover. The 4:47 PM IST Claude task publishes the JSON as usual. Until the post's own cover arrives, the blog index, article and social previews use `web/public/blog/categories/<category>.webp`. Keep the image out of the JSON and leave the shared artwork in place.
+
+The 5:05 PM IST Codex task checks the latest `master` for **all** posts awaiting covers. From `web/`, run `npm run validate:blog -- --require-covers` to list them. A pending cover is a warning for the publisher and a failure in this stricter check.
+
+For each missing cover, generate an original scene from the article in Mihira's smooth matte clay style. Use warm light, deep indigo shadows and subtle handmade detail. Keep the subject recognizable in a thumbnail. Avoid lettering, watermarks and rough grain. Review the art and save it as `web/public/blog/<slug>.webp` at 1536×1024, under 400 KB. Preserve any existing custom image. Run the strict check again before publishing the new WebPs.
 
 ## Categories, in rotation
 

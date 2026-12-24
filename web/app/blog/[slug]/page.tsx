@@ -26,8 +26,7 @@ export async function generateMetadata({
   if (!post) return {};
 
   const url = `/blog/${post.slug}`;
-  const cover = getBlogCover(post.slug);
-  const images = cover ? { images: [cover] } : {};
+  const images = [getBlogCover(post)];
 
   return {
     title: post.seoTitle,
@@ -41,13 +40,13 @@ export async function generateMetadata({
       url,
       type: 'article',
       publishedTime: post.publishedAt,
-      ...images,
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title: post.seoTitle,
       description: post.description,
-      ...images,
+      images,
     },
   };
 }
@@ -67,7 +66,6 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = getBlogPost(slug);
   if (!post) notFound();
 
-  const cover = getBlogCover(post.slug);
   const ctaIndex = inlineCtaIndex(post.content);
   const otherPosts = getSortedBlogPosts().filter((candidate) => candidate.slug !== post.slug).slice(0, 3);
 
@@ -76,7 +74,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     '@type': 'Article',
     headline: post.title,
     description: post.description,
-    ...(cover ? { image: `${siteUrl}${cover}` } : {}),
+    image: `${siteUrl}${getBlogCover(post)}`,
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
     author: {
@@ -101,7 +99,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         kicker={post.kicker}
         title={post.title}
         meta={`${formatPostDate(post.publishedAt)}, ${post.readTime}`}
-        cover={cover ? <BlogCover post={post} sizes="(min-width: 1024px) 864px, 100vw" priority /> : null}
+        cover={<BlogCover post={post} sizes="(min-width: 1024px) 864px, 100vw" priority />}
       >
         <BlogContent blocks={post.content.slice(0, ctaIndex)} />
         {ctaIndex < post.content.length ? (
