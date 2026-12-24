@@ -1,0 +1,110 @@
+{
+  "slug": "what-is-a-nakshatra",
+  "title": "What Is a Nakshatra? The 27 Lunar Stars, and How to Find Yours",
+  "seoTitle": "What Is a Nakshatra? The 27 Lunar Stars and Your Birth Star",
+  "description": "A nakshatra is one of 27 parts of the moon's path. Here is how they are measured, what your birth nakshatra is, why a US birth needs the right time zone, and what families use it for.",
+  "kicker": "Panchang Basics",
+  "category": "jyotish",
+  "publishedAt": "2026-12-24",
+  "readTime": "4 min read",
+  "excerpt": "Your grandmother may know your nakshatra better than your sun sign. Here is what a nakshatra is, how the 27 are measured, and how to find yours if you were born in America.",
+  "relatedFeatures": [
+    {
+      "href": "/daily-alignment",
+      "label": "See what Daily Alignment does"
+    },
+    {
+      "href": "/get",
+      "label": "Get Mihira on iPhone"
+    },
+    {
+      "href": "/blog/what-is-panchang",
+      "label": "What is a panchang, and how to read one in a US city"
+    }
+  ],
+  "content": [
+    {
+      "type": "callout",
+      "title": "The short answer",
+      "text": "A nakshatra is one of 27 equal parts of the moon's path through the sky, each 13 degrees and 20 minutes wide. The moon spends about a day in each. Your birth nakshatra, or janma nakshatra, is the one the moon was in at the moment you were born. To find it you need your birth date, the exact time and the place, so the time can be read in the right time zone."
+    },
+    {
+      "type": "p",
+      "text": "Ask an elder in an Indian family what someone's star is, and the answer is often a nakshatra: Rohini, Swati, Revati. In everyday Western astrology people talk about sun signs. In the Vedic tradition the moon matters more for daily life, and the nakshatra is the moon's finer address. It appears in naming ceremonies, in wedding matching, in the panchang every morning and in the birth chart."
+    },
+    {
+      "type": "h2",
+      "text": "How the 27 are measured"
+    },
+    {
+      "type": "p",
+      "text": "The sky is a circle of 360 degrees. Divide it by 27 and you get 13 degrees and 20 minutes for each nakshatra. The count starts with Ashwini, at the start of sidereal Aries, and ends with Revati, at the end of sidereal Pisces. Each nakshatra is split again into four quarters called padas, each 3 degrees and 20 minutes wide. Four padas times 27 nakshatras gives 108, a number that turns up across the tradition."
+    },
+    {
+      "type": "p",
+      "text": "The moon goes around this circle in a little over 27 days, which is why there are 27 nakshatras and why the moon spends roughly one day in each. Some older lists add a 28th, Abhijit, used mainly in muhurat work. The standard list used for birth charts has 27."
+    },
+    {
+      "type": "p",
+      "text": "Like the rest of Vedic astrology, nakshatras use the sidereal zodiac, measured against the fixed stars. Mihira uses the Lahiri ayanamsha, the convention most Indian panchangs follow, to convert the moon's position into sidereal degrees."
+    },
+    {
+      "type": "h2",
+      "text": "The 27 nakshatras, in order"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Ashwini, Bharani, Krittika, Rohini, Mrigashira, Ardra, Punarvasu, Pushya, Ashlesha",
+        "Magha, Purva Phalguni, Uttara Phalguni, Hasta, Chitra, Swati, Vishakha, Anuradha, Jyeshtha",
+        "Mula, Purva Ashadha, Uttara Ashadha, Shravana, Dhanishtha, Shatabhisha, Purva Bhadrapada, Uttara Bhadrapada, Revati"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Spellings vary by region and language. Mrigashira is also written Mrigasira, Shravana is Thiruvonam in Tamil, and Jyeshtha is sometimes Kettai. They are the same stars."
+    },
+    {
+      "type": "h2",
+      "text": "Why the birth time and time zone matter"
+    },
+    {
+      "type": "p",
+      "text": "The moon moves about half a degree every hour. Most of the time that does not change the nakshatra, but near the edge of one it can. A birth time that is off by an hour or two can move you into the next pada, or occasionally the next nakshatra."
+    },
+    {
+      "type": "p",
+      "text": "For births in America there is one more trap. If someone converts a US birth time to India time by hand, or a website assumes India time, the moon's position will be calculated for the wrong instant, by nine and a half to thirteen and a half hours. That is enough to give you the wrong nakshatra altogether. Use your birth certificate time and your birth city, and let the calculation handle the time zone, including daylight saving time if it was in effect that day."
+    },
+    {
+      "type": "h2",
+      "text": "What families use it for"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Naming. Many families choose the first sound of a baby's name from the syllable assigned to the birth nakshatra's pada.",
+        "Matching for marriage. The traditional compatibility check, often called guna milan, compares the bride's and groom's birth nakshatras and moon signs.",
+        "Dasha. The Vimshottari dasha system, the main way Vedic astrology divides a life into periods, starts from the planet that rules your birth nakshatra.",
+        "Muhurat. Some nakshatras are favoured for particular undertakings, such as travel, a griha pravesh or starting study, and panchangs list the day's nakshatra for that reason.",
+        "Ritual. Many temples ask for your nakshatra along with your name and gotra when you book an archana."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "Birth nakshatra and today's nakshatra"
+    },
+    {
+      "type": "p",
+      "text": "Two different things are both called the nakshatra. Your birth nakshatra is fixed: it is where the moon was when you were born. The day's nakshatra, in the panchang, changes about once a day as the moon moves on. When a priest asks for your star, they mean the first. When a panchang lists the nakshatra for a date, it means the second."
+    },
+    {
+      "type": "h2",
+      "text": "Find yours today"
+    },
+    {
+      "type": "p",
+      "text": "Find your birth certificate and note the exact time and city. If you set up Mihira, it asks for those details and shows your birth nakshatra as part of your moon profile, calculated for the place you were born. Write the nakshatra down with your gotra, so it is ready the next time a temple or an elder asks."
+    }
+  ]
+}
