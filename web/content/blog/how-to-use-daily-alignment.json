@@ -1,0 +1,118 @@
+{
+  "slug": "how-to-use-daily-alignment",
+  "title": "How to Use Your Daily Alignment: Three Focus Cards and a Verse, in Five Minutes",
+  "seoTitle": "How to Use Mihira's Daily Alignment, Step by Step",
+  "description": "A guide to the home screen in Mihira: the verse of the day and its reflection, the three focus cards built from your chart and today's sky, and how to fit them into a working day.",
+  "kicker": "Daily Alignment Guide",
+  "category": "guide",
+  "publishedAt": "2026-12-26",
+  "readTime": "4 min read",
+  "excerpt": "Each morning Mihira gives you one verse and three concrete things to do, each with a time window for your city. Here is how to read them, and how to make them fit around work and family.",
+  "relatedFeatures": [
+    {
+      "href": "/daily-alignment",
+      "label": "See what Daily Alignment does"
+    },
+    {
+      "href": "/get",
+      "label": "Get Mihira on iPhone"
+    },
+    {
+      "href": "/blog/what-is-a-nakshatra",
+      "label": "What is a nakshatra?"
+    }
+  ],
+  "content": [
+    {
+      "type": "callout",
+      "title": "The short answer",
+      "text": "Open Mihira in the morning. Read the verse at the top and tap Reflect if you have two minutes. Then scroll to Where to place your energy and read the three focus cards. Each names an area, a time window in your city and one concrete action. Set a reminder on the one that matters most, and tap View Vedic Reasoning if you want to know why it was picked."
+    },
+    {
+      "type": "p",
+      "text": "Most horoscopes tell you how the day might feel. Daily Alignment tries to tell you what to do. It reads your birth chart against today's sky, the moon's position, the tithi, the weekday and your running dasha, and turns that into three small actions sized to fit a working day. This guide walks through the screen from top to bottom."
+    },
+    {
+      "type": "h2",
+      "text": "Before you start: birth details"
+    },
+    {
+      "type": "p",
+      "text": "Daily Alignment needs your birth date, exact time and birth city. If any of them is missing, the screen asks you to add them in Profile. Use the time on your birth certificate and the city you were born in, not where you live now. The time zone is handled for you, which matters if you were born in one country and live in another."
+    },
+    {
+      "type": "h2",
+      "text": "Step 1: The verse, and Reflect"
+    },
+    {
+      "type": "p",
+      "text": "At the top of the screen, under Your Daily Alignment, is a short passage with its source. Read it once slowly. If you have a couple of minutes, tap Reflect. It opens a page that explains what the passage means, how to use it today, a few questions to sit with, and a line to carry with you through the day."
+    },
+    {
+      "type": "p",
+      "text": "This part is the same kind of practice families have always had: one verse in the morning, thought about while you get ready. It does not need your chart."
+    },
+    {
+      "type": "h2",
+      "text": "Step 2: Where to place your energy"
+    },
+    {
+      "type": "p",
+      "text": "Scroll down past Sacred Today, which appears only when there is a festival or sacred day. The next section, Based on your horoscope, is headed Where to place your energy. Here are three cards, ordered by time of day, with the earliest window first and anything marked Any time today last."
+    },
+    {
+      "type": "p",
+      "text": "Each card has four parts."
+    },
+    {
+      "type": "list",
+      "items": [
+        "The area, such as Work, Home, Health, Writing or Social bonds, with the time window beside it.",
+        "One action, written as a plain instruction. Call one relative in India and keep it under fifteen minutes. Write the first two paragraphs of the overdue report before opening email.",
+        "A sentence or two on why this matters today, in plain words.",
+        "View Vedic Reasoning, which opens the placements behind the pick, for example the moon's house from your ascendant and the day's tithi."
+      ]
+    },
+    {
+      "type": "p",
+      "text": "The windows are worked out from your current city's sunrise and sunset, so they shift with the seasons and with where you are. If you travel, the times follow you."
+    },
+    {
+      "type": "h2",
+      "text": "Step 3: Pick one and set a reminder"
+    },
+    {
+      "type": "p",
+      "text": "Three is a menu, not a to-do list. On a busy day, pick the one that matters most and let the others go. Tap the reminder button on that card and Mihira adds the action to the Reminders app on your iPhone for that window. The first time, your phone will ask for permission."
+    },
+    {
+      "type": "h2",
+      "text": "Fitting it to a real day"
+    },
+    {
+      "type": "list",
+      "items": [
+        "If a window lands in the middle of a meeting, do the action at the next free moment. The action matters more than the minute.",
+        "If an action does not fit your life, swap it for something of the same kind. A card that says call a relative can just as well be a voice note to your father.",
+        "Read the reasoning once a week, not every day. Over time you will start to notice how the moon's movement shifts the areas that come up.",
+        "Pull down on the screen to refresh the reading if you open the app later in the day."
+      ]
+    },
+    {
+      "type": "h2",
+      "text": "What it does not do"
+    },
+    {
+      "type": "p",
+      "text": "Daily Alignment does not predict events, and it will not tell you that today is good or bad for your family. It does not replace a full chart reading with an astrologer. It is a small daily nudge, grounded in your chart, toward one useful thing."
+    },
+    {
+      "type": "h2",
+      "text": "Do this tomorrow morning"
+    },
+    {
+      "type": "p",
+      "text": "Before you check email, open Mihira. Read the verse, then the three cards. Choose one, set the reminder, and do it inside its window. Try it for a week, and notice which areas keep coming up."
+    }
+  ]
+}
