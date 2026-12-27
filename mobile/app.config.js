@@ -20,7 +20,7 @@ export default {
   expo: {
     name: 'Mihira',
     slug: 'mihira',
-    version: '1.1.4',
+    version: '1.1.5',
     scheme: 'mihira',
     userInterfaceStyle: 'dark',
     icon: './assets/icon.png',
@@ -40,6 +40,7 @@ export default {
       appleTeamId: readConfigValue(process.env.APPLE_TEAM_ID),
       buildNumber: '1',
       supportsTablet: false,
+      usesAppleSignIn: true,
       infoPlist: {
         // Only standard HTTPS / OS encryption (exempt), so App Store Connect skips the export question.
         ITSAppUsesNonExemptEncryption: false,
@@ -109,6 +110,7 @@ export default {
       ],
       "expo-asset",
       'expo-secure-store',
+      'expo-apple-authentication',
       'expo-web-browser',
       [
         'react-native-edge-to-edge',

@@ -8,6 +8,10 @@ import { createSupabaseSessionFromUrl } from '@/lib/auth';
 import { getSupabaseClient } from '@/lib/supabase';
 import { withTimeout } from '@/lib/withTimeout';
 import { useIsOffline } from '@/lib/connectivity';
+import {
+  isNativeAppleSignInAvailable,
+  signInWithAppleNative,
+} from '@/features/auth/nativeAppleSignIn';
 
 export const SIGN_IN_OFFLINE_MESSAGE = 'Sign-in needs a connection. Connect to the internet to continue.';
 
@@ -90,7 +94,36 @@ export function useSignIn(onSuccess?: () => void) {
   };
 
   const signInWithGoogle = async () => signInWithProvider('google');
-  const signInWithApple = async () => signInWithProvider('apple');
+  /**
+   * iOS uses the native Apple sheet + signInWithIdToken: no Services ID or expiring
+   * client secret needed (Supabase's Apple Client ID is the bundle ID com.mihira.app).
+   */
+  const signInWithApple = async () => {
+    if (isOffline) return false;
+    const useNative = Platform.OS === 'ios' && (await isNativeAppleSignInAvailable());
+    if (!useNative) return signInWithProvider('apple');
+
+    setLoadingProvider('apple');
+    try {
+      await signInWithAppleNative();
+      analytics.userSignedIn({ method: 'apple' });
+      onSuccess?.();
+      return true;
+    } catch (err) {
+      if ((err as { code?: string } | null)?.code === 'ERR_REQUEST_CANCELED') {
+        return false;
+      }
+      console.error('[useSignIn] apple native sign-in error', err);
+      showToast({
+        type: 'error',
+        title: 'Apple sign-in failed',
+        message: err instanceof Error ? err.message : 'Please try again.',
+      });
+      return false;
+    } finally {
+      setLoadingProvider(null);
+    }
+  };
 
   return {
     signInWithGoogle,
