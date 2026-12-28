@@ -6,3 +6,6 @@ dist
 # Ignore the output video from Git but not videos you import into src/.
 out
 public/mix.wav
+public/mix-real.wav
+public/clips
+__pycache__

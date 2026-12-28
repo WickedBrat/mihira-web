@@ -1,5 +1,18 @@
 # Reel: Tum kuch bolte kyun nahi?
 
+Two versions share one script: the live-action one (`Real`, made with Gemini clips, the one to post) and the first, illustrated one (`KuchBolteKyunNahi`).
+
+## Live-action version
+
+- 45.6 seconds, 1080 × 1920, 24 fps. Composition `Real` in `project/src/Real.tsx`, timings in `src/timing-real.json`, cover `RealCover`.
+- The raw Gemini clips are not in git. They are in the project files under `reels/kuch-bolte-kyun-nahi/gemini-clips/`.
+- Hindi voices come from the clips themselves. The contacts screen is drawn over a green phone screen; the Mihira shot is the same as in the illustrated version.
+- Rebuild: `sh prepare_clips.sh <clips dir>`, then `python3 sound_real.py <clips dir>`, then `npx remotion render src/index.ts Real ../reel-real.mp4 --video-bitrate=12M`.
+- Two stretches are skipped on purpose because the physics is off: the glass in `kitchen.mp4` before 3.0 s and the bow in `arjuna.mp4` before 4.3 s.
+- Turn on Instagram's AI label when posting.
+
+## Illustrated version
+
 45-second animated Reel, 1080 × 1920, 30 fps, with Hindi voices, Hinglish and English subtitles, and sound.
 A newly married man is stuck between his mother and his wife, asks Mihira, and finally speaks.
 
