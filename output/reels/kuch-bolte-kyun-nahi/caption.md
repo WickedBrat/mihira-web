@@ -1,8 +1,8 @@
 Dono apne hain. Isliye toh mushkil hai.
 
-Arjuna froze too, with his own family on both sides. The Gita begins there, with a man who didn't know what to do and finally asked.
+Maa se poocho toh Meera ko bura lagega. Meera se poocho toh Maa ko. Toh aadmi chup ho jaata hai.
 
-If you have a question you can't take to anyone at home, bring it to Guidance in Mihira. Link in bio.
+The answer in this reel is a real one from Guidance in Mihira. If you have a question you can't take to anyone at home, bring it there. Link in bio.
 
 Send this to someone who goes quiet at the dinner table.
 

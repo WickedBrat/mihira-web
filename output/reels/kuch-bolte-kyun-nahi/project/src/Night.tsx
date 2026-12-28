@@ -89,17 +89,16 @@ export const Terrace: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** The real Guidance screen (screens/2026-12-09/guidance.png) with his question typed into its field. */
-export const Mihira: React.FC<{ t: number }> = ({ t }) => {
-  const q = 'I’m stuck between my parents and my wife. What do I do?';
+export const Mihira: React.FC<{ t: number; q?: string; flash?: boolean; screen?: string }> = ({ t, q = 'I’m stuck between my parents and my wife. What do I do?', flash = true, screen = 'guidance.png' }) => {
   const n = Math.round(kf(t, [0.95, 3.3], [0, q.length], (x) => x));
   const press = kf(t, [3.65, 3.77, 3.92], [0, 1, 0]);
   const zoom = kf(t, [0.2, 1.3], [0.76, 1.12]);
-  const glow = kf(t, [3.95, 4.7], [0, 1]);
+  const glow = flash ? kf(t, [3.95, 4.7], [0, 1]) : 0;
   const sw = 1000; const sh = (sw * 2556) / 1179; const u = sw / 923; // u: screenshot display px
   return (
     <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 45%,#3a2430,#0c0a18 70%)' }}>
       <div style={{ position: 'absolute', left: 540 - sw / 2, top: kf(t, [0.2, 1.3], [-124, -880]), width: sw, height: sh, transform: `scale(${zoom})`, transformOrigin: '50% 50%', borderRadius: 96, overflow: 'hidden', boxShadow: '0 0 0 12px #07070c, 0 0 0 15px #57506a, 0 0 160px rgba(255,174,70,.25)' }}>
-        <Img src={staticFile('guidance.png')} style={{ width: sw, height: sh }} />
+        <Img src={staticFile(screen)} style={{ width: sw, height: sh }} />
         <div style={{ position: 'absolute', left: 60 * u, top: 1650 * u, width: 700 * u, height: 104 * u, background: '#1a1a1a', opacity: t > 0.9 ? 1 : 0 }} />
         <div style={{ position: 'absolute', left: 68 * u, top: 1646 * u, width: 690 * u, fontFamily: 'Google Sans', fontWeight: 500, fontSize: 36 * u, lineHeight: `${54 * u}px`, color: '#fff6e8', opacity: t > 0.9 ? 1 : 0 }}>
           {q.slice(0, n)}<span style={{ display: 'inline-block', width: 4, height: 38 * u, verticalAlign: 'middle', background: '#fdae40', opacity: Math.floor(t * 2.4) % 2 || (n > 0 && n < q.length) ? 1 : 0 }} />

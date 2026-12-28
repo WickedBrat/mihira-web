@@ -7,9 +7,17 @@ C="$1"
 cut dinner 1.25 4.7 dinner
 cut bedroom 1.6 7.3 bedroom
 cut kitchen 3.0 5.7 kitchen
-cut terrace 3.0 1.9 terrace
-cut arjuna 4.3 5.1 arjuna
+cut thoughts 0.0 1.75 thoughtsA
+cut thoughts 3.3 2.2 thoughtsB
+cut thoughts 7.6 2.1 thoughtsC
 cut reading 5.0 3.9 reading
 cut morning 1.5 3.8 morningA
 cut morning 7.6 2.0 morningB
-python3 key_phone.py "$C/phone.mp4"
+face() { ffmpeg -v error -y -ss "$2" -i "$C/$1.mp4" -frames:v 1 -vf "crop=$3,scale=160:160:flags=lanczos" "public/clips/$4.jpg"; }
+face dinner 2.5 200:200:0:545 maa
+face bedroom 5 150:150:95:450 meera
+cp ../../../../mobile/assets/icon.png public/clips/mihira-icon.png
+python3 key_phone.py "$C/hover.mp4" callMaa 0.7:2.5
+python3 key_phone.py "$C/hover.mp4" callMeera 3.3:5.1
+python3 key_phone.py "$C/tap.mp4" openMihira 0.25:1.2 1.2:2.35:2.2 2.35:4.0
+python3 smooth_app.py "$C/app.mp4"

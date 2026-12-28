@@ -1,10 +1,13 @@
-"""Keys the green phone screen out of the Gemini close-up and reframes it to 1080x1920 with alpha.
-Usage: python3 key_phone.py <phone.mp4>. Writes public/clips/phone.webm."""
-import subprocess, sys, os
+"""Keys the green phone screen out of the Gemini close-ups and reframes them to 1080x1920 with alpha.
+Usage: python3 key_phone.py <in.mp4> <out name> <start:end[:speed]>... Writes public/clips/<out name>.webm."""
+import os, subprocess, sys
 import numpy as np
-START, DUR, W, H = 1.25, 4.6, 720, 1280
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'public/clips/phone.webm')
-rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(START), '-t', str(DUR), '-i', sys.argv[1], '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+W, H = 720, 1280
+src, name, parts = sys.argv[1], sys.argv[2], [[float(x) for x in p.split(':')] for p in sys.argv[3:]]
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), f'public/clips/{name}.webm')
+f = ';'.join(f'[0:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{(v or [1])[0]}[p{i}]' for i, (a, b, *v) in enumerate(parts))
+f += ';' + ''.join(f'[p{i}]' for i in range(len(parts))) + f'concat=n={len(parts)},fps=24'
+rd = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', src, '-filter_complex', f, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 # frame: scale 1.98 = 1.5 (720 to 1080) x 1.32, phone top near y 560
 wr = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', f'{W}x{H}', '-r', '24', '-i', '-', '-vf', 'crop=546:970:87:62,scale=1080:1920:flags=lanczos',
     '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0', '-crf', '16', '-deadline', 'realtime', '-cpu-used', '6', '-row-mt', '1', '-g', '12', '-auto-alt-ref', '0', out], stdin=subprocess.PIPE)

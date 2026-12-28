@@ -74,49 +74,107 @@
   ]
  },
  {
-  "id": "terrace",
-  "dur": 6.1,
+  "id": "wonder",
+  "dur": 1.6,
   "lines": [
    {
-    "id": "text1",
-    "who": "text",
-    "at": 1.8,
-    "dur": 3.95,
-    "hi": "Jinse poochhta tha, baat unhi ki hai.",
-    "en": "The people I’d ask are the people it’s about."
+    "id": "t1",
+    "who": "rohan",
+    "at": 0.05,
+    "dur": 1.5,
+    "hi": "Poochhoon bhi toh kisse?",
+    "en": "Who do I even ask?"
    }
   ]
  },
  {
-  "id": "mihira",
-  "dur": 4.7,
+  "id": "callMaa",
+  "dur": 1.5,
+  "lines": [
+   {
+    "id": "t2",
+    "who": "maa",
+    "at": 0.1,
+    "dur": 1.4,
+    "hi": "Maa se poochhoon…",
+    "en": "If I ask Maa…"
+   }
+  ]
+ },
+ {
+  "id": "thinkMaa",
+  "dur": 2.15,
+  "lines": [
+   {
+    "id": "t3",
+    "who": "rohan",
+    "at": 0.08,
+    "dur": 2.05,
+    "hi": "…toh Meera ko lagega main unki taraf hoon.",
+    "en": "…Meera will think I’ve taken Maa’s side."
+   }
+  ]
+ },
+ {
+  "id": "callMeera",
+  "dur": 1.5,
+  "lines": [
+   {
+    "id": "t4",
+    "who": "meera",
+    "at": 0.2,
+    "dur": 1.3,
+    "hi": "Meera se poochhoon…",
+    "en": "If I ask Meera…"
+   }
+  ]
+ },
+ {
+  "id": "thinkMeera",
+  "dur": 2.0,
+  "lines": [
+   {
+    "id": "t5",
+    "who": "rohan",
+    "at": 0.08,
+    "dur": 1.9,
+    "hi": "…toh Maa ko lagega beta badal gaya.",
+    "en": "…Maa will think her son has changed."
+   }
+  ]
+ },
+ {
+  "id": "open",
+  "dur": 3.0,
+  "lines": [
+   {
+    "id": "t6",
+    "who": "text",
+    "at": 0.15,
+    "dur": 2.75,
+    "hi": "Kisi aise se, jo kisi ki taraf na ho.",
+    "en": "Someone who isn’t on either side."
+   }
+  ]
+ },
+ {
+  "id": "ask",
+  "dur": 3.7,
   "lines": []
  },
  {
-  "id": "arjuna",
-  "dur": 5.0,
-  "lines": [
-   {
-    "id": "rohan1",
-    "who": "rohan",
-    "at": 0.4,
-    "dur": 2.3,
-    "hi": "Arjun bhi yahin ruk gaya tha.",
-    "en": "Arjuna froze here too."
-   },
-   {
-    "id": "rohan2",
-    "who": "rohan",
-    "at": 2.8,
-    "dur": 2.1,
-    "hi": "Dono taraf apne hi the.",
-    "en": "Both sides were his own."
-   }
-  ]
+  "id": "answer",
+  "dur": 7.4,
+  "lines": []
  },
  {
   "id": "reading",
-  "dur": 3.8,
+  "dur": 2.0,
+  "lines": []
+ },
+ {
+  "id": "source",
+  "dur": 3.2,
   "lines": []
  },
  {
@@ -143,7 +201,7 @@
  },
  {
   "id": "end",
-  "dur": 3.0,
+  "dur": 2.8,
   "lines": []
  }
 ]

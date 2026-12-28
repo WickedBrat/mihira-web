@@ -4,11 +4,13 @@ Two versions share one script: the live-action one (`Real`, made with Gemini cli
 
 ## Live-action version
 
-- 45.6 seconds, 1080 × 1920, 24 fps. Composition `Real` in `project/src/Real.tsx`, timings in `src/timing-real.json`, cover `RealCover`.
-- The raw Gemini clips are not in git. They are in the project files under `reels/kuch-bolte-kyun-nahi/gemini-clips/`.
-- Hindi voices come from the clips themselves. The contacts screen is drawn over a green phone screen; the Mihira shot is the same as in the illustrated version.
+- 53.9 seconds, 1080 × 1920, 24 fps. Composition `Real` in `project/src/Real.tsx`, his phone and the app in `src/Phone.tsx`, timings in `src/timing-real.json`, cover `RealCover`.
+- The raw Gemini clips and the screen recording (`app.mp4`) are not in git. They are in the project files under `reels/kuch-bolte-kyun-nahi/gemini-clips/`.
+- Hindi voices come from the clips themselves. The Favourites and home screens are drawn under green-screen close-ups.
+- The answer and the Gita 13.9 source are a real answer from the app. `smooth_app.py` replays the recording along an eased scroll and paints out the red recording dot; the text is untouched. The highlights are added in the edit.
+- `public/guidance-real.png` is `guidance.png` with the recording's status bar, so the clock matches.
 - Rebuild: `sh prepare_clips.sh <clips dir>`, then `python3 sound_real.py <clips dir>`, then `npx remotion render src/index.ts Real ../reel-real.mp4 --video-bitrate=12M`.
-- Two stretches are skipped on purpose because the physics is off: the glass in `kitchen.mp4` before 3.0 s and the bow in `arjuna.mp4` before 4.3 s.
+- `kitchen.mp4` before 3.0 s is skipped on purpose: the glass moves by itself.
 - Turn on Instagram's AI label when posting.
 
 ## Illustrated version
@@ -33,6 +35,6 @@ To use real actors, replace the files in `project/voices/` (one per line id in `
 
 ## Notes
 
-- The Guidance screen is the real screenshot `screens/2026-12-09/guidance.png` with the question typed into its field. No app answer is shown.
+- Illustrated version: the Guidance screen is the real screenshot `screens/2026-12-09/guidance.png` with the question typed into its field. No app answer is shown.
 - The Gita 2.7 line is Swami Swarupananda's 1909 translation, from `core/scriptures/corpus/gita.json`.
 - The voices are AI-generated, so turn on Instagram's AI label when posting.
