@@ -1,0 +1,139 @@
+{
+  "slug": "what-is-rahu-kaal",
+  "title": "What Is Rahu Kaal? How It Is Worked Out, and Why It Moves in Your US City",
+  "seoTitle": "What Is Rahu Kaal? Rahu Kalam Explained for US Cities",
+  "description": "Rahu Kaal is one eighth of the daylight, and the weekday decides which eighth. Here is how it is calculated, why it shifts with your city and the season, and a week of times for New York.",
+  "kicker": "Panchang Basics",
+  "category": "jyotish",
+  "publishedAt": "2026-12-28",
+  "readTime": "5 min read",
+  "excerpt": "It is not a fixed 7:30 to 9 AM. Rahu Kaal is cut from your own sunrise and sunset, and the weekday picks the slice. Here is how it works, with real times for 12 US cities.",
+  "relatedFeatures": [
+    {
+      "href": "/muhurat-finder",
+      "label": "See what the Muhurat Finder does"
+    },
+    {
+      "href": "/get",
+      "label": "Get Mihira on iPhone"
+    },
+    {
+      "href": "/blog/india-panchang-wrong-time-usa",
+      "label": "Why the panchang from India gives the wrong time in America"
+    }
+  ],
+  "content": [
+    {
+      "type": "callout",
+      "title": "The short answer",
+      "text": "Rahu Kaal, also called Rahu Kalam, is a stretch of about an hour and a half each day, more or less with the season, that many families keep free of new beginnings. Divide the time from local sunrise to local sunset into eight equal parts. The weekday decides which part is Rahu Kaal: the 2nd on Monday, 7th on Tuesday, 5th on Wednesday, 6th on Thursday, 4th on Friday, 3rd on Saturday and 8th on Sunday."
+    },
+    {
+      "type": "p",
+      "text": "Rahu Kaal is one of the most widely followed timing customs, especially in South India. Before a journey, a signing or a first day somewhere, someone in the family asks what time Rahu Kaal is. For families abroad the question has a catch. The times printed in an Indian calendar or forwarded on WhatsApp are for Indian sunrise. In your city they are wrong."
+    },
+    {
+      "type": "h2",
+      "text": "What Rahu is"
+    },
+    {
+      "type": "p",
+      "text": "In Vedic astrology Rahu is one of the nine grahas. It is not a physical planet but a point: the place where the moon's path crosses the sun's path, northward. Eclipses happen near it, which is why stories link Rahu with the swallowing of the sun and moon. Its period of the day is treated as a time when new undertakings tend to go off course, so the custom is to avoid starting things in it."
+    },
+    {
+      "type": "h2",
+      "text": "How it is calculated"
+    },
+    {
+      "type": "p",
+      "text": "Take your local sunrise and sunset for the day. Divide the daylight between them into eight equal parts. Then count to the part the weekday calls for, using the standard table."
+    },
+    {
+      "type": "table",
+      "columns": ["Weekday", "Part of daylight"],
+      "rows": [
+        ["Monday", "2nd of 8"],
+        ["Tuesday", "7th of 8"],
+        ["Wednesday", "5th of 8"],
+        ["Thursday", "6th of 8"],
+        ["Friday", "4th of 8"],
+        ["Saturday", "3rd of 8"],
+        ["Sunday", "8th of 8, ending at sunset"]
+      ],
+      "caption": "The standard weekday table for Rahu Kaal."
+    },
+    {
+      "type": "p",
+      "text": "A popular shortcut is to memorise fixed clock times, such as 7:30 to 9 AM on Monday. Those times assume sunrise at 6 AM and sunset at 6 PM, which is roughly true in parts of India some of the year. In a US winter, with sunrise after 7 and sunset before 5 in many cities, the shortcut can be off by more than an hour."
+    },
+    {
+      "type": "h2",
+      "text": "One Monday in 12 US cities"
+    },
+    {
+      "type": "p",
+      "text": "Here is Rahu Kaal on Monday, January 4, 2027. On a Monday it is the second eighth of the day, so it always falls in the morning, but the clock time differs from city to city."
+    },
+    {
+      "type": "table",
+      "columns": ["City", "Sunrise", "Sunset", "Rahu Kaal"],
+      "rows": [
+        ["Bay Area (San Jose)", "7:22 AM", "5:03 PM", "8:35 – 9:47 AM"],
+        ["Los Angeles", "6:59 AM", "4:57 PM", "8:14 – 9:29 AM"],
+        ["Seattle", "7:57 AM", "4:32 PM", "9:02 – 10:06 AM"],
+        ["Phoenix", "7:33 AM", "5:34 PM", "8:48 – 10:03 AM"],
+        ["Dallas", "7:30 AM", "5:34 PM", "8:46 – 10:01 AM"],
+        ["Houston", "7:17 AM", "5:36 PM", "8:35 – 9:52 AM"],
+        ["Austin", "7:28 AM", "5:44 PM", "8:45 – 10:02 AM"],
+        ["Chicago", "7:18 AM", "4:33 PM", "8:28 – 9:37 AM"],
+        ["Atlanta", "7:43 AM", "5:42 PM", "8:58 – 10:13 AM"],
+        ["Washington, DC", "7:27 AM", "4:59 PM", "8:39 – 9:50 AM"],
+        ["New York / New Jersey", "7:21 AM", "4:44 PM", "8:32 – 9:42 AM"],
+        ["Boston", "7:14 AM", "4:25 PM", "8:22 – 9:31 AM"]
+      ],
+      "caption": "Monday, January 4, 2027, local time. Computed from each city's own sunrise and sunset."
+    },
+    {
+      "type": "p",
+      "text": "Look at Seattle and Boston. Their winter days are short, so each eighth is only about 64 to 69 minutes. In June the same eighth is closer to two hours."
+    },
+    {
+      "type": "h2",
+      "text": "A week in New York"
+    },
+    {
+      "type": "table",
+      "columns": ["Day", "Rahu Kaal"],
+      "rows": [
+        ["Mon, Jan 4", "8:32 – 9:42 AM"],
+        ["Tue, Jan 5", "2:24 – 3:35 PM"],
+        ["Wed, Jan 6", "12:04 – 1:14 PM"],
+        ["Thu, Jan 7", "1:15 – 2:25 PM"],
+        ["Fri, Jan 8", "10:54 AM – 12:04 PM"],
+        ["Sat, Jan 9", "9:43 – 10:54 AM"],
+        ["Sun, Jan 10", "3:39 – 4:50 PM"]
+      ],
+      "caption": "New York / New Jersey, the first full week of 2027, local time."
+    },
+    {
+      "type": "h2",
+      "text": "What families avoid, and what they do not"
+    },
+    {
+      "type": "p",
+      "text": "Customs vary. The common practice is to avoid beginning something important in Rahu Kaal: setting out on a journey, signing a contract, a first day at a job or school, a griha pravesh, a purchase. Ongoing work, routine errands and anything already started carry on as usual. Some temples, especially in South India, hold special worship to Durga during Rahu Kaal itself, so the period is not seen as empty or bad in every way."
+    },
+    {
+      "type": "p",
+      "text": "If your flight or your meeting is already set inside Rahu Kaal, most families do not panic. Some leave the house a little before it starts, some say a short prayer before setting off. Follow what your family does."
+    },
+    {
+      "type": "h2",
+      "text": "Check it for your own day"
+    },
+    {
+      "type": "p",
+      "text": "Before your next important start, look up today's sunrise and sunset in your own city, not India's, and find the right eighth using the table above. If you are picking a time for something bigger, the Muhurat Finder in Mihira builds every window from your city's sunrise and sunset, so you are not working from Indian times."
+    }
+  ]
+}
