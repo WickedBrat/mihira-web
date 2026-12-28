@@ -1,0 +1,149 @@
+[
+ {
+  "id": "dinner",
+  "dur": 4.5,
+  "lines": [
+   {
+    "id": "maa1",
+    "who": "maa",
+    "at": 0.25,
+    "dur": 4.1,
+    "hi": "Tu kuch bolta kyun nahi?",
+    "en": "Why don’t you ever say something?"
+   },
+   {
+    "id": "meera1",
+    "who": "meera",
+    "at": 1.35,
+    "dur": 3.0,
+    "hi": "Tum kuch bolte kyun nahi?",
+    "en": "Why don’t you ever say something?"
+   }
+  ]
+ },
+ {
+  "id": "bedroom",
+  "dur": 7.6,
+  "lines": [
+   {
+    "id": "meera2",
+    "who": "meera",
+    "at": 0.35,
+    "dur": 2.25,
+    "hi": "Do din ghar jaana tha bas.",
+    "en": "I just wanted two days at my parents’."
+   },
+   {
+    "id": "meera3",
+    "who": "meera",
+    "at": 2.65,
+    "dur": 2.15,
+    "hi": "Maine kab kaha unse lado?",
+    "en": "When did I ask you to fight them?"
+   },
+   {
+    "id": "meera4",
+    "who": "meera",
+    "at": 4.85,
+    "dur": 2.6,
+    "hi": "Ek baar mere liye bol dete.",
+    "en": "You could have spoken up for me. Once."
+   }
+  ]
+ },
+ {
+  "id": "kitchen",
+  "dur": 6.5,
+  "lines": [
+   {
+    "id": "maa2",
+    "who": "maa",
+    "at": 0.45,
+    "dur": 3.7,
+    "hi": "Sab kehte the, shaadi ke baad beta badal jaata hai.",
+    "en": "Everyone said sons change after marriage."
+   },
+   {
+    "id": "maa3",
+    "who": "maa",
+    "at": 4.2,
+    "dur": 2.15,
+    "hi": "Maine nahi maana tha.",
+    "en": "I didn’t believe them."
+   }
+  ]
+ },
+ {
+  "id": "terrace",
+  "dur": 4.6,
+  "lines": [
+   {
+    "id": "text1",
+    "who": "text",
+    "at": 1.75,
+    "dur": 2.75,
+    "hi": "Jinse poochhta tha, baat unhi ki hai.",
+    "en": "The people I’d ask are the people it’s about."
+   }
+  ]
+ },
+ {
+  "id": "mihira",
+  "dur": 4.7,
+  "lines": []
+ },
+ {
+  "id": "arjuna",
+  "dur": 5.3,
+  "lines": [
+   {
+    "id": "rohan1",
+    "who": "rohan",
+    "at": 0.45,
+    "dur": 2.35,
+    "hi": "Arjun bhi yahin ruk gaya tha.",
+    "en": "Arjuna froze here too."
+   },
+   {
+    "id": "rohan2",
+    "who": "rohan",
+    "at": 2.85,
+    "dur": 2.35,
+    "hi": "Dono taraf apne hi the.",
+    "en": "Both sides were his own."
+   }
+  ]
+ },
+ {
+  "id": "reading",
+  "dur": 3.8,
+  "lines": []
+ },
+ {
+  "id": "morning",
+  "dur": 5.4,
+  "lines": [
+   {
+    "id": "rohan3",
+    "who": "rohan",
+    "at": 2.0,
+    "dur": 1.6,
+    "hi": "Maa. Meera.",
+    "en": ""
+   },
+   {
+    "id": "rohan4",
+    "who": "rohan",
+    "at": 3.65,
+    "dur": 1.7,
+    "hi": "Mujhe kuch kehna hai.",
+    "en": "There’s something I need to say."
+   }
+  ]
+ },
+ {
+  "id": "end",
+  "dur": 3.0,
+  "lines": []
+ }
+]
