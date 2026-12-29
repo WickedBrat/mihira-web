@@ -179,21 +179,29 @@
  },
  {
   "id": "morning",
-  "dur": 5.6,
+  "dur": 5.2,
   "lines": [
    {
     "id": "rohan3",
     "who": "rohan",
-    "at": 0.33,
-    "dur": 3.3,
-    "hi": "Maa. Meera.",
+    "at": 0.76,
+    "dur": 1.02,
+    "hi": "Maa.",
+    "en": ""
+   },
+   {
+    "id": "rohan3b",
+    "who": "rohan",
+    "at": 1.82,
+    "dur": 1.15,
+    "hi": "Meera.",
     "en": ""
    },
    {
     "id": "rohan4",
     "who": "rohan",
-    "at": 4.1,
-    "dur": 1.5,
+    "at": 3.8,
+    "dur": 1.4,
     "hi": "Mujhe kuch kehna hai.",
     "en": "There’s something I need to say."
    }

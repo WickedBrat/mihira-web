@@ -35,8 +35,10 @@ for k in range(2): put(amb, S['wonder'] + k * 5.9, fade(clip('terrace', 3.0, 9.0
 for a, b, shot, at in [(0, 1.2, 'wonder', .05), (1.82, 2.9, 'callMaa', .1), (3.38, 5.5, 'thinkMaa', .08), (6.4, 7.45, 'callMeera', .25), (7.68, 9.55, 'thinkMeera', .08)]:
     say('thoughts', a, b, S[shot] + at, wet=.05)
 room('reading', 5.0, 'reading', D['reading'], 1.0)
-say('morning', 1.75, 2.5, S['morning'] + .25); say('morning', 4.5, 5.2, S['morning'] + 3.0); say('morning', 7.95, 9.3, S['morning'] + 4.05)
-room('morning', 2.5, 'morning', 2.0, 1.0, 1.0)
+say('morning2', 1.55, 2.05, S['morning'] + .7)
+say('morning2', 4.36, 4.85, S['morning'] + 1.77)  # moved: in the raw clip he says "Meera" after turning back to Maa
+say('morning2', 6.05, 7.05, S['morning'] + 3.75)
+room('morning2', 7.2, 'morning', 1.5, 1.0, 2.2)
 for n, sec, g in [('dinner', D['dinner'], .012), ('bedroom', D['bedroom'], .010), ('kitchen', D['kitchen'], .012), ('morning', D['morning'], .010)]:
     put(amb, S[n], fade(norm(filt(noise(sec), 'low', 420)), .06, .06), g)
 # phone and Mihira shots

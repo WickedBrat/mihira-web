@@ -11,8 +11,8 @@ cut thoughts 0.0 1.75 thoughtsA
 cut thoughts 3.3 2.2 thoughtsB
 cut thoughts 7.6 2.1 thoughtsC
 cut reading 5.0 3.9 reading
-cut morning 1.5 3.8 morningA
-cut morning 7.6 2.0 morningB
+cut morning2 0.85 3.1 morningA
+cut morning2 5.3 2.3 morningB
 face() { ffmpeg -v error -y -ss "$2" -i "$C/$1.mp4" -frames:v 1 -vf "crop=$3,scale=160:160:flags=lanczos" "public/clips/$4.jpg"; }
 face dinner 2.5 200:200:0:545 maa
 face bedroom 5 150:150:95:450 meera

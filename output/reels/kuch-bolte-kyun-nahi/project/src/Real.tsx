@@ -12,7 +12,7 @@ export const REAL_FPS = 24;
 type Shot = { id: string; dur: number; lines: Line[] };
 const SHOTS = data as Shot[];
 export const REAL_TOTAL = SHOTS.reduce((a, s) => a + s.dur, 0);
-const PUNCH = 3.7; // morning: cut closer for his last line
+const PUNCH = 3; // morning: cut closer for his last line
 
 const Clip: React.FC<{ name: string; from?: number; zoom?: [number, number]; origin?: string; dur?: number; shade?: number }> = ({ name, from = 0, zoom = [1, 1], origin = '50% 45%', dur = 5, shade = 0.62 }) => {
   const t = useCurrentFrame() / REAL_FPS - from;
@@ -47,7 +47,7 @@ const VIEWS: Record<string, (t: number) => React.ReactNode> = {
   ]} />,
   reading: () => <Clip name="reading" dur={2} zoom={[1.02, 1.05]} shade={0.25} />,
   source: (t) => <AppScreen t={t} name="app_source" dur={3.2} marks={[{ from: 1.5, to: 9, boxes: [[136, 446, 826, 46]] }]} />,
-  morning: (t) => (t < PUNCH ? <Clip name="morningA" /> : <Clip name="morningB" from={PUNCH} zoom={[1.3, 1.32]} origin="50% 60%" dur={2} />),
+  morning: (t) => (t < PUNCH ? <Clip name="morningA" dur={3} /> : <Clip name="morningB" from={PUNCH} zoom={[1.3, 1.32]} origin="50% 60%" dur={2} />),
   end: (t) => <EndCard t={t} />,
 };
 const SUBTITLE = 50; // px, Hindi line; the English line is 30
