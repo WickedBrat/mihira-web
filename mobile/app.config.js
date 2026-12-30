@@ -22,6 +22,7 @@ export default {
     slug: 'mihira',
     version: '1.1.5',
     scheme: 'mihira',
+    orientation: 'portrait',
     userInterfaceStyle: 'dark',
     icon: './assets/icon.png',
     splash: {

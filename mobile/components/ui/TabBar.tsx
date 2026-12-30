@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Platform,
   Pressable,
   View,
   type LayoutChangeEvent,
@@ -16,8 +17,11 @@ import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 import { hapticLight } from '@/lib/haptics';
+import { useIsSheetOpen } from '@/lib/openSheets';
+import { useTabBarInset } from '@/lib/tabBarInset';
 import { useTheme } from '@/lib/theme-context';
 
 type TabName = 'index' | 'ask' | 'gurukul' | 'muhurat' | 'profile';
@@ -98,6 +102,8 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
   const selectorX = useSharedValue(0);
   const selectorW = useSharedValue(0);
   const { colors, isDark } = useTheme();
+  const tabBarInset = useTabBarInset();
+  const isSheetOpen = useIsSheetOpen();
 
   const tabs = state.routes.filter(
     (route): route is typeof route & { name: TabName } => route.name in TAB_CONFIG,
@@ -133,6 +139,10 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
     transform: [{ translateX: selectorX.value }],
   }));
 
+  const barStyle = useAnimatedStyle(() => ({
+    opacity: withTiming(isSheetOpen ? 0 : 1, { duration: 160 }),
+  }));
+
   const handleTabLayout = (key: string) => (event: LayoutChangeEvent) => {
     const { x, width } = event.nativeEvent.layout;
     setTabLayouts((prev) =>
@@ -140,15 +150,31 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
     );
   };
 
-  const inactiveIconColor = isDark ? 'rgba(255,247,237,0.62)' : 'rgba(26,20,16,0.58)';
+  const inactiveColor = isDark ? 'rgba(255,247,237,0.62)' : 'rgba(26,20,16,0.58)';
 
   return (
-    <View pointerEvents="box-none" className="absolute left-0 right-0 z-[100] items-center" style={{ bottom: 10 }}>
+    <Animated.View
+      testID="tab-bar"
+      pointerEvents={isSheetOpen ? 'none' : 'box-none'}
+      accessibilityElementsHidden={isSheetOpen}
+      importantForAccessibility={isSheetOpen ? 'no-hide-descendants' : 'auto'}
+      className="absolute left-0 right-0 z-[100] items-center"
+      style={[{ bottom: 10 + tabBarInset }, barStyle]}
+    >
       <View
         className="w-[94%] max-w-[600px] min-h-[72px] overflow-hidden rounded-full border border-black/[0.10] bg-[rgba(250,247,242,0.14)] p-1 dark:border-white/[0.10] dark:bg-[rgba(18,18,22,0.16)]"
         style={barShadow}
       >
-        <AppBlurView intensity={58} tint={isDark ? 'dark' : 'light'} className="absolute inset-0" />
+        {Platform.OS === 'android' ? (
+          // expo-blur doesn't blur on Android without a blurTarget, so page text showed through.
+          <View
+            testID="tab-bar-solid-background"
+            className="absolute inset-0"
+            style={{ backgroundColor: isDark ? 'rgba(24,24,28,0.97)' : 'rgba(250,247,242,0.97)' }}
+          />
+        ) : (
+          <AppBlurView intensity={58} tint={isDark ? 'dark' : 'light'} className="absolute inset-0" />
+        )}
         <View className="absolute inset-0 bg-black/[0.015] dark:bg-white/[0.015]" />
 
         <View className="mx-1 flex-1 flex-row">
@@ -174,7 +200,7 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
             const tabConfig = TAB_CONFIG[route.name];
             const iconColor = isFocused
               ? colors.secondaryFixed
-              : inactiveIconColor;
+              : inactiveColor;
 
             return (
               <Pressable
@@ -219,11 +245,8 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
                     style={{ height: LABEL_RAIL_HEIGHT, marginTop: ICON_LABEL_GAP }}
                   >
                     <Text
-                      className={`text-center font-label text-[11px] leading-[13px] tracking-[0.1px] ${
-                        isFocused
-                          ? 'text-secondary-fixed'
-                          : 'text-white/30 dark:text-white/62'
-                      }`}
+                      className="text-center font-label text-[11px] leading-[13px] tracking-[0.1px]"
+                      style={{ color: iconColor }}
                       numberOfLines={1}
                     >
                       {tabConfig.label}
@@ -235,6 +258,6 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
           })}
         </View>
       </View>
-    </View>
+    </Animated.View>
   );
 }

@@ -14,7 +14,6 @@ import {
   ActivityIndicator,
   FlatList,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   TouchableOpacity,
   View,
@@ -47,6 +46,7 @@ import { useSubscription } from '@/lib/subscription';
 import { layout } from '@/lib/theme';
 import { useTheme } from '@/lib/theme-context';
 import { useUsage } from '@/lib/usage';
+import { useTabBarInset } from '@/lib/tabBarInset';
 import { scaleFont } from '@/lib/typography';
 
 type GuidanceSegment = 'seek' | 'past';
@@ -175,6 +175,7 @@ export default function AskScreen() {
     },
   });
   const flatListRef = useRef<FlatList>(null);
+  const tabBarInset = useTabBarInset();
   const isLoadingMoreRef = useRef(false);
   const { colors } = useTheme();
   const savedSourceIds = useMemo(() => new Set(savedPassages.map((entry) => entry.source.id)), [savedPassages]);
@@ -247,7 +248,7 @@ export default function AskScreen() {
         title="Guidance"
         subtitle="Start with what’s weighing on you. Mihira will interpret your problem, search the texts, cite the passages that speak to it, and turn them into guidance you can use today."
         style={{ paddingBottom: 8 }}
-        titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(44) }}
+        titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(47) }}
         subtitleStyle={{ maxWidth: 340 }}
       />
       {segmentSwitch}
@@ -281,7 +282,7 @@ export default function AskScreen() {
       <View className="flex-1">
         <ScrollView
           testID="past-chats-screen"
-          contentContainerStyle={{ paddingTop: 28, paddingHorizontal: layout.screenPaddingX, paddingBottom: 140, gap: 24 }}
+          contentContainerStyle={{ paddingTop: 28, paddingHorizontal: layout.screenPaddingX, paddingBottom: 140 + tabBarInset, gap: 24 }}
           showsVerticalScrollIndicator={false}
         >
           <SafeAreaView edges={['top']}>{guidanceHeader}</SafeAreaView>
@@ -301,8 +302,8 @@ export default function AskScreen() {
     <View className="flex-1">
       <KeyboardAvoidingView
         className="flex-1"
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={0}
+        // 'padding' on Android too: 'height' does nothing next to the flex-1 class, whose flexBasis/flexGrow win over it.
+        behavior="padding"
       >
         <FlatList
           ref={flatListRef}
@@ -432,7 +433,7 @@ export default function AskScreen() {
         />
       </KeyboardAvoidingView>
 
-      <View className="h-24" />
+      <View style={{ height: 96 + tabBarInset }} />
 
       <ChatOptionsMenu
         visible={menuAt !== null}

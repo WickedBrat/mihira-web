@@ -1,6 +1,6 @@
 // S22: Save Your Rhythm
 import React, { useCallback, useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { router } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -10,7 +10,7 @@ import { EmailSignIn } from '@/features/auth/EmailSignIn';
 import { OfflineNotice } from '@/components/ui/OfflineNotice';
 import { useAuth } from '@/lib/auth';
 import { useProfile } from '@/features/profile/useProfile';
-import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
+import { OnboardingNewScreen, useKeyboardOffset } from '@/features/onboarding-new/Screen';
 import { ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { obnButtonShadow, obnPressedStyle } from '@/features/onboarding-new/styles';
 import { getFirstSelectedAche, getOnboardingNewData, onboardingBirthDt, saveOnboardingNewCompletion } from '@/lib/onboardingNewStore';
@@ -18,6 +18,7 @@ import { setOnboardingCompleted } from '@/lib/onboardingStatus';
 import { analytics } from '@/lib/analytics';
 
 export default function OnboardingNewS22() {
+  const keyboardOffset = useKeyboardOffset();
   const stored = getOnboardingNewData();
   const ache = getFirstSelectedAche(stored);
   const name = stored.name || 'friend';
@@ -86,7 +87,7 @@ export default function OnboardingNewS22() {
 
   return (
     <OnboardingNewScreen>
-      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView className="flex-1" behavior="padding" keyboardVerticalOffset={keyboardOffset}>
       <View className="flex-1 items-center justify-center gap-8 px-8">
         <ScreenLabel>Save your rhythm</ScreenLabel>
 

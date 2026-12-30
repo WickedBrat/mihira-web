@@ -31,7 +31,7 @@ export function PageHero({
         </Text>
       ) : null}
       <Text
-        className="font-headline-extra text-[46px] text-on-surface tracking-[-1px] leading-[51px] mb-2 text-center"
+        className="font-headline-extra text-[46px] text-on-surface tracking-[-1px] leading-[57px] mb-0.5 text-center"
         style={titleStyle}
       >
         {title}

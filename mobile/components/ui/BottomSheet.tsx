@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
+  Platform,
   Pressable,
   useWindowDimensions,
   View,
@@ -19,6 +20,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import { useIsFocused } from 'expo-router';
+import { useRegisterOpenSheet } from '@/lib/openSheets';
 import { useTheme } from '@/lib/theme-context';
 
 interface BottomSheetProps {
@@ -27,6 +30,8 @@ interface BottomSheetProps {
   children: React.ReactNode;
   zIndex?: number;
   panEnabled?: boolean;
+  /** Where a drag closes the sheet. Use 'handle' when the content scrolls, so the drag doesn't take the swipe. */
+  dragFrom?: 'sheet' | 'handle';
   showHandle?: boolean;
   safeAreaEdges?: Edge[];
   sheetStyle?: StyleProp<ViewStyle>;
@@ -39,6 +44,7 @@ export function BottomSheet({
   children,
   zIndex = 50,
   panEnabled = true,
+  dragFrom = 'sheet',
   showHandle = true,
   safeAreaEdges = ['bottom'],
   sheetStyle,
@@ -50,6 +56,8 @@ export function BottomSheet({
   const measuredHeight = useSharedValue(windowHeight);
   const dragStartY = useSharedValue(0);
   const { colors, isDark } = useTheme();
+  const isFocused = useIsFocused();
+  useRegisterOpenSheet(isMounted && isFocused);
 
   useEffect(() => {
     if (visible) {
@@ -105,6 +113,15 @@ export function BottomSheet({
 
   if (!isMounted) return null;
 
+  const handle = (
+    <View className="-mt-3 mb-1 self-stretch items-center pb-3 pt-3">
+      <View
+        className="h-[3px] w-11 rounded-full"
+        style={{ backgroundColor: `${colors.onSurfaceVariant}55` }}
+      />
+    </View>
+  );
+
   const sheet = (
     <Animated.View
       onLayout={onSheetLayout}
@@ -112,14 +129,22 @@ export function BottomSheet({
       style={[{ zIndex, maxHeight: windowHeight * 0.82 }, sheetAnimatedStyle, sheetStyle]}
     >
       <AppBlurView intensity={60} tint={isDark ? 'dark' : 'light'} className="absolute inset-0" />
-      <View className="absolute inset-0 bg-[rgba(250,247,242,0.88)] dark:bg-[rgba(19,19,19,0.72)]" />
+      <View
+        className="absolute inset-0"
+        // Android has no blur here (see TabBar), so it needs a more solid background.
+        style={{
+          backgroundColor: isDark
+            ? `rgba(19,19,19,${Platform.OS === 'android' ? 0.97 : 0.72})`
+            : `rgba(250,247,242,${Platform.OS === 'android' ? 0.98 : 0.88})`,
+        }}
+      />
       <SafeAreaView className="flex-1 px-5 pb-6 pt-3" style={contentStyle} edges={safeAreaEdges}>
-        {showHandle && (
-          <View
-            className="mb-4 h-[3px] w-11 self-center rounded-full"
-            style={{ backgroundColor: `${colors.onSurfaceVariant}55` }}
-          />
-        )}
+        {showHandle &&
+          (panEnabled && dragFrom === 'handle' ? (
+            <GestureDetector gesture={panGesture}>{handle}</GestureDetector>
+          ) : (
+            handle
+          ))}
         {children}
       </SafeAreaView>
     </Animated.View>
@@ -133,7 +158,7 @@ export function BottomSheet({
       >
         <Pressable className="absolute inset-0" onPress={onClose} />
       </Animated.View>
-      {panEnabled ? <GestureDetector gesture={panGesture}>{sheet}</GestureDetector> : sheet}
+      {panEnabled && dragFrom === 'sheet' ? <GestureDetector gesture={panGesture}>{sheet}</GestureDetector> : sheet}
     </View>
   );
 }

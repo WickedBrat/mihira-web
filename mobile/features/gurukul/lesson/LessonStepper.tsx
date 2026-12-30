@@ -5,7 +5,7 @@
 // counts for nothing).
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { KeyboardAvoidingView, PanResponder, Platform, Pressable, ScrollView, View, type ScrollViewInstance } from 'react-native';
+import { KeyboardAvoidingView, PanResponder, Pressable, ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { MotiView } from 'moti';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { X } from 'lucide-react-native';
@@ -125,7 +125,7 @@ export function LessonStepper({
   return (
     <View className="flex-1" style={{ backgroundColor: panel }} testID="lesson-stepper">
       <SafeAreaView className="flex-1" edges={['top', 'bottom']}>
-        <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <KeyboardAvoidingView className="flex-1" behavior="padding">
           <View className="flex-row items-center gap-3 pb-3 pt-2" style={{ paddingHorizontal: layout.screenPaddingX }}>
             <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={onClose} className="h-9 w-9 items-center justify-center rounded-full active:opacity-70">
               <X size={20} color={colors.onSurfaceVariant} />

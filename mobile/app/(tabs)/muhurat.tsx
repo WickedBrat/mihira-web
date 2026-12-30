@@ -25,6 +25,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { layout } from '@/lib/theme';
 import { useTheme } from '@/lib/theme-context';
+import { useTabBarInset } from '@/lib/tabBarInset';
 import { useUsage } from '@/lib/usage';
 import { recordVowPart } from '@/lib/vow';
 import { useSubscription } from '@/lib/subscription';
@@ -96,6 +97,7 @@ export default function MuhuratScreen() {
   const timingPlace = useTimingPlace();
   const [isPlaceSheetOpen, setIsPlaceSheetOpen] = useState(false);
   const scrollRef = useRef<ScrollViewInstance>(null);
+  const tabBarInset = useTabBarInset();
   const resultY = useRef(0);
   const { user } = useUser();
   // The request that was last seen loading, and the one already added to Past searches: a request
@@ -284,7 +286,7 @@ export default function MuhuratScreen() {
         contentContainerStyle={{
           paddingTop: 54,
           paddingHorizontal: layout.screenPaddingX,
-          paddingBottom: 196,
+          paddingBottom: 196 + tabBarInset,
           gap: 22,
         }}
         showsVerticalScrollIndicator={false}
@@ -298,7 +300,7 @@ export default function MuhuratScreen() {
               : 'Describe what you’re planning and scan a date range for the most supportive windows.'
           }
           style={{ paddingBottom: 24 }}
-          titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(44) }}
+          titleStyle={{ fontSize: scaleFont(38), lineHeight: scaleFont(47) }}
           subtitleStyle={{ lineHeight: scaleFont(22) }}
           subtitleMaxWidth={360}
         />
