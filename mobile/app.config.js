@@ -20,7 +20,7 @@ export default {
   expo: {
     name: 'Mihira',
     slug: 'mihira',
-    version: '1.1.5',
+    version: '1.1.6',
     scheme: 'mihira',
     orientation: 'portrait',
     userInterfaceStyle: 'dark',

@@ -36,6 +36,9 @@
   },
   "submit": {
     "production": {
+      "ios": {
+        "ascAppId": "6785519525"
+      },
       "android": {
         "serviceAccountKeyPath": "./credentials/google-play-service-account.json",
         "releaseStatus": "draft"
