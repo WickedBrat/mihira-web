@@ -17,6 +17,7 @@ import { useCalendarEvents } from '@/features/daily/useCalendarEvents';
 import { layout } from '@/lib/theme';
 import { useUser } from '@/lib/auth';
 import { useTheme } from '@/lib/theme-context';
+import { useTabBarInset } from '@/lib/tabBarInset';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { refreshDaily } from '@/lib/dailyRefresh';
@@ -31,10 +32,18 @@ import { UpdateBanner } from '@/components/ui/AppUpdate';
 /** How long the pull-to-refresh spinner shows at least, so a quick check is still seen. */
 const MIN_REFRESH_MS = 900;
 
+/** Every section shares one centred column: 480pt of content on tablets, the full width on phones. */
+const COLUMN = {
+  width: '100%',
+  maxWidth: 480 + layout.screenPaddingX * 2,
+  paddingHorizontal: layout.screenPaddingX,
+} as const;
+
 export default function HomeScreen() {
   const { chart, focusAreas, gender, isLoading, errorKind, isShowingEarlier, missingBirthField, retry } = useDailyAlignment();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const tabBarInset = useTabBarInset();
   // Pull down: the alignment, Sacred Today and the quote each load again if theirs has expired
   // (an earlier day's) or failed.
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -89,7 +98,7 @@ export default function HomeScreen() {
     <View className="flex-1">
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{ paddingTop: 64, paddingBottom: 176, alignItems: 'center' }}
+        contentContainerStyle={{ paddingTop: 64, paddingBottom: 176 + tabBarInset, alignItems: 'center' }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           // The native spinner doesn't show reliably here; the small loader below the status bar shows instead.
@@ -103,26 +112,30 @@ export default function HomeScreen() {
           style={{ paddingBottom: 40, paddingHorizontal: layout.screenPaddingX }}
         />
 
-        <UpdateBanner style={{ alignSelf: 'stretch', maxWidth: 480, marginHorizontal: layout.screenPaddingX, marginBottom: 24 }} />
+        <View style={COLUMN}>
+          <UpdateBanner style={{ marginBottom: 24 }} />
+        </View>
 
         {/* Glow Hero Quote Card */}
-        <GlowCard style={{ alignSelf: 'stretch', maxWidth: 480, marginHorizontal: layout.screenPaddingX }}>
-          <DailyArthCard />
-        </GlowCard>
+        <View style={COLUMN}>
+          <GlowCard>
+            <DailyArthCard />
+          </GlowCard>
+        </View>
 
         {vowStatus ? (
-          <View className="mt-8 max-w-[480px] self-stretch" style={{ paddingHorizontal: layout.screenPaddingX }}>
+          <View className="mt-8" style={COLUMN}>
             <StreaksPanel streaks={vowStatus.streaks} unlocked={vowStatus.everKept} />
           </View>
         ) : null}
 
         {/* What's Special Today */}
         {todayEvents.length > 0 && (
-          <View className="mt-[52px] self-stretch gap-5">
-            <View className="gap-1.5" style={{ paddingHorizontal: layout.screenPaddingX }}>
+          <View className="mt-[52px] gap-5" style={COLUMN}>
+            <View className="gap-1.5">
               <Text className="font-label text-xs uppercase tracking-[3px] text-secondary-fixed">✦  Sacred Today</Text>
             </View>
-            <View className="gap-2.5" style={{ paddingHorizontal: layout.screenPaddingX }}>
+            <View className="gap-2.5">
               {todayEvents.map((day) => (
                 <SacredDayCard key={day.id} event={day} />
               ))}
@@ -131,7 +144,7 @@ export default function HomeScreen() {
         )}
 
         {/* Celestial Alignment */}
-        <View className="mb-10 mt-16 max-w-[480px] self-stretch" style={{ paddingHorizontal: layout.screenPaddingX }}>
+        <View className="mb-10 mt-16" style={COLUMN}>
           <View className="mb-7 gap-2.5">
             <Text className="font-label text-[12px] uppercase leading-4 tracking-[2.6px] text-secondary-fixed">Based on your horoscope</Text>
             <Text className="font-headline-extra text-[37px] leading-[44px] tracking-[-0.4px] text-on-surface">

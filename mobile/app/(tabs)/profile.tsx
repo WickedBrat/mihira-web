@@ -41,6 +41,7 @@ import { useSignIn } from '@/features/auth/useSignIn';
 import { useSubscription } from '@/lib/subscription';
 import { PlansScreen } from '@/features/billing/PlansScreen';
 import { layout } from '@/lib/theme';
+import { useTabBarInset } from '@/lib/tabBarInset';
 import { clearDeviceStateAfterSignOut } from '@/lib/signOutCleanup';
 import { clearCachedDailyAlignment } from '@/lib/dailyAlignmentStorage';
 import { router } from 'expo-router';
@@ -58,6 +59,7 @@ const ENABLE_DEV_BUTTONS = Constants.expoConfig?.extra?.enableDevButtons === tru
 
 export default function ProfileScreen() {
   const { isSignedIn, userId, signOut } = useAuth();
+  const tabBarInset = useTabBarInset();
   const { user } = useUser();
   const { showToast } = useToast();
   const { profile, updateField, saveField } = useProfile();
@@ -161,7 +163,7 @@ export default function ProfileScreen() {
         contentContainerStyle={{
           paddingHorizontal: layout.screenPaddingX,
           paddingTop: 10,
-          paddingBottom: 220,
+          paddingBottom: 220 + tabBarInset,
           gap: 14,
         }}
         showsVerticalScrollIndicator={false}

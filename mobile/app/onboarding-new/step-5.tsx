@@ -1,6 +1,6 @@
 // S5: First Whisper — Ask Saarthi
 import React, { useEffect, useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { router } from 'expo-router';
 import Animated, { FadeIn, FadeInDown, ZoomIn } from 'react-native-reanimated';
@@ -8,7 +8,7 @@ import * as Haptics from 'expo-haptics';
 import { getQuestionPrompts, getScriptureGuidance } from '@/features/onboarding/personalGuidance';
 import type { OnboardingData } from '@/lib/onboardingShared';
 import { fetchRealGuidance, type DisplayGuidance } from '@/features/onboarding-new/fetchRealGuidance';
-import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
+import { OnboardingNewScreen, useKeyboardOffset } from '@/features/onboarding-new/Screen';
 import { PrimaryButton, ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { ACHES, CONTEXTS, getOnboardingNewData, setOnboardingNewData } from '@/lib/onboardingNewStore';
 
@@ -29,6 +29,7 @@ function toLegacyShim(name: string, aches: string[], contexts: string[], questio
 }
 
 export default function OnboardingNewS5() {
+  const keyboardOffset = useKeyboardOffset();
   const stored = getOnboardingNewData();
   const shim = useMemo(() => toLegacyShim(stored.name, stored.aches, stored.contexts, stored.firstQuestion), []);
   const prompts = useMemo(() => getQuestionPrompts(shim), [shim]);
@@ -73,7 +74,7 @@ export default function OnboardingNewS5() {
 
   return (
     <OnboardingNewScreen glow="center" glowIntensity={0.16}>
-      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <KeyboardAvoidingView className="flex-1" behavior="padding" keyboardVerticalOffset={keyboardOffset}>
         <ScrollView contentContainerClassName="gap-4 px-7 pt-9 pb-6" keyboardShouldPersistTaps="handled">
           <View className="gap-1.5">
             <ScreenLabel>Ask Saarthi</ScreenLabel>

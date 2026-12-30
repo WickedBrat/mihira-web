@@ -1,16 +1,17 @@
 // S4: The Name They'll Use For You
 import React, { useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, TextInput, View, type TextInputInstance } from 'react-native';
+import { KeyboardAvoidingView, TextInput, View, type TextInputInstance } from 'react-native';
 import { Text } from '@/components/ui/Text';
 import { router } from 'expo-router';
 import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import * as Haptics from 'expo-haptics';
 import { useUser } from '@/lib/auth';
-import { OnboardingNewScreen } from '@/features/onboarding-new/Screen';
+import { OnboardingNewScreen, useKeyboardOffset } from '@/features/onboarding-new/Screen';
 import { PrimaryButton, ScreenLabel } from '@/features/onboarding-new/PrimaryButton';
 import { getOnboardingNewData, setOnboardingNewData } from '@/lib/onboardingNewStore';
 
 export default function OnboardingNewS4() {
+  const keyboardOffset = useKeyboardOffset();
   const { user } = useUser();
   const stored = getOnboardingNewData();
   const [name, setName] = useState(() => stored.name || user?.fullName || user?.firstName || '');
@@ -27,7 +28,7 @@ export default function OnboardingNewS4() {
 
   return (
     <OnboardingNewScreen>
-      <KeyboardAvoidingView className="flex-1" behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+      <KeyboardAvoidingView className="flex-1" behavior="padding" keyboardVerticalOffset={keyboardOffset}>
         <View className="flex-1 items-center justify-center gap-9 px-8">
           <Animated.View entering={FadeInDown.duration(500)} className="max-w-[340px] items-center gap-3">
             <ScreenLabel>Your name</ScreenLabel>

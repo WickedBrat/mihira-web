@@ -60,6 +60,7 @@ export function ProfileSettingsSheet({
     <BottomSheet
       visible={visible}
       onClose={onClose}
+      dragFrom="handle"
       sheetStyle={{ borderTopLeftRadius: 28, borderTopRightRadius: 28 }}
     >
       <View className="mb-[18px] flex-row items-start justify-between gap-3">
